@@ -1,0 +1,1902 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>字頻前500字 短句選字（舊iPad版）</title>
+<script>
+window.onerror = function(msg){
+  var e = document.getElementById("boot-msg");
+  if(e){ e.style.display = "block";
+    e.innerHTML = "這一版在這台裝置上開不起來，請把這個畫面截圖給老師。<br>錯誤訊息：" + msg; }
+  return false;
+};
+</script>
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#eef3f1;color:#17352e;font-family:"PingFang TC","Microsoft JhengHei",sans-serif;padding-bottom:24px}
+button,input,select,textarea{font-family:inherit;color:#17352e}
+button{cursor:pointer}
+[hidden]{display:none!important}
+.wrap{max-width:1080px;margin:0 auto;padding:16px 16px 40px}
+.kai{font-family:"BiauKai","DFKai-SB","標楷體","KaiTi",serif}
+.boot-msg{background:#fdf0da;border:2px solid #e8a13a;border-radius:14px;padding:16px 18px;margin-bottom:14px;line-height:1.7;font-size:17px}
+.compat-note{background:#dff0e9;border:1.5px solid #0e6b57;border-radius:14px;padding:12px 16px;margin-bottom:16px;line-height:1.7;font-size:15px}
+.tabs{margin-bottom:16px}
+.tabs button{min-height:52px;padding:10px 22px;margin:0 8px 8px 0;border-radius:26px;border:2px solid #cfded7;background:#ffffff;font-size:18px;font-weight:bold;color:#5b7269}
+.tabs button[aria-selected="true"]{background:#0e6b57;border-color:#0e6b57;color:#ffffff}
+.card{background:#ffffff;border:1px solid #cfded7;border-radius:18px;padding:22px;margin-bottom:18px}
+h2{font-size:22px;margin:0 0 14px}
+.hint{color:#5b7269;line-height:1.65}
+.small{font-size:14px}
+.example-box{background:#f4f8f6;border:1.5px solid #cfded7;border-radius:16px;padding:16px;text-align:center;margin-bottom:20px}
+.example-tag{display:inline-block;background:#fdf0da;border-radius:12px;padding:3px 14px;font-weight:bold;font-size:14px}
+.example-sentence{font-size:36px;font-weight:bold;line-height:1.6;margin:12px 0}
+.blank-box{color:#0e6b57;border-bottom:5px solid #e8a13a;padding:0 4px}
+.demo-opt{display:inline-block;min-width:64px;padding:10px 6px;margin:0 5px 8px 5px;border:2.5px solid #cfded7;border-radius:14px;background:#ffffff;font-size:32px;font-weight:bold}
+.demo-opt.right{border-color:#1d8a4e;background:#e2f4e7}
+.field{margin-bottom:20px}
+.field>label,.field>.flabel{display:block;font-weight:bold;font-size:17px;margin-bottom:10px}
+.chip{display:inline-block;min-height:50px;padding:10px 20px;margin:0 8px 8px 0;border-radius:25px;border:2px solid #cfded7;background:#f4f8f6;font-size:17px;font-weight:bold}
+.chip[aria-pressed="true"]{background:#0e6b57;border-color:#0e6b57;color:#ffffff}
+.chip:disabled{opacity:.45}
+.toggle{display:inline-block;min-height:50px;padding:10px 20px;margin:0 8px 8px 0;border-radius:25px;border:2px solid #cfded7;background:#f4f8f6;font-size:16px;font-weight:bold}
+.toggle .dot{display:inline-block;width:16px;height:16px;border-radius:8px;border:2px solid #5b7269;margin-right:8px;vertical-align:-2px}
+.toggle[aria-pressed="true"]{border-color:#0e6b57;background:#dff0e9}
+.toggle[aria-pressed="true"] .dot{background:#0e6b57;border-color:#0e6b57}
+.name-field{margin-bottom:20px}
+.name-field label{display:block;font-weight:bold;font-size:20px;margin-bottom:10px}
+.name-input{width:100%;min-height:64px;border:2.5px solid #0e6b57;border-radius:14px;background:#f4f8f6;padding:10px 16px;font-size:28px;font-weight:bold}
+.name-greet{margin:10px 0 0;color:#5b7269;line-height:1.6}
+.name-warn{background:#fdf0da;border:1.5px solid #e8a13a;border-radius:12px;padding:12px 14px;line-height:1.65;font-weight:bold}
+.summary-big{font-size:24px;font-weight:bold;line-height:1.55;margin:6px 0 4px}
+.big-start{display:block;width:100%;min-height:72px;border:none;border-radius:16px;background:#0e6b57;color:#ffffff;font-size:26px;font-weight:bold;padding:16px}
+.resume{background:#fdf0da;border:2px solid #e8a13a;border-radius:16px;padding:16px;margin-bottom:18px}
+.resume b{font-size:19px}
+.btn{display:inline-block;min-height:52px;padding:11px 22px;margin:0 8px 8px 0;border-radius:14px;border:2px solid #cfded7;background:#ffffff;font-size:17px;font-weight:bold}
+.btn.primary{background:#0e6b57;border-color:#0e6b57;color:#ffffff}
+.btn.danger{border-color:#c0392b;color:#c0392b}
+.btn:disabled{opacity:.45}
+.howto{margin:18px 0 0;padding-left:22px;line-height:1.9;color:#5b7269;font-size:16px}
+.source{margin-top:20px;color:#5b7269;font-size:14px;line-height:1.7}
+.source a{color:#0a4f40}
+.coverage-box{background:#f4f8f6;border:1.5px solid #cfded7;border-radius:14px;padding:14px 16px;margin-bottom:18px;line-height:1.65}
+.coverage-box:empty{display:none}
+.coverage-box b.title{font-size:18px}
+.coverage-box p{margin:6px 0 0}
+.status-pill{display:inline-block;border:1.5px solid #0e6b57;background:#dff0e9;border-radius:14px;padding:2px 12px;font-weight:bold;font-size:14px;margin-left:6px}
+.status-pill.near,.status-pill.unjudged{border-color:#e8a13a;background:#fdf0da;color:#17352e}
+.status-pill.low{border-color:#c0392b;background:#fbe9e6;color:#c0392b}
+.track-row{border:1.5px solid #cfded7;border-radius:14px;padding:14px 16px;margin-bottom:10px;background:#ffffff}
+.track-row .who{font-size:20px;font-weight:bold}
+.track-row .range{font-weight:bold;color:#5b7269;margin-left:8px}
+.track-row .meta{color:#5b7269;line-height:1.65;margin-top:4px}
+.track-row .due{font-weight:bold;color:#0a4f40}
+.track-row .due.overdue{color:#c0392b}
+.track-row .advice{line-height:1.65;margin-top:2px}
+.mastery-card p{line-height:1.8}
+.mastery-card ul{margin:10px 0;padding-left:22px;line-height:1.9}
+.mastery-table{border-collapse:collapse;width:100%;margin:14px 0;font-size:16px}
+.mastery-table th,.mastery-table td{border:1.5px solid #cfded7;padding:10px 12px;text-align:left;line-height:1.55}
+.mastery-table th{background:#dff0e9}
+.mastery-table td:first-child{font-weight:bold;white-space:nowrap}
+.aggregate{background:#f4f8f6;border:1.5px solid #cfded7;border-radius:14px;padding:14px 16px;margin-bottom:14px;line-height:1.7}
+.aggregate b.big{font-size:20px}
+.miss-chip{display:inline-block;border:1.5px solid #cfded7;background:#ffffff;border-radius:12px;padding:5px 12px;margin:0 6px 6px 0;font-weight:bold}
+.miss-chip small{color:#c0392b;font-weight:bold;margin-left:5px}
+.record-row{border:1.5px solid #cfded7;border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.record-row .who{font-size:20px;font-weight:bold}
+.record-row .meta{color:#5b7269;line-height:1.55;margin:4px 0 8px}
+.score-pill{display:inline-block;background:#dff0e9;border-radius:14px;padding:3px 14px;font-weight:bold;margin-left:8px}
+.result-status{margin:14px 0 0;font-weight:bold;color:#0a4f40;line-height:1.7}
+.inference{background:#dff0e9;border:1.5px solid #0e6b57;border-radius:14px;padding:14px 16px;margin:16px 0;line-height:1.75;text-align:left}
+.inference b.big{font-size:19px}
+.game-head{margin-bottom:16px}
+.game-head .stat{display:inline-block;font-size:18px;font-weight:bold;margin:0 14px 8px 0;vertical-align:middle}
+.progress{height:16px;border-radius:8px;background:#f4f8f6;border:1px solid #cfded7;overflow:hidden;margin-bottom:12px}
+.progress i{display:block;height:100%;background:#e8a13a}
+.prompt-card{text-align:center;padding:28px 20px}
+.mode-tag{display:inline-block;padding:6px 16px;border-radius:16px;background:#fdf0da;font-weight:bold;font-size:16px;margin-bottom:10px}
+.prompt-q{font-size:24px;font-weight:bold;color:#5b7269;margin:0}
+.prompt-sentence{font-size:44px;font-weight:bold;line-height:1.75;margin:18px 0 6px}
+.prompt-sentence .hl{color:#0e6b57;border-bottom:6px solid #e8a13a;padding:0 2px}
+.rank-badge{margin-top:14px;color:#5b7269;font-size:15px}
+.speak-btn{margin-top:16px;min-height:52px;padding:10px 22px;border-radius:26px;border:2px solid #cfded7;background:#f4f8f6;font-weight:bold;font-size:17px}
+.options{text-align:center}
+.opt{display:inline-block;width:47%;min-height:110px;margin:0 1% 14px 1%;vertical-align:top;border-radius:18px;border:3px solid #cfded7;background:#ffffff;font-size:54px;font-weight:bold;padding:14px 8px;position:relative}
+.opt .key{position:absolute;top:10px;left:12px;font-size:14px;font-weight:bold;color:#5b7269;border:1.5px solid #cfded7;border-radius:8px;padding:1px 8px}
+.opt.right{border-color:#1d8a4e;background:#e2f4e7}
+.opt.wrong{border-color:#c0392b;background:#fbe9e6;opacity:.75}
+.feedback{border-radius:16px;padding:18px 20px;font-size:21px;line-height:1.6;display:none;text-align:left;margin-bottom:14px}
+.feedback.show{display:block}
+.feedback.good{background:#e2f4e7;border:2px solid #1d8a4e}
+.feedback.bad{background:#fbe9e6;border:2px solid #c0392b}
+.feedback b{font-size:24px}
+.game-actions .btn{min-height:64px;font-size:20px;padding:14px 30px}
+.result{text-align:center;padding:34px 22px}
+.result .score{font-size:72px;font-weight:bold;margin:8px 0}
+.stars{font-size:42px;letter-spacing:8px;color:#e8a13a}
+.wrong-list{margin:18px 0}
+.wrong-chip{display:inline-block;border:2px solid #cfded7;background:#f4f8f6;border-radius:14px;padding:10px 16px;margin:0 5px 10px 5px;font-size:20px;font-weight:bold;vertical-align:top}
+.wrong-chip small{display:block;font-size:14px;color:#5b7269;font-weight:normal}
+.result .btn{min-height:60px;font-size:19px;padding:12px 26px}
+.search{min-height:52px;border:2px solid #cfded7;border-radius:14px;background:#ffffff;padding:10px 16px;font-size:17px;width:260px;max-width:100%;margin-bottom:8px}
+.detail{border:2px solid #e8a13a;background:#fdf0da;border-radius:18px;padding:18px 22px;margin-bottom:18px}
+.detail .dchar{font-size:80px;font-weight:bold;line-height:1.1}
+.detail .dsent{font-size:28px;font-weight:bold;line-height:1.6}
+.detail p{margin:4px 0;line-height:1.6}
+.word-grid{overflow:hidden}
+.word-cell{float:left;width:92px;border:1.5px solid #cfded7;background:#ffffff;border-radius:14px;padding:10px 4px 8px;margin:0 10px 10px 0;text-align:center;min-height:92px}
+.word-cell .wc{font-size:38px;font-weight:bold;line-height:1.2;display:block}
+.word-cell .we{font-size:14px;color:#5b7269;display:block}
+.word-cell .wr{font-size:11px;color:#5b7269;display:block}
+.word-cell.sel{border-color:#0e6b57;background:#dff0e9}
+textarea.paste{width:100%;min-height:170px;border:2px solid #cfded7;border-radius:16px;background:#f4f8f6;padding:16px;font-size:20px;line-height:1.8}
+.custom-rows{max-height:640px;overflow:auto}
+.crow{border:1.5px solid #cfded7;border-radius:14px;padding:10px 12px;background:#ffffff;margin-bottom:10px}
+.crow .cc{display:inline-block;width:56px;font-size:40px;font-weight:bold;text-align:center;vertical-align:middle}
+.crow input{display:inline-block;width:72%;min-height:50px;border:1.5px solid #cfded7;border-radius:10px;background:#f4f8f6;padding:8px 12px;font-size:18px;vertical-align:middle}
+.crow input.need{border-color:#c0392b;background:#fbe9e6}
+.crow .del{display:inline-block;min-width:48px;min-height:48px;border-radius:12px;border:1.5px solid #cfded7;background:#ffffff;color:#c0392b;font-size:20px;font-weight:bold;vertical-align:middle;margin-left:6px}
+.crow .tag{display:block;font-size:14px;color:#5b7269;margin-top:6px}
+.crow .tag.warn{color:#c0392b;font-weight:bold}
+.toolbar{margin-top:16px}
+.empty{border:2px dashed #cfded7;border-radius:16px;padding:28px;text-align:center;color:#5b7269;line-height:1.8}
+@media (max-width:640px){
+  .wrap{padding:12px 12px 36px}
+  .card{padding:18px}
+  .tabs button{padding:10px 16px;font-size:16px}
+  .prompt-sentence{font-size:34px}
+  .example-sentence{font-size:30px}
+  .opt{font-size:42px;min-height:92px}
+  .result .score{font-size:56px}
+  .crow input{width:62%}
+  .mastery-table{font-size:14px}
+}
+@media (prefers-color-scheme:dark){
+  body{background:#0f1a17;color:#e8f2ee}
+  button,input,select,textarea{color:#e8f2ee}
+  .card,.tabs button,.btn,.opt,.word-cell,.track-row,.record-row,.crow,.miss-chip,.search{background:#1a2925;border-color:#335047}
+  .chip,.toggle,.example-box,.coverage-box,.aggregate,.wrong-chip,.speak-btn,.progress,textarea.paste,.crow input,.name-input{background:#22362f;border-color:#335047}
+  .hint,.howto,.source,.name-greet,.prompt-q,.rank-badge,.record-row .meta,.track-row .meta,.track-row .range,.word-cell .we,.word-cell .wr,.crow .tag,.empty{color:#a7beb4}
+  .compat-note,.inference,.score-pill,.status-pill{background:#1e3a32}
+  .demo-opt{background:#1a2925;border-color:#335047}
+  .mastery-table th{background:#1e3a32}
+  .mastery-table th,.mastery-table td{border-color:#335047}
+  .empty{border-color:#335047}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="boot-msg" class="boot-msg">正在開啟測驗，請稍等一下……<br>如果一直停在這裡，請把畫面截圖給老師。</div>
+  <div class="compat-note"><b>舊 iPad 相容版</b>（iPad mini 4 / iOS 15 可用）：題庫、抽題與複測追蹤和原版相同，紀錄會存在這台裝置，下載的結果檔格式也和原版一樣，可以交給 zz 分析；原版下載的備份檔和學生結果檔也可以匯入這一版。</div>
+
+  <nav class="tabs" role="tablist" aria-label="頁面切換">
+    <button role="tab" id="tab-home" aria-selected="true">測驗首頁</button>
+    <button role="tab" id="tab-list" aria-selected="false">看字表</button>
+    <button role="tab" id="tab-custom" aria-selected="false">老師自訂字表</button>
+  </nav>
+
+  <!-- HOME -->
+  <section id="view-home">
+    <div class="home-grid">
+      <div class="card">
+        <h2>短句選字測驗</h2>
+        <p class="hint" style="margin-top:0">每一題給一句短句，學生選出正確的字填進＿裡。選項裡會有同音字和形近字，看的是學生能不能在句子裡認出正確的字，只測識字。</p>
+        <div class="example-box" aria-label="題目範例">
+          <span class="example-tag">範例</span>
+          <p class="example-sentence kai">我<span class="blank-box">＿</span>去學校上課。</p>
+          <div class="demo-opts">
+            <span class="demo-opt kai right">們</span><span class="demo-opt kai">門</span><span class="demo-opt kai">問</span><span class="demo-opt kai">悶</span>
+          </div>
+          <p class="hint small" style="margin:0">正確答案是「們」。</p>
+        </div>
+
+        <div class="field">
+          <span class="flabel">字表範圍（依字頻排序）</span>
+          <div class="chips" id="range-chips"></div>
+        </div>
+
+        <div class="field">
+          <span class="flabel">一局幾題</span>
+          <div class="chips" id="count-chips">
+            <button class="chip" data-count="10">10 題</button>
+            <button class="chip" data-count="20">20 題</button>
+            <button class="chip" data-count="30">30 題</button>
+            <button class="chip" data-count="50">50 題</button>
+            <button class="chip" data-count="0">全部</button>
+          </div>
+          <p class="hint small" style="margin:10px 0 0">想推估學生是否精熟一個級距，建議抽 30 題（說明在下方「做多少題，可以推估精熟？」），不必 100 題全做。打上學生姓名後，系統會優先抽這位學生還沒測過的字，隔週複測不會跟上次重複。</p>
+        </div>
+
+        <div class="field">
+          <span class="flabel">選項與支援</span>
+          <div class="toggle-row">
+            <button class="chip" data-optcount="3">3 個選項</button>
+            <button class="chip" data-optcount="4">4 個選項</button>
+            <button class="toggle" id="tts-toggle" aria-pressed="false"><span class="dot"></span>朗讀句子按鈕</button>
+          </div>
+          <p class="hint small" style="margin:10px 0 0">3 個選項比較簡單，4 個選項比較難。朗讀句子預設關閉，需要聽覺支援的學生再打開。答錯不會扣分，可以再試一次。答案是數字或數量字（例如一、二、個、隻、半、幾）時，選項裡不會放另一個數字或數量字，避免「我有＿個蘋果」同時出現一和二、兩個都通。</p>
+        </div>
+      </div>
+
+      <div class="card start-panel">
+        <div class="name-field">
+          <label for="student-name">學生姓名</label>
+          <input class="name-input kai" id="student-name" type="text" maxlength="20"
+                 placeholder="先打你的名字" autocomplete="off" enterkeyhint="go">
+          <p class="name-greet" id="name-greet">打好名字再開始，做完測驗結果會寫上你的名字。</p>
+          <p class="name-warn" id="name-warn" hidden>還沒打名字喔！先打你的名字，老師才知道這是誰的結果。如果是老師全班一起玩，再按一次「開始測驗」就可以開始。</p>
+        </div>
+        <div class="resume" id="resume-box" hidden>
+          <b>上次玩到一半</b>
+          <div class="hint" id="resume-text"></div>
+          <div class="row">
+            <button class="btn primary" id="resume-btn">接著玩</button>
+            <button class="btn" id="discard-btn">放棄，重新開始</button>
+          </div>
+        </div>
+        <div class="coverage-box" id="coverage-box" aria-live="polite"></div>
+        <h2>準備好了嗎？</h2>
+        <p class="summary-big" id="summary"></p>
+        <p class="hint" id="summary-sub"></p>
+        <button class="big-start" id="start-btn">開始測驗</button>
+        <ul class="howto">
+          <li>學生自己測驗：先打名字，選好範圍和題數，按「開始測驗」。名字每次要打一樣，系統才會避開測過的字、累積複測紀錄。</li>
+          <li>每週上課先看下方「複測追蹤：今天該測誰？」，到期的人排在最前面；按「帶入這位學生」就會幫你填好姓名、範圍和 30 題。</li>
+          <li>做完後按「下載測驗結果檔」，把檔案交給老師；老師再把檔案傳給 zz 分析。</li>
+          <li>共用同一台裝置輪流做也可以，紀錄會自動留在下面「這台裝置的測驗紀錄」。</li>
+          <li>用大屏或電腦投影，全班一起看、一起答也可以（名字可以不填）。</li>
+          <li>也可以按鍵盤 1、2、3、4 選答案，Enter 下一題。</li>
+          <li>玩到一半直接關掉就好，下次用同一台裝置打開會接著玩。</li>
+          <li>想換成課本生字，去「老師自訂字表」貼上國字，檢查例句就可以。</li>
+          <li>想知道學生是否精熟一個級距，不必 100 題全做：抽 30 題看結果頁的推估；隔一週再抽另一組沒測過的 30 題確認（說明在下方）。</li>
+        </ul>
+        <p class="source">
+          字表來源：教育部《國小學童常用字詞調查報告書》（民國 89 年）字頻總表前 500 字，
+          <a href="https://language.moe.gov.tw/001/Upload/files/SITE_CONTENT/M0001/PRIMARY/shrest2-1.htm?open" target="_blank" rel="noopener">教育部語文成果網</a>。
+          形近字與同音字參考教育部《國語辭典簡編本》整理；每題的短句是為測驗編寫的例句。
+          設定、進度、測驗紀錄與複測追蹤都存在這台裝置的瀏覽器裡，不會自動傳到老師那裡，要靠下載結果檔交給老師；老師匯入結果檔後，這台裝置的追蹤也會跟著更新。
+        </p>
+      </div>
+    </div>
+
+    <div class="card tracking-card" id="tracking-card">
+      <h2>複測追蹤：今天該測誰？（給老師）</h2>
+      <p class="hint" style="margin:0">依<b>學生姓名＋字頻段</b>整理這台裝置的測驗紀錄，建議複測日期越早的排越前面。每位學生測過哪些字都會記住，下次抽題優先抽還沒測過的字；沒測過的字不夠時，才補入最早測過的字。錯題重玩不計入追蹤，錯字請另外補練，不要混進複測的推估。</p>
+      <p class="hint small" style="margin:8px 0 0">追蹤只存在這台裝置：學生在別台裝置測驗，要把結果檔匯入下方紀錄區才會更新；換大屏或電腦前，先下載全部紀錄檔，到新裝置再匯入。學生姓名每次要打一樣（中間的空格不計）。</p>
+      <div id="tracking-empty" class="empty" style="margin-top:14px">還沒有可以追蹤的紀錄。<br>學生打好名字、做完一局 30 題之後，這裡就會顯示他這一段測過多少字、下次建議複測的日期。</div>
+      <div class="track-list" id="track-list"></div>
+      <p class="hint small" id="tracking-note" style="margin:10px 0 0"></p>
+    </div>
+
+    <div class="card mastery-card" id="mastery-card">
+      <h2>做多少題，可以推估精熟？（給老師）</h2>
+      <p style="margin-top:0">不必每題都做完。打上學生姓名後，每一局會從所選範圍<b>優先抽這位學生還沒測過的字</b>（在沒測過的字裡隨機抽），所以分次做等於測到越來越多不同的字，可以用抽樣推估學生對整個範圍的精熟程度；但抽太少，推估誤差會很大。結果頁會自動幫你算推估（扣掉猜題的機會，也考慮抽樣誤差），下面是判讀原則：</p>
+      <ul>
+        <li><b>以每個 100 字級距為單位，抽 30 題、4 個選項</b>是最實用的做法：答對 <b>28 題以上</b>，推估精熟約九成，可以視為精熟、往下一級距；答對 <b>25–27 題</b>是接近精熟（約八成上下），把錯字補練後，再抽一輪不同字確認；<b>24 題以下</b>還沒精熟，先教錯字和同類字，過一陣子再測。</li>
+        <li>想要更確定（例如決定要不要結案或換教材）：抽 <b>50 題答對 47 題以上</b>，或分兩次各抽 30 題、合計錯 3 題以內。</li>
+        <li><b>10 題、20 題適合平常練習和快速篩檢</b>，不要只憑全對就判定精熟：10 題全對，保守推估也只有約七成；20 題全對約八成多，都還不能說整個級距精熟。</li>
+        <li>想知道 <b>500 字</b>是否精熟：五個級距<b>各抽 30 題、分次做</b>（共 150 題），比在全部 500 字裡抽 30 題更好，因為字頻越後面通常越難，整體抽樣會掩蓋比較弱的級距。</li>
+        <li>推估的是<b>整體比例</b>，沒抽到的字仍可能不會；錯字清單才是補救教學的依據。學生錯很多時，不要為了推估硬做更多題，先教再測。</li>
+        <li>3 個選項猜對的機會比較高，<b>精熟判斷建議用 4 個選項</b>；3 個選項適合練習、降低挫折感。</li>
+      </ul>
+      <p style="margin-bottom:0"><b>複測節奏（配合每週一節外加課）</b>，上方「複測追蹤」會自動算好日期：</p>
+      <ul>
+        <li>第一次抽 30 題答對 <b>28 題以上</b>，先算<b>初步精熟</b>，期間可以往下一級距；<b>一週後一上課先複測</b>另一組沒測過的 30 題，<b>測之前不要先複習</b>，測到的才是隔一週還記得多少。第二次也答對 28 題以上，就是<b>穩定精熟</b>，約一個月後再抽查 20–30 題就好（長假回來的第一節課也適合抽查，一樣不要先複習）。</li>
+        <li>答對 <b>25–27 題</b>是接近精熟：把錯字和容易混淆的字短暫補一下，<b>兩週後</b>再抽一組確認。</li>
+        <li>答對 <b>24 題以下</b>還不穩：回到教學，<b>教完約一週後再測</b>，不要教完當天馬上測，那測到的是短期記憶。</li>
+        <li>錯過的字另外追蹤、另外補練（結果頁的「只重玩錯題」），不要把錯字混進複測的 30 題，否則推估會失真。這個節奏是配合課表的實務安排，不是研究訂出的標準間隔。</li>
+      </ul>
+      <table class="mastery-table">
+        <thead><tr><th>抽題數</th><th>全部答對時，保守推估至少精熟</th><th>適合用途</th></tr></thead>
+        <tbody>
+          <tr><td>10 題</td><td>約 67%</td><td>平常練習、快速篩檢</td></tr>
+          <tr><td>20 題</td><td>約 83%</td><td>篩檢、看大致程度</td></tr>
+          <tr><td>30 題</td><td>約 89%</td><td>判定一個級距是否精熟（建議）</td></tr>
+          <tr><td>50 題</td><td>約 94%</td><td>需要更確定時</td></tr>
+        </tbody>
+      </table>
+      <p class="hint small" style="margin-bottom:0">表中以 100 字級距、4 個選項計算；「保守推估」是考慮抽樣誤差與猜題後，仍有把握的下限，所以會比正確率低，這是正常的。分次做的結果檔傳給 zz，可以再累積分析每個學生在各級距的表現。</p>
+    </div>
+
+    <div class="card history-card" id="history-card">
+      <h2>這台裝置的測驗紀錄</h2>
+      <p class="hint" style="margin:0">學生在自己的裝置做完，按結果頁的「下載測驗結果檔」把檔案交給老師，老師把檔案傳給 zz 就能逐題分析（哪個字常看錯、常選成哪個字）。老師也可以把收到的檔案匯入這裡，先看全班最常錯的字，匯入後上方「複測追蹤」也會更新、之後抽題會避開這些學生測過的字。如果學生共用同一台裝置輪流做，紀錄會自動留在這裡，老師再一次下載全部。</p>
+      <div class="history-tools">
+        <button class="btn primary" id="export-all-btn">下載全部紀錄檔（給 zz 分析）</button>
+        <button class="btn" id="export-csv-btn">下載 Excel 表格（CSV）</button>
+        <button class="btn" id="import-results-btn">匯入學生結果檔（可多選）</button>
+        <input type="file" id="import-results-file" accept=".json,application/json" multiple hidden>
+        <button class="btn danger" id="clear-history-btn">清除這台裝置的紀錄</button>
+      </div>
+      <p class="hint small" id="history-msg" role="status"></p>
+      <div class="aggregate" id="aggregate" hidden></div>
+      <div id="history-empty" class="empty">還沒有測驗紀錄。<br>學生打好名字、做完一局之後，結果就會出現在這裡。</div>
+      <div class="record-list" id="record-list"></div>
+    </div>
+  </section>
+
+  <!-- GAME -->
+  <section id="view-game" hidden>
+    <div class="game-head">
+      <button class="btn" id="quit-btn">← 回首頁</button>
+      <div class="progress" aria-hidden="true"><i id="progress-bar" style="width:0%"></i></div>
+      <span class="stat" id="student-text"></span>
+      <span class="stat" id="progress-text"></span>
+      <span class="stat" id="score-text"></span>
+    </div>
+    <div class="game-grid" id="game-grid">
+      <div class="card prompt-card">
+        <span class="mode-tag" id="prompt-mode"></span>
+        <p class="prompt-q" id="prompt-q"></p>
+        <div class="prompt-sentence kai" id="prompt-sentence"></div>
+        <div class="rank-badge" id="prompt-rank"></div>
+        <button class="speak-btn" id="speak-btn" hidden>🔊 唸給我聽</button>
+      </div>
+      <div class="options" id="options"></div>
+    </div>
+    <div class="card result" id="result" hidden></div>
+  </section>
+
+  <!-- WORD LIST -->
+  <section id="view-list" hidden>
+    <div class="card">
+      <h2>字頻前 500 字</h2>
+      <div class="list-tools">
+        <div class="chips" id="list-range-chips"></div>
+        <input class="search" id="list-search" type="search" placeholder="找字，例如：學、學校" aria-label="搜尋字表">
+      </div>
+      <div class="detail" id="list-detail" hidden></div>
+      <p class="hint" id="list-count"></p>
+      <div class="word-grid" id="word-grid"></div>
+    </div>
+  </section>
+
+  <!-- CUSTOM -->
+  <section id="view-custom" hidden>
+    <div class="custom-grid">
+      <div class="card">
+        <h2>貼上你想練的字</h2>
+        <p class="hint">把課本生字或想加強的字貼進來（用空格、逗號、換行分開都可以，也可以直接貼一整段課文，會自動挑出不重複的字）。每個字會自動配一句短句，老師可以在右邊檢查、修改；沒有例句的字會標出來，請老師補上一句。</p>
+        <textarea class="paste kai" id="paste-box" placeholder="例如：貓 狗 鳥 魚 花 草 樹 木"></textarea>
+        <div class="toolbar">
+          <button class="btn primary" id="add-custom-btn">加入自訂字表</button>
+          <button class="btn" id="clear-custom-btn">全部清除</button>
+        </div>
+        <h2 style="margin-top:28px">備份與換裝置</h2>
+        <p class="hint">自訂字表、設定、測驗紀錄與複測追蹤都存在這台裝置。換大屏或換電腦前，先下載備份檔（包含紀錄），到新裝置再匯入，追蹤才會跟著過去。</p>
+        <div class="toolbar">
+          <button class="btn" id="export-btn">下載備份檔</button>
+          <button class="btn" id="import-btn">匯入備份檔</button>
+          <input type="file" id="import-file" accept=".json,application/json" hidden>
+        </div>
+        <p class="hint small" id="backup-msg" role="status"></p>
+      </div>
+      <div class="card">
+        <h2>我的自訂字表 <span class="hint" id="custom-count"></span></h2>
+        <p class="hint">例句可以直接點進去改，用＿標出要學生填的字。改完自動存好。</p>
+        <div id="custom-empty" class="empty">還沒有自訂的字。<br>在左邊貼上國字，按「加入自訂字表」就會出現在這裡。</div>
+        <div class="custom-rows" id="custom-rows"></div>
+        <div class="toolbar">
+          <button class="btn primary" id="use-custom-btn">用自訂字表開始測驗</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<noscript><div style="padding:20px;font-size:18px;line-height:1.8">這個測驗需要開啟 JavaScript 才能玩，請在瀏覽器設定裡開啟後再重新整理。</div></noscript>
+<script>
+"use strict";
+/* 資料格式：字|例詞|形近字|同音字 */
+var DATA500 = "的|我的|約釣豹灼皎|地得底\n一|一個|二三|醫衣依伊漪揖\n是|就是|定星早易|事市世式視示\n了|好了|子十小|\n不|不是|丕干上下|部步布佈怖簿\n我|我們|哦莪俄|\n有|沒有|友布左右|友黝蚴酉\n在|在家|存土型|再載\n人|大人|入八|仁壬\n來|回來|夾爽|萊徠\n大|大家|天犬太|\n上|上面|三丁|尚\n這|這裡|信狺過道|浙蔗鷓\n到|來到|利別刻則|道倒稻蹈盜悼\n們|我們|悶捫門|問聞\n個|一個|錮涸佃伸|各鉻箇\n小|小孩|十子了|曉篠\n你|你們|代什何位|擬\n子|孩子|了十小|\n他|他們|池馳弛|塌祂\n以|可以|代什保|已椅蟻倚矣乙\n好|好朋友|仔籽如姑|郝\n為|因為|烏鳥|位未味衛遺謂\n就|就是|尬尷|究舊救舅咎臼\n生|學生|牛|聲升勝牲昇笙\n要|想要|安覃|樂藥耀鑰曜燿\n說|說話|稅脫悅銳蛻|\n中|中國|串|終鐘忠鍾衷忪\n天|今天|兀太夭|添\n和|和平|利唸吱咱|合何河核荷盒\n時|時間|特持詩待侍|實什十提石食\n可|可以|哥古司|渴坷\n麼|什麼|麻吆|嘛嗎\n看|看書|眉省盲眷|瞰\n會|開會|合更曾|慧繪匯惠蕙賄\n地|地方|她牠池馳弛|的第弟帝遞蒂\n家|回家|定安完容客|加佳嘉傢茄迦\n下|下面|丁子了|夏嚇廈\n出|出來|凸凶凹|齣\n學|學校|覺孳孿|褶\n著|看著|暑煮蕉菁|\n國|國小|團圖圍圓|摑幗\n得|覺得|很往德待|的地底\n也|也是|九乞乙|野冶\n用|使用|甫甩甬甭|佣\n多|很多|名外矽汐|哆\n成|成功|戊咸威|程城承盛乘誠\n年|今年|平幸干|黏粘拈鯰\n裡|裡面|理埋哩狸俚|理里李禮哩鯉\n過|過來|禍蝸|國果\n去|去年|丟圭庄|趣覷闃\n能|可能|熊態|寧\n後|後面|候侯|候厚后逅堠\n長|長大|喪|掌漲\n都|都是|緒諸赭部|\n分|分鐘|公兮允么|紛氛芬吩酚\n很|很好|眼根銀跟限|狠\n老|老師|者考耆|佬姥潦荖\n動|運動|種衝腫鍾踵|洞凍棟恫\n起|一起|越超趕赴|啟豈杞乞稽綺\n物|動物|吻特牠牲|務惡誤悟霧塢\n公|公園|兮允么分|工紅功共供宮\n水|水果|夭北冰|稅睡\n什|什麼|計針汁保|神\n心|心情|己已巳|新辛欣薪馨鑫\n把|一把|吧爬肥粑靶|靶\n面|上面|靨靦|麵瞑\n作|工作|昨炸詐咋蚱|做座坐唑怍\n方|地方|刀刃五|芳坊\n那|那裡|娜都部|納娜吶捺鈉\n十|十分|千干士土|實什提石食拾\n想|想一想|箱廂霜態|響享饗餉\n樣|一樣|漾機權樓|養漾恙怏\n自|自己|白百|字恣漬\n所|所以|近析折欣祈|索鎖瑣\n然|當然|照燈熟烈|燃髯\n如|如果|知加扣釦|儒蠕孺嚅濡茹\n三|三個|元二|參\n發|發現|登癸|伐\n事|事情|么|是市式視示識\n對|對了|射尊封尉|隊敦兌\n沒|沒有|歿法活況|媒梅眉玫枚煤\n還|還有|環通選運|孩骸\n同|相同|問|童洞銅桐瞳酮\n高|高興|亮|糕膏睪咎羔篙\n道|知道|進還通選運|到倒稻蹈盜悼\n師|老師|帥帳帽|失詩施溼獅屍\n氣|生氣|氧氫氯屎|器企汽妻棄契\n種|種子|衝腫鍾踵|腫踵塚冢\n而|而且|耍面|兒耳\n回|回家|四困固囚|迴蛔洄\n二|二個|匕三一|兒耳\n開|開門|間閒閃|揩\n於|由於|族旅施旁旗|與魚餘予漁愉\n頭|頭髮|逗領預|投骰\n現|現在|硯靦峴靚理|見縣線限獻陷\n做|做事|你代什保|座坐唑怍\n文|中文|大|聞紋蚊雯\n媽|媽媽|嗎碼瑪螞|\n體|身體|禮醴髒髓|\n些|一些|紫柴髭|歇楔蠍\n最|最好|冕|罪醉蕞\n寫|寫字|寥寮寰宦|血\n又|又來了|叉双|有幼右誘佑釉\n因|因為|困囚囝囟|音陰姻殷茵湮\n前|前面|利別制|錢乾潛虔鉗掮\n從|從前|縱巫|叢淙琮\n法|方法|怯祛砝活|髮\n明|明天|朋昧旺昭|名鳴銘冥茗暝\n行|行走|衍荇|形型刑邢\n問|問問題|聞悶間|文紊汶\n意|注意|怎念思息|義易議食藝衣\n花|花朵|英苦草葉|化華嘩\n日|生日|白曰目|入\n形|形狀|研刑妍邢趼|行型刑邢\n知|知道|加扣短釦|之只支隻織枝\n四|四個|匹困固囚|食似寺飼賜伺\n快|快樂|決缺訣抉袂|會塊筷檜膾劊\n之|之後|乏么|知只支隻織枝\n常|常常|黨堂掌賞裳|長腸嘗償倘裳\n經|已經|輕徑勁頸逕|精青驚京睛晶\n教|教室|哮酵孝|覺校叫較轎窖\n活|生活|話括聒恬|\n太|太陽|大犬天|態泰汰\n兩|兩個|丙再|倆\n果|水果|杲朱杳|裹粿\n本|本來|木|畚苯\n兒|兒子|克充兄允兇|而\n點|一點|站貼黏佔沾|典\n當|當然|常黨堂掌賞|噹鐺璫襠\n美|美麗|羔羌羊|每鎂\n校|學校|效較郊咬餃|笑效孝肖嘯酵\n進|進來|推維誰唯|盡禁晉浸燼噤\n等|等一下|痔第策答|\n但|但是|坦袒靼妲|石擔淡彈蛋旦\n樂|快樂|鑾孿|垃勒肋\n部|全部|培陪倍賠菩|不步布佈怖簿\n再|再見|丙西兩|在載\n數|數學|樓摟嘍縷螻|術樹述束署豎\n像|好像|橡信使何|相向象項巷嚮\n只|只有|合古|指止紙徵抵址\n力|用力|刀刃|立利歷例麗勵\n色|顏色|兔免|塞圾瑟澀嗇\n外|外面|赴仆訃朴|\n真|真的|直貝|珍針貞甄偵斟\n各|各位|冬含吉召|鉻箇\n山|高山|出凸|扇珊衫杉刪姍\n題|題目|匙堤醍|提堤啼蹄醍\n表|手表|裝製袋裴|裱婊\n請|請坐|睛猜晴倩蜻|頃\n課|上課|棵顆裸踝粿|可刻克剋恪溘\n月|月亮|有用|說樂越悅閱躍\n呢|你呢|泥妮昵怩|\n第|第一|策答簡筆|的地弟帝遞蒂\n位|位子|拉垃泣靖颯|為未味衛遺謂\n定|一定|安完容|訂釘碇\n比|比賽|北|筆彼鄙柀匕\n與|參與|舉興舅臼舀|育語雨遇玉域\n字|寫字|牢季孚|自恣漬\n身|身體|寸才|深參伸申紳呻\n相|相信|林休想|香鄉箱廂鑲襄\n間|時間|閒閃閉闆|堅監尖肩兼艱\n手|小手|把提接打|首守\n王|國王|士玉主|亡\n主|主人|王|屬煮矚囑貯拄\n西|西瓜|丙兩再|希吸析溪稀悉\n電|電視|奄雲雪雷|店殿墊奠甸澱\n五|五個|二亞互井|舞午武伍鵡侮\n話|說話|括甜刮聒恬|化畫華劃樺\n見|看見|其覺|間建件健漸監\n才|剛才|手|財材裁\n使|使用|便倫佳付|始史駛屎矢豕\n名|名字|右召吾古|明鳴銘冥茗暝\n走|走路|步足起|\n打|打開|頂訂釘叮汀|\n聲|聲音|馨韾磬罄|生升勝牲昇笙\n邊|旁邊|遠近遊速|編鞭蝙\n將|將來|對射封尉|江疆漿僵薑姜\n海|大海|梅敏悔侮晦|\n給|給我|哈拾恰洽鴿|\n白|白色|百日目|\n正|正確|止壬|政證症鄭掙\n幾|幾個|戴截戚|己給濟擠脊戟\n愛|愛心|舜孚|礙艾隘曖噯\n音|聲音|香竟章|因陰姻殷茵湮\n並|並且|丕丞|病併摒\n加|加油|扣釦功助|家佳嘉傢茄迦\n怎|怎麼|窄念思態|\n少|很少|小尖|沙炒\n新|新年|親斯斬|心辛欣薪馨鑫\n吃|好吃|迄屹紇訖矻|痴嗤鴟笞哧蚩\n習|學習|怕拍伯迫柏|息惜席襲昔媳\n她|她們|池馳弛|塌祂\n變|變成|鑾孿|便遍辯辨辮汴\n被|棉被|坡波玻彼疲|備背貝輩倍悖\n光|陽光|肖兄兔允|胱\n情|心情|清精請睛猜|擎晴\n重|重要|里量|中種眾仲\n或|或者|惑我成|和獲貨禍惑霍\n由|自由|田甲|遊油尤游郵猶\n記|記得|紀配妃杞圮|計濟際技紀繼\n謝|謝謝|榭射課講|解契蟹械洩屑\n爸|爸爸|芭笆爺爹|把伯罷霸壩\n民|人民|氏氓|名明\n親|親愛|觀視規覦|侵欽\n聽|聽見|聲聯職|廳汀\n全|安全|金主|權泉卷拳詮銓\n化|變化|北匙|話畫華劃樺\n空|天空|究突穿穹|\n向|方向|尚同只合|相像象項巷嚮\n其|其他|見公共具|期奇齊旗枝棋\n嗎|好嗎|碼瑪螞|嘛\n實|其實|慣貫宜宣|時什十提石食\n每|每天|母毒毋|美鎂\n風|大風|鳳颱|封峰瘋鋒蜂楓\n望|希望|塑聖|王忘旺妄\n別|別人|創切刻則|\n原|原來|厚厲厭厄厝|員園元源圓緣\n畫|畫畫|晝|化話華劃樺\n星|星星|笙早易景|興猩腥惺\n候|時候|修侯|後厚后逅堠\n次|一次|歐欣欲|刺伺\n口|口渴|日因田|\n先|先後|元克充兄|鮮仙纖掀\n答|答案|峇箱符篇|達瘩韃靼\n度|速度|庶床序|渡杜肚妒鍍蠹\n哪|哪裡|娜挪|拿\n東|東西|申|冬咚苳鶇\n平|公平|干申甲|瓶屏憑蘋坪萍\n它|它們|尼宋守宗|塌\n無|無聊|舞熱|亡吳吾梧毋蕪\n工|工作|土士|公紅功共供宮\n石|石頭|左右|時實什十提食\n合|合作|會台召|和何河核荷盒\n此|因此|頃歧比|\n及|及時|乃友又受反|吃集極級急革\n元|元旦|克充兄允兆|原員園源圓緣\n已|已經|己巴巷|以椅蟻倚矣乙\n母|母親|每毒毋|姆牡畝拇姥\n特|特別|持詩待侍峙|忑忒\n六|六個|八大兵|陸溜遛餾\n己|自己|已巴巷|幾給濟擠脊戟\n女|女生|夭方母|\n球|球場|救環珠珍|求仇囚泅酋遒\n馬|小馬|罵|嗎碼瑪螞\n讓|讓開|嚷釀壤鑲攘|\n安|安全|容客官|鞍庵胺諳氨鵪\n帶|帶領|市常布希|大待袋戴貸黛\n感|感覺|箴應憊|趕敢桿橄稈\n圖|圖書|圍圓圈圃|突途徒塗凸屠\n龍|恐龍|龔龕|隆籠嚨聾朧瓏\n書|看書|畫晝|輸舒殊疏蔬梳\n叫|叫聲|糾赳味吸|教覺校較轎窖\n樹|大樹|林樟|術述束署豎墅\n友|朋友|左右灰反叉|有黝蚴酉\n類|人類|題領顯|淚累\n理|道理|埋哩鯉狸俚|裡里李禮哩鯉\n您|您好|悉愁怎念|\n路|馬路|客格略洛絡|陸六錄露碌鷺\n放|放下|防訪彷妨紡|\n覺|覺得|學舉覓|決角絕掘訣嚼\n代|代表|依仍伐佚|大帶待袋戴貸\n內|內心|肉向|奈乃\n應|應該|鷹膺慧|英嬰櫻鷹鸚瑛\n張|張開|帳脹悵賬|章彰蟑樟璋獐\n住|住家|往注柱駐註|著助注祝柱駐\n量|力量|查釐|亮涼輛諒晾踉\n立|站立|上壬|力利歷例麗勵\n更|更好|曳吏便|跟耕\n許|許多|杵忤話計|栩煦咻詡\n喜|喜歡|售咨召|洗徙冼璽\n關|關門|聯閒閃|觀官冠棺矜綸\n機|飛機|磯譏饑嘰璣|其期幾基奇積\n歡|喜歡|權灌勸罐|\n便|方便|硬甦梗埂哽|變遍辯辨辮汴\n完|完成|玩頑容客|玩頑丸烷\n世|世界|也且|是事市式示識\n解|了解|觸觔觴觥|姐姊\n造|製造|浩酷皓窖梏|噪燥灶躁皂譟\n利|利用|酥別切刻|力立歷例麗勵\n流|流水|梳琉硫|留劉榴瘤琉硫\n處|到處|虛虔虜|觸畜矗黜怵絀\n算|計算|管笑等第|蒜\n期|星期|斯棋欺淇琪|其奇齊旗枝棋\n臺|臺灣|壹至|抬颱檯苔台跆\n弟|弟弟|弓弔|的地第帝遞蒂\n車|汽車|東束連|\n入|入口||辱褥縟\n北|北方|匙比此|被備\n業|畢業|樂楚架|夜葉射液頁咽\n眼|眼睛|根銀跟限退|演掩衍儼奄魘\n例|例如|烈冽咧洌|力立利歷麗勵\n找|找到|伐划戔招操|爪沼\n百|一百|白目|擺襬\n直|一直|看真目|質值職執植殖\n照|照片|昭熟烈煦|召趙罩兆肇詔\n朋|朋友|服朝朔朕|逢膨澎蓬棚篷\n式|方式|弋|是事市世視示\n節|節日|鯽等第策|結潔傑捷劫截\n接|接力|打指投|結街階揭皆嗟\n目|目的|日貝|木幕莫墓牧慕\n讀|讀書|續瀆贖竇牘|獨毒頓瀆牘犢\n指|手指|脂酯詣|只止紙徵抵址\n神|神奇|伸坤紳呻|什甚\n飛|飛機|風鳳|非啡菲妃扉霏\n非|非常|北八比|飛啡菲妃扉霏\n希|希望|市常帶布|西吸析溪稀悉\n七|七個|匕上下|妻漆戚欺棲淒\n條|一條|機校|調迢蜩\n吧|好吧|爬肥粑靶耙|罷\n陽|太陽|揚楊湯腸煬|洋揚楊羊瘍徉\n食|食物|良|時十提石拾蝕\n南|南方|再丙|難喃楠\n八|八個|人入小|巴吧芭叭峇疤\n結|結果|頡桔拮詰黠|節潔傑捷劫截\n門|大門|閂|們捫\n展|展開|局居屋尼|斬盞嶄輾\n連|連續|陣斬送適|聯蓮廉憐簾濂\n今|今天|令人|金禁津筋斤巾\n河|小河|阿柯呵軻坷|和合何核荷渴\n通|交通|誦桶俑蛹涌|恫\n容|容易|完宋客官|榮融溶絨榕蓉\n觀|觀察|歡權灌勸罐|關官冠棺矜綸\n玩|玩耍|頑阮沅|完頑丸烷\n興|興趣|舉與舊舅|行性幸姓倖杏\n句|句子|旬甸|足具劇據巨距\n傳|傳說|轉磚|船\n認|認識|記設調論|任韌刃飪仞妊\n隻|一隻|隼雇|之知只織枝脂\n詞|詞語|飼伺祠|慈辭磁瓷茲祠\n性|性別|姓牲快怕|行興幸姓倖杏\n卻|卻是|俗欲裕浴峪|雀怯鵲闕榷\n木|木頭|本|目幕莫墓牧慕\n近|附近|析折欣祈芹|進盡禁晉浸燼\n萬|一萬|禽禹禺|腕惋\n金|金色|全介|今禁津筋斤巾\n選|選擇|撰饌運造|\n清|清楚|精請睛猜晴|輕青傾卿氫蜻\n火|火車|太|夥伙\n信|相信|狺使何做|釁囟\n填|填寫|鎮慎顛嗔滇|田甜闐恬沺\n孩|孩子|該刻咳駭骸|還骸\n者|讀者|魯耆沓考|赭褶\n父|父親|交北|復負富婦附付\n魚|小魚|思兔|與餘予漁愉余\n受|接受|舜|售授壽瘦獸狩\n號|號碼|彪虢|好耗浩皓\n亮|月亮|京享亭亨亳|量涼輛諒晾踉\n收|收好|糾赳|手首\n林|森林|休沐格標|臨鄰琳淋鱗麟\n熱|熱鬧|勢褻熟烈|\n品|作品|晶向命|\n班|班級|辨璇玳|般搬頒斑扳\n斯|斯文|棋欺淇琪麒|司思私絲撕廝\n牠|牠們|池馳弛|塌祂\n稱|名稱|稅移秋私|撐鐺瞠\n肉|烤肉|內向|柔揉\n腦|電腦|惱瑙胸|惱瑙\n難|困難|漢艱歎|南男喃楠\n念|想念|含思息急|唸廿\n線|直線|腺細紀終|現見縣限獻陷\n思|思考|雷累苗胃|司斯私絲撕廝\n片|照片|匕版|騙\n語|國語|悟梧晤唔衙|與雨宇予羽嶼\n故|故事|估姑效救|告顧固估雇僱\n市|城市|六布巾|是事世式視示\n角|角落|用甩|腳餃繳攪矯絞\n網|網路|惘經總統|往枉惘罔\n場|球場|陽揚楊湯腸|廠敞氅\n提|提醒|題匙堤醍|題堤啼蹄醍\n草|小草|覃葉若芬菜|\n啊|好啊|婀哩咳唉哦|\n遠|很遠|猿轅近遊|\n九|九個|乞乙|久酒韭灸\n跟|跟著|限退恨痕狠|根\n麗|美麗|麟麓麒麋麝|力立利歷例勵\n區|社區|闆匹匿匾|曲驅屈趨軀嶇\n笑|微笑|妖沃飫|校效孝肖嘯酵\n術|美術|述衛街衝|數樹述束署豎\n影|電影|憬形彩彰|景穎潁\n滿|滿足|瞞蹣顢|\n達|到達|這過道進|答瘩韃靼\n且|而且|目日具|\n建|建立|律津延|間見件健漸監\n辦|辦法|辯辨班|半伴扮瓣拌絆\n早|早上|章隼易旱|澡藻棗蚤\n園|公園|團圖圍圓|原員源圓緣援\n管|管理|館菅答|館莞\n往|往前|注柱駐註蛀|網枉惘罔\n注|注意|柱駐註蛀拄|住助祝柱駐註\n除|除法|餘途徐斜敘|廚儲雛櫥鋤蜍\n黃|黃色|簧横|皇煌惶凰簧徨\n死|死掉|頃殘殊|\n示|表示|未禾|是事市世式視\n段|一段|殺殿毅殷毆|斷緞鍛\n科|科學|抖魁蚪枓|柯棵顆苛軻瞌\n保|保護|使何但信|寶飽堡褓葆\n器|機器|囂|氣企汽妻棄契\n服|衣服|赧朝朦朧朔|夫福佛幅浮符\n紅|紅色|功江項攻缸|鴻宏洪虹弘泓\n留|留下|貿番畜|流劉榴瘤琉硫\n曲|歌曲|曰曹曳|取娶齲\n何|任何|河奇阿柯呵|和合河核荷盒\n味|味道|妹魅昧|為位未衛遺謂\n單|簡單|隼旱|擔丹耽眈簞\n界|世界|芥男|解介借藉戒屆\n站|站立|貼黏佔沾粘|戰占暫佔顫棧\n命|生命|侖俞令|名明\n包|書包|勾匈勻勺|胞炮褒孢苞\n告|告訴|先含召右|\n產|產品|彥|闡鏟諂\n導|教導|道射尊封|倒島禱搗擣\n交|交通|斧父亦亢|教焦膠郊嬌驕\n練|練習|鍊揀煉諫楝|戀鍊煉鏈斂瀲\n拿|拿起|盒峇挈擘|南\n土|土地|士十干千|吐\n該|應該|刻核咳駭骸|\n拉|拉手|垃粒泣靖颯|啦邋\n運|運動|渾暉諢|韻孕暈蘊醞慍\n義|意義|羨羞羹|意易議食藝衣\n古|古代|右吉台|股鼓骨滑谷穀\n共|共同|昔六兵兮|供貢\n歌|唱歌|哥歐欣欲|哥割戈擱咯鴿\n育|教育|充肩背肯|語與雨預遇玉\n奇|奇怪|苛奔奈夯|其期齊旗枝棋\n計|計算|針汁記設|記濟際技紀繼\n灣|臺灣|流清滿|彎蜿豌\n布|布料|左右灰戎|部步佈怖簿埠\n祝|祝福|福禮|著住助注柱駐\n列|列車|剛刊刺副判|烈裂獵劣捩冽\n鳥|小鳥|鳳|裊嬝嫋\n功|成功|江項攻缸虹|公工紅共供宮\n求|要求|水夫矢|球仇囚泅酋遒\n城|城市|誠境增域|成程承盛乘誠\n寶|寶貝|家實定安|保飽堡褓葆\n報|報紙|服|抱暴爆豹鮑刨\n約|約定|釣豹灼酌杓|曰\n改|改好|杞故效救|\n深|深色|探琛|身參伸申紳呻\n較|比較|郊咬餃絞狡|教覺校叫轎窖\n爾|偶爾|爽|耳餌珥邇洱\n象|大象|免兔|相像向項巷嚮\n福|幸福|幅副逼輻蝠|服夫佛幅浮符\n幫|幫忙|幕帝幣席|邦傍梆\n格|格子|略洛絡駱咯|革隔閣葛骼蛤\n葉|葉子|蝶喋諜煠牒|業夜射液頁咽\n細|仔細|佃沺紀終|系戲係夕繫矽\n設|設計|投股般役骰|社葉射攝舍拾\n任|任何|飪妊衽|認韌刃飪仞妊\n始|開始|胎抬颱怡殆|使史駛屎矢豕\n晚|晚上|勉挽娩輓|碗挽婉宛娩琬\n哈|哈哈|拾恰洽鴿蛤|\n苦|辛苦|克居草若|\n春|春天|秦舂昏|椿\n識|認識|課講讓|是事市世式視\n久|很久|乏乃乍么|酒九韭灸\n步|腳步|歧歲武|不布佈怖簿埠\n千|一千|干午卉|牽遷簽謙鉛嵌\n強|強壯|引張彈|牆戕檣薔\n溫|溫暖|醞塭慍|瘟塭\n跑|跑步|抱胞泡飽炮|\n落|落下|著花英華|洛絡駱酪烙\n至|至少|允圭|知治制質識製\n輕|輕輕的|徑勁頸逕涇|清青傾卿氫蜻\n積|積木|績債蹟嘖漬|機其期幾基奇\n則|規則|敗狽刊刺副|責擇澤嘖咋\n雨|下雨|兩而|語與宇予羽嶼\n參|參加|診趁殄|餐\n根|樹根|銀跟限退恨|跟\n整|整齊|歪症|拯\n巴|尾巴|色兔己已|八吧芭叭峇疤\n統|傳統|銃結紅|筒桶\n轉|轉彎|磚輕較輪|囀\n里|公里|重量|裡李禮哩鯉俚\n總|總是|聰統結給|\n首|首先|音自百|手守\n錢|金錢|殘淺踐賤棧|前乾潛虔鉗掮\n具|玩具|貝其共|足劇據句巨距\n哥|哥哥|可司另|歌割戈擱咯鴿\n精|精神|請睛猜晴倩|經青驚京睛晶\n試|考試|拭軾談課|是事市世式視\n雖|雖然|難離雄|綏\n考|考試|巧朽兮耆|烤拷\n離|離開|璃漓|麗璃黎梨釐罹\n士|護士|土王|是事市世式視\n言|語言|舌舍|研嚴延炎顏沿\n底|到底|低抵邸柢砥|抵邸柢砥詆\n華|中華|苦草蘭|劃滑嘩划豁猾\n夫|丈夫|大天|膚敷孵\n阿|阿姨|柯呵軻坷訶|啊\n藝|才藝|褻葉蘭藥|意義易議食衣\n演|表演|掩汨潤洶|眼掩衍儼奄魘\n呀|哎呀|雅鴉訝邪蚜|壓鴨鴉啞押丫\n件|一件|依仍仔伴伊|見建健漸監鍵\n青|青草|肓育|清輕傾卿氫蜻\n送|送給|朕適迷追|宋誦頌訟\n組|小組|祖阻粗租沮|祖阻袓詛俎\n皮|皮膚||比罷疲脾啤琵\n半|一半|十千升午|辦伴扮瓣拌絆\n夜|夜晚|雍外夢|業葉射液頁咽";
+var EXTRA = "低|降低|抵邸柢砥|滴\n級|高級|吸圾汲趿|吃及集即\n拍|拍攝|伯迫柏泊|\n左|左右|右灰戎|佐\n右|左右|灰戎左|有又幼誘\n誰|誰知|唯堆稚准|\n秋|秋天|伙狄耿稿|丘邱蚯鰍\n陪|陪伴|部培倍賠|培賠裴荖\n朵|耳朵|凡亢冗|躲垛\n鬧|熱鬧|鬥鬨|淖\n陣|一陣|斬隱隔陶|鎮振枕圳\n吹|鼓吹|飲軟坎砍|炊\n院|醫院|烷浣陸陽|遠願怨苑\n醒|提醒|猩腥惺|省擤\n狗|流浪狗|拘鉤枸齣|枸苟\n唱|唱歌|倡娼猖|暢倡悵\n芽|發芽|穿呀雅鴉|牙涯衙蚜\n聞|新聞|悶閃間問|文紋蚊雯\n香|香煙|音|相鄉箱廂\n短|短期|逗矩矯|\n菜|蔬菜|若藍蓮荷|蔡\n桌|桌球|卓果早|捉\n鞋|鞋子|街佳封娃|協斜脅諧\n脫|擺脫|悅銳蛻|託托拖\n靠|靠近|窖靡|銬\n船|太空船|沿鉛航艙|傳\n港|港口|注源漸汽|崗\n享|享受|亮京亭亨|想響饗餉\n暖|溫暖|緩援媛|\n需|需要|雲雪露震|虛鬚墟吁\n澆|澆水|燒繞曉翹|教交焦膠\n伴|夥伴|判胖畔拌|辦半扮瓣\n奶|奶粉|娘妙孕扔|乃迺\n床|起床|沐閑序庫|幢\n酒|酒會|汽河流|久九韭灸\n卡|卡片|忐上|咯\n夢|夢想|蘿籮|孟\n雲|星雲|芸云震雷|員耘云勻\n躺|躺椅|敞倘趟淌|倘淌\n棉|棉被|錦綿|眠綿\n糖|糖尿病|塘醣|堂唐塘膛\n黑|黑暗|黨墨黛|嘿\n鵝|天鵝|俄餓哦娥|額俄哦娥\n妹|姊妹|魅昧婚姐|魅媚昧寐\n雙|雙方|雔|霜孀\n穿|穿梭|芽窗窮窩|川\n滴|點滴|適敵摘嘀|低\n遊|旅遊|游速達連|由油尤游\n戲|遊戲|截戳戕戮|系細係夕\n缸|汽缸|紅功江項|剛鋼綱崗\n停|停止|婷亭伯|庭廷亭蜓\n游|游泳|遊淚漢淨|由遊油尤\n彩|色彩|採踩睬綵|採采踩睬\n虹|彩虹|紅功江項|紅鴻宏洪\n掃|掃除|婦操據|嫂\n洗|洗澡|冼先測潮|喜徙冼璽\n淨|乾淨|掙睜諍錚|境請靜竟\n刷|印刷|列劃剛刊|\n趣|有趣|娶取超趕|去覷闃\n箏|風箏|掙睜諍|正爭徵蒸\n升|提升|廾卓卒卉|生聲勝牲\n跳|心跳|桃挑逃眺|眺\n呵|呵護|何河阿柯|喝訶\n燈|燈光|鄧澄瞪凳|登\n楚|清楚|棼梵|處礎杵\n休|休閒|沐付俗佛|修羞咻饈\n息|訊息|咱自恐忽|習惜席襲\n油|油門|抽迪袖軸|由遊尤游\n慢|緩慢|漫饅鰻幔|漫曼蔓幔\n坐|乘坐|夾巫|作做座唑\n淡|淡水河|毯啖游淚|但石擔彈\n靜|安靜|淨掙睜諍|境請竟競\n蛋|雞蛋|胥蜜蟹|但石擔淡\n煎|煎熬|剪箭|間堅監尖\n圓|圓滿|困固圈囚|原員園元\n番|一番||翻蕃幡\n茄|番茄|架駕咖賀|伽\n切|一切|列剛刊|竊妾愜鍥\n輪|輪胎|倫淪崙綸|論倫淪崙\n司|公司|局可同|斯思私絲\n夾|夾雜|坐巫|頰戛蛺袷\n吐|吐魯番|社杜肚牡|土\n堡|城堡|褒葆|保寶飽褓\n臉|臉上|檢撿劍儉|\n巷|巷子|恭|相像向象\n叔|叔父|取叛|淑贖孰塾\n貓|貓頭鷹|描瞄喵錨|\n屋|購屋|窒屈層尾|於惡汙烏\n捧|捧場|棒俸|\n蝴|蝴蝶|湖糊鬍瑚|和湖糊壺\n蝶|蝴蝶|碟喋諜煠|疊跌碟迭\n忙|幫忙|虻恃忡忖|茫芒盲氓\n娶|迎娶|趣委姿|取曲齲\n娘|新娘|狼琅踉|孃\n筆|筆者|律津範箱|比彼鄙柀\n扮|扮演|紛份粉頒|辦半伴瓣\n越|超越|起趣超趕|說樂月悅\n飄|飄浮|標瓢嫖縹|嫖\n舞|舞蹈|無舜舛|五午武伍\n哇|爪哇|街佳封鞋|挖蛙窪媧\n汗|流汗|刊肝竿杆|和漢憾撼\n腳|腳步|臉脫胞胡|角餃繳攪\n協|協助|脅荔博|鞋斜脅諧\n拔|拔牙|跋鈸|跋鈸\n偶|偶爾|遇隅耦喁|嘔藕耦\n鄉|鄉鎮|雍鄰|相香箱廂\n暑|暑假|著煮屠奢|數屬署鼠\n假|假如|蝦暇瑕遐|夏甲賈舺\n池|電池|他地她牠|持遲馳匙\n牛|犀牛|生|\n旁|旁邊|於族旅施|彷膀傍龐\n竿|標竿|刊汗肝旱|乾甘肝干\n塘|池塘|糖醣|堂糖唐膛\n田|田園|甲由|甜填闐恬\n鎮|鄉鎮|慎填顛嗔|陣震振枕\n餅|大餅|瓶屏併拼|屏秉柄丙\n排|安排|啡徘腓緋|牌徘\n籃|籃球|藍節等算|蘭藍欄攔\n乾|乾隆|亂乳乩|前錢潛虔\n甜|甜蜜|活話括刮|田填闐恬\n客|客戶|閣各官室|可刻克課\n買|購買|賣責貨貴|\n衣|衣服|玄|一醫依伊\n胖|肥胖|伴判畔拌|\n漂|漂浮|標瓢嫖縹|嫖\n針|針對|汁鋼鎖|真珍貞甄\n簡|簡單|澗間筆範|減檢剪撿\n聰|聰明|總聽聯|從匆蔥囪\n臣|大臣|巨|沉陳晨塵\n敢|勇敢|政放收數|感趕桿橄\n棒|職棒|捧俸奉|旁膀傍磅\n街|街頭|衝衡衍衙|結階揭皆\n渴|渴望|喝揭歇褐|坷\n烏|烏龜|鳥然無|於屋惡汙\n喝|喝茶|揭渴歇褐|呵訶\n瓶|瓶頸|併拼餅迸|平評屏憑\n森|森林|禁婪|\n旅|旅遊|於族施旁|呂侶鋁履\n午|午餐|乞干先|五舞武伍\n裝|裝置|製奘壯裂|莊妝樁庄\n忘|忘記|芒盲妄忍|望王旺妄\n操|操作|噪燥澡躁|糙\n粗|粗糙|助組姐祖|\n腿|大腿|褪胡脈肥|\n柱|支柱|住往注駐|著住注祝\n砍|砍伐|飲軟吹坎|坎嵌侃檻\n搖|搖頭|遙謠瑤|陶遙謠窯\n沖|沖洗|仲忡|充衝憧忡\n牽|牽引|犀牟犁|千遷簽謙\n沉|沉重|沈況派浪|陳晨塵臣\n沿|沿岸|船鉛沒法|研言嚴延\n紀|世紀|配妃杞圮|計記濟際\n竟|究竟|虎禿羌|境請靜競\n冬|冬天|各|東咚苳鶇\n灰|灰塵|有友布左|揮輝恢徽\n冷|冷氣|鈴玲聆伶|\n驚|驚人|擎警敬駕|經精青京\n冒|冒險|最冉冑|貿茂貌帽\n煙|煙火|甄湮煩燒|燕菸殷焉\n圍|範圍|闈圃囿囷|為維微危\n餐|午餐|粲饜饕|參\n咪|笑咪咪|氣料迷屎|瞇\n團|集團|圖圍圓圈|\n聚|聚集|聲聖|足具據句\n鍋|大鍋飯|過禍渦蝸|過渦郭\n妙|奇妙|吵炒紗抄|廟繆\n洋|海洋|祥詳翔徉|陽揚楊羊\n寒|寒假|完容客寫|含幹汗韓\n嘴|鴨嘴獸|哈喝哪呀|\n伸|延伸|坤紳呻|身深參申\n飽|飽和|跑抱胞泡|保寶堡褓\n泥|水泥|妮昵怩|兒呢尼妮\n沙|沙漠|妙吵炒紗|殺煞紗莎\n緊|緊張|堅賢腎豎|僅儘錦謹\n裳|衣裳|當常黨堂|\n翅|翅膀|技枝肢妓|赤斥熾叱\n膀|肩膀|榜傍螃磅|榜綁\n雪|滑雪|露震雷零|\n梨|雪梨|俐痢犁琍|離麗璃黎\n困|困難|閑固囚囝|睏\n季|四季|孚牢|計記濟際\n反|反應|仄叉|返\n待|等待|侍峙恃|大代帶袋\n綻|綻放|碇靛|戰站占佔\n雞|雞蛋|溪蹊谿|機其期幾\n敬|尊敬|教政放|境請靜竟\n孫|子孫|孢孺|蓀飧\n臂|手臂|譬闢璧劈|比必畢避\n舒|舒適|舔舐|書輸殊疏\n傘|雨傘|命余|散糝\n乘|乘坐|乖乍么乒|成程城承\n涼|清涼|鯨諒掠晾|量良梁糧\n翠|青翠|萃瘁|脆粹萃悴\n康|健康|逮序庫|慷糠\n螞|螞蟻|媽嗎碼瑪|馬嗎碼瑪\n蟻|螞蟻|議儀艤|以已椅倚\n爬|爬山|把吧肥粑|扒琶耙杷\n暗|黑暗|黯諳喑|案岸按黯\n滾|搖滾|流清滿演|袞\n珠|珠算|殊株蛛侏|豬諸朱株\n躲|躲避|剁跺垛|朵垛\n植|植物|殖直材橋|直質值職\n鬼|魔鬼|魔魂魘|軌詭癸晷\n悄|靜悄悄|消銷稍趙|巧愀\n附|附近|符咐駙|父復負富\n甲|甲烷|田中申|假夏賈舺\n裂|分裂|烈裝製|烈獵劣捩\n昭|惡名昭彰|超招紹沼|著招朝釗\n稻|稻米|蹈滔搯|到道倒蹈\n伏|起伏|默吠汱畎|服夫福佛\n蹈|舞蹈|稻滔搯|到道倒稻\n彎|彎曲|蠻巒攣鑾|灣蜿豌\n波|風波|玻彼頗披|般玻撥剝\n招|招生|紹昭沼迢|著朝昭釗\n微|微笑|徵御徽|為維圍危\n散|散步|教政放|\n芒|光芒|忙忘盲妄|忙茫盲氓\n掛|懸掛|褂卦|褂卦\n揚|表揚|楊湯腸煬|陽洋楊羊\n睡|睡覺|唾錘陲捶|說稅\n永|永遠|水求|擁勇泳湧\n爺|老爺|椰揶耶|耶斜邪椰\n軍|冠軍|車|均君鈞囷\n蓋|覆蓋|闔蘭藥菜|概溉丐鈣\n庭|家庭|霆筳店廳|停廷亭蜓\n婦|婦女|掃妹婚姐|復負富附\n飯|吃飯|板版返販|範犯販泛\n幅|幅度|副逼輻蝠|服夫福佛\n志|意志|吉寺忘惡|知至治制\n領|領域|冷齡鈴玲|嶺\n怪|奇怪|恨恢怯怡|\n訴|告訴|拆坼柝|數速素塑\n病|病人|柄炳痛療|並併摒\n復|恢復|複腹馥愎|父負富婦\n護|保護|獲穫鑊|互滬扈謢\n辨|分辨|辦|變便遍辮\n蛾|夜蛾|義俄餓鵝|額俄鵝哦\n糕|糟糕|窯糖粉粗|高膏睪咎\n案|方案|晏氨榮柴|岸暗按黯\n奧|奧運|契奠奕奄|澳傲懊拗\n拜|拜訪|湃|敗\n訪|訪問|彷妨紡仿|放彷紡仿\n熊|無尾熊|態熟烈|雄\n猴|猴子|喉堠|喉侯篌\n失|失去|大天太夫|師詩施溼\n瓣|花瓣|辮辦辯|辦半伴扮\n蜜|甜蜜|蛋蟹螢|祕秘泌覓\n介|介紹|金今令|界解借藉\n紹|介紹|超招昭沼|少召哨邵\n借|借鏡|錯惜措醋|界解介藉\n庫|寶庫|度廣府底|褲酷\n童|兒童|埋哩鯉狸|同洞銅桐\n歐|歐洲|驅軀嘔樞|區嘔鷗毆\n羨|羨慕|盜羞羹|現見縣線\n慕|羨慕|幕墓|目木幕莫\n抄|抄家|省沙妙吵|超鈔\n章|文章|隼早|張彰蟑樟\n窩|一窩蜂|過禍鍋渦|渦\n議|建議|儀蟻艤|意義易食\n羊|山羊|干午卉|陽洋揚楊\n鴨|鴨嘴獸|押舺呷岬|壓呀鴉啞\n鴕|鴕鳥|蛇駝陀舵|駝陀馱酡\n錯|不錯|借措醋鵲|措挫撮厝\n消|消費者|銷悄稍趙|銷蕭宵削\n忍|忍受|仞愈怨慈|稔\n顧|照顧|僱雇額頂|告故固估\n岸|兩岸|岩崖崩崙|案暗按黯\n勇|勇氣|痛恿勢勞|永擁泳湧\n射|注射|尊封|設社葉攝\n突|突然|臭戾穿穹|圖途塗凸\n銀|銀行|跟限退恨|吟淫齦垠\n晒|晒乾|迺恓|殺\n派|派系|脈浪洗測|湃\n抓|抓住|推持技排|\n弓|弓步|引|公工紅功\n血|血液|皿臼|寫\n傷|傷害|殤觴|商湯殤觴\n守|保守|宜宮宣宗|手首\n泡|水泡|跑抱胞飽|炮砲\n抱|抱怨|胞泡飽炮|暴爆豹鮑\n尾|尾巴|髦屏屈|委偉葦娓\n貼|體貼|點站黏佔|帖\n房|房地產|芳仿扇扁|防妨肪坊\n充|充滿|兄允兆兇|衝沖憧忡\n哭|哭泣|咒器嚴|枯窟骷\n顏|顏色|諺頭題類|研言嚴延\n綠|綠色|錄碌剝祿|率律慮壘\n藍|藍色|籃鑑濫艦|蘭籃欄攔\n坡|山坡地|波玻彼疲|潑陂\n險|危險|臉檢撿劍|顯洗鮮冼\n居|居住|屋層尾屆|車且拘沮\n採|採用|踩睬綵|彩采踩睬\n貝|寶貝|目日只|備被背輩\n肚|肚臍|社杜吐牡|度渡杜妒\n唉|唉呀|埃挨欸騃|哀埃挨\n止|防止|上正|只指紙徵\n苗|疫苗|思胃|描瞄\n埋|埋首|裡理哩鯉|霾\n辛|辛苦|辜竿|心新欣薪\n呼|呼吸|哈喝呀唯|乎戲忽惚\n噴|噴射|憤墳|\n吸|吸引|圾汲趿|西希析溪\n梯|電梯|涕剃睇悌|踢剔\n紙|報紙|祇舐織編|只指止徵\n頂|屋頂|訂釘叮汀|鼎酊\n室|教室|屋窒富察|是市世式\n顆|顆粒|課棵裸踝|科柯棵苛\n努|努力|怒弩駑拏|弩\n怕|恐怕|拍伯泉迫|帕\n倒|倒楣|到依仍停|導島禱搗\n瓜|西瓜|爪|括刮蝸呱\n牙|牙齒|矛|涯芽衙蚜\n仙|仙人掌|訕舢汕|先鮮纖掀\n袋|口袋|貸黛岱|大代帶待\n男|男人|另|難南喃楠\n急|緊急|惠忠恣慾|吃及集即\n終|終於|咚約組級|中鐘忠鍾\n塊|冰塊|瑰醜愧槐|會快筷檜\n芝|芝麻|乏艾|之知只支\n麻|麻煩|麼|麼嘛蟆\n咬|咬合|校效較郊|窈舀杳\n澡|洗澡|操噪燥躁|早藻棗蚤\n拾|收拾|給哈恰洽|時實什十\n剩|剩下|嵊劃剛|勝盛聖乘\n蟲|昆蟲|蛋螢蚤|重崇\n座|座椅|挫庭店|作做唑怍\n撿|撿破爛|驗險臉檢|減簡檢剪\n垃|垃圾|位拉粒泣|樂勒肋\n圾|垃圾|級吸汲趿|色塞瑟澀\n膠|塑膠|謬繆戮|教交焦郊\n減|減少|喊鹹緘|簡檢剪撿\n兔|兔子|免兄允兆|吐菟\n農|農民|辱|濃膿噥儂\n夏|夏天|戛|下嚇廈\n趕|趕快|桿悍銲焊|感敢桿橄\n幸|幸福|年平干|行性興姓\n耕|耕耘|阱耗耘|更羹庚粳\n鹿|長頸鹿|府底座|路陸六錄\n瘦|瘦長|病痛療症|受售授壽\n獅|獅子|篩螄|師失詩施\n追|追求|帥逐遺退|椎錐\n枝|枝葉|技肢妓吱|之知只支\n掙|掙扎|靜淨箏睜|正爭徵蒸\n害|傷害|定安完容|駭亥\n救|急救|裘敗啟敬|就究舊舅\n租|出租|助組姐祖|\n窗|窗戶|窮窩窄窺|創瘡囪\n呆|痴呆|果單|待獃\n助|幫助|袓詛剌|著住注祝\n赤|赤字|亦卉|翅斥熾叱\n宮|宮廷|莒宣宗寬|公工紅功\n踩|踩踏|彩採菜睬|彩採采睬\n轎|轎車|橋嬌驕僑|教覺叫較\n壞|破壞|域培均塔|\n隨|隨時|髓隧隴|隋\n群|群眾|裙羚郡|裙\n抬|抬頭|治始胎颱|臺颱檯苔\n堆|堆積|進推維誰|\n景|景氣|涼鯨諒掠|警井頸阱\n忽|忽然|囫刎悲志|乎戲呼惚\n揮|發揮|渾暉諢|灰輝恢徽\n湯|湯匙|場陽揚楊|\n楊|楊桃|場陽揚湯|陽洋揚羊\n米|稻米|木果|靡弭\n粉|奶粉|紛份扮頒|\n野|視野|抒紓妤杼|也冶\n蜂|蜜蜂|峰逢鋒烽|風豐封峰\n料|資料|迷咪屎敉|瞭廖\n湖|江湖|糊蝴瑚醐|和胡糊蝴\n調|調整|週雕綢凋|條迢蜩\n迷|球迷|咪逐遺退|彌謎瀰靡\n逛|逛街|進還通選|\n采|精采|舀菜|採踩睬綵\n盈|盈餘|盡益盤盛|營迎贏螢\n悅|喜悅|說稅脫銳|說月越閱\n錄|紀錄|碌剝祿|路陸六露\n集|集團|宋床隻隼|吃及即極\n匹|匹敵|四區匿匾|否癖痞圮\n閃|閃電|開間關閒|陝\n藏|隱藏|贓蓋茂莫|\n探|探討|琛控掉搖|嘆碳歎炭\n嘻|笑嘻嘻|禧嬉熹|西希吸析\n披|披薩|破被坡波|被批匹霹\n寧|寧靜|室密寶害|凝嚀檸獰\n盒|餐盒|答拿峇閤|和合何河\n擋|擋風|檔噹鐺璫|當黨檔\n替|代替|會曾|弟涕惕屜\n烈|強烈|裂焦熊煮|列裂獵劣\n盡|盡量|益盤盛監|進近禁晉\n商|廠商|同只合問|傷湯殤觴\n店|飯店|廳床廢序|電殿墊奠\n鄰|鄰居|憐鱗麟磷|林臨琳淋\n善|改善|益美義|單扇禪擅\n良|良好|尤斥跟|量涼梁糧\n秘|秘魯|泌鉍|比必畢避\n密|祕密|家實定安|祕秘蜜泌\n跌|下跌|秩迭軼瓞|蝶疊碟迭\n滋|愛滋病|磁沒法|資齊姿茲\n潤|利潤|準油溫洲|\n姿|姿勢|瓷恣咨|資滋齊茲\n勢|趨勢|褻勞努勇|是事市世\n晴|晴天|情清精請|情擎\n鏡|鏡頭|竟鎮|境請靜竟\n羽|羽毛|弱|語與雨宇\n聆|聆聽|領冷零齡|靈零齡鈴\n持|支持|詩待侍峙|遲池馳匙\n頸|頸部|輕徑勁逕|景警井阱\n翁|主人翁|松頌訟忪|嗡鶲\n仔|仔細|好籽代什|子紫姊籽\n證|證明|燈鄧瞪橙|政正症鄭\n續|繼續|瀆贖牘犢|緒序蓄敘\n姨|阿姨|胰咦妹婚|遺移宜疑\n閱|閱讀|闖閩闌闔|說樂月越\n蝌|蝌蚪|蝴蚊科|科柯棵顆\n蚪|蝌蚪|科抖魁枓|斗抖陡枓\n危|危機|卷卮|為維微圍\n況|情況|祝港注源|礦曠\n斑|斑馬|班|班般搬頒\n撈|漁撈|嘮澇|\n井|水井|亞五互亙|景警頸阱\n禁|禁止|焚麓祟禦|進近盡晉\n掉|丟掉|綽悼淖焯|調釣吊弔\n另|另外|夯呆呈|令\n破|破壞|被坡波玻|迫魄珀朴\n咦||姨胰痍|遺移宜疑\n燙|燙傷|盪蕩|趟\n毯|地毯|談淡啖|坦袒忐\n扎|扎根|孔軋|查喳渣楂\n易|容易|囫笏旱昌|意義議食\n差|差異|左巨|插叉荖\n冰|冰河|准凌凋凜|兵屏\n雀|孔雀|雇隼雋|卻確怯鵲\n亭|醉翁亭|亮京享|庭停廷蜓\n荷|荷爾蒙|著花英落|和合何河\n毛|毛病|七丰丢|矛茅髦錨\n蛙|青蛙|街佳封鞋|挖哇窪媧\n推|推出|維誰唯堆|\n背|背景|肯肩脣臀|備被貝輩\n雷|雷射|靈雲雪露|纍擂嫘\n抖|發抖|科蚪枓|斗陡蚪枓\n棵|一棵樹|課顆裸踝|科柯顆苛\n鉛|鉛筆|船沿兌袞|千牽遷簽\n橡|橡皮擦|像模構樓|相像向象\n決|決定|缺訣抉袂|覺角絕掘\n狼|狼狽|浪娘琅踉|郎廊榔螂\n喘|哮喘|端瑞揣惴|舛\n鼓|鼓勵|舒|古股骨滑\n絲|絲毫|績緣縮純|司斯思私\n喊|吶喊|減鹹緘|罕\n耳|耳朵|亦且|爾餌珥邇\n刻|時刻|劾頦列剛|可客克課\n睛|眼睛|猜晴倩蜻|經精青驚\n呱|呱呱叫|孤狐弧|瓜括刮蝸\n猜|猜想|情清精請|\n蝦|魚蝦|假霞暇瑕|瞎\n撥|撥款|廢潑癈|般波玻剝\n乖|乖巧|乘乍|\n偷|偷渡|輸愉喻瑜|\n退|退休|恨狠齦垠|蛻\n洞|黑洞|銅桐酮峒|動凍棟恫\n夕|夕陽|歹歺|系細戲係\n丫|丫頭|酋|壓呀鴨鴉\n印|印象|卸卹|飲蔭\n竹|新竹|析外|逐築燭竺\n筒|萬花筒|洞銅桐酮|統桶\n戶|客戶|斥斤|護互滬扈\n準|標準|淮|准隼\n備|準備|們他個作|被背貝輩\n煮|煮飯|著暑屠奢|主屬矚囑\n祖|祖先|阻粗租沮|組阻袓詛\n餓|飢餓|義俄鵝哦|惡厄愕遏\n碗|飯碗|婉腕蜿惋|晚挽婉宛\n捲|捲入|圈倦蜷鬈|卷\n剛|剛好|鋼綱崗|鋼缸綱崗\n堂|教堂|掌賞裳|糖唐塘膛\n軟|軟體|飲吹坎砍|阮\n搶|搶救|創槍艙瘡|強襁鏹\n材|題材|閉才橋棒|才財裁\n姐|小姐|祖阻粗租|解\n謎|猜謎|瞇訴請|迷彌瀰靡\n異|差異|龔鬨|意義易議\n鬥|鬥爭|門鬧鬨|讀豆逗痘\n勸|勸導|觀歡權灌|券\n悶|苦悶|問聞|燜懣\n閒|休閒|閃閉問間|賢嫌弦銜\n討|討論|村守付耐|\n厭|討厭|原厚厲厄|驗豔宴燕\n胸|胸部|洶|兄凶洶兇\n闊|寬闊|閱閣闢闖|括擴廓\n旦|元旦|貝亘百|但石擔淡\n項|項目|功江攻缸|相像向象\n浮|浮現|俘蜉|服夫福佛\n掌|掌握|常黨堂賞|長漲\n詩|詩人|侍峙恃|師失施溼\n脖|脖子|勃悖餑|百伯博薄\n翻|翻譯|播潘翔翹|番蕃幡\n腰|腰部|胡脈肥肌|要邀喲妖\n臨|面臨|臣臥|林鄰琳淋\n捕|捕捉|補輔鋪埔|補卜哺\n漁|漁船|穌溫洲況|於與餘予\n族|民族|於旅施旁|足卒\n貪|貪汙|念含岑|攤灘癱坍\n紫|紫色|柴髭貲訾|子仔姊籽\n谷|山谷|合|古股鼓骨\n松|松鼠|頌訟忪蚣|鬆嵩忪\n吵|吵架|沙妙炒紗|炒\n健|健康|鍵毽腱|間見件漸\n搭|搭配|塔瘩嗒|答嗒躂\n棚|攝影棚|崩鵬硼|朋逢膨澎\n扭|扭力|紐妞鈕吜|紐鈕\n拼|拼圖|瓶併餅迸|\n伯|老伯|迫柏泊帕|百博薄柏\n牆|圍牆|檣薔嗇|強戕檣薔\n昨|昨天|作炸詐咋|作\n晶|結晶|品焱|經精青驚\n惱|煩惱|腦瑙|腦瑙\n專|專業|導尋尊|磚\n富|豐富|匐宜宮宣|父復負婦\n洪|洪水|拱烘哄栱|紅鴻宏虹\n逗|逗留|頭登短痘|讀豆鬥痘\n豬|豬肝|都緒諸賭|珠諸朱株\n悔|後悔|海梅敏侮|會毀燬\n匆|匆忙|包勾匈勿|從聰蔥囪\n擔|擔心|膽瞻蟾檐|單丹眈簞\n撐|支撐|投推技|稱鐺瞠\n圈|商圈|團圖圍圓|\n舉|舉行|學覺興與|矩沮枸咀\n模|規模|摸漠膜蟆|麼無摩魔\n蝸|蝸牛|過禍鍋窩|瓜括刮呱\n必|必須|系千夭戊|比畢避幣\n橋|橋梁|轎嬌驕僑|喬僑瞧翹\n乙|甲乙丙丁|九乞|以已椅蟻\n典|典型|其共具兵|點\n占|占星|卡卜|沾瞻詹氈\n佩|佩服|珮但像|配沛轡珮\n灘|沙灘|攤癱儺|貪攤癱坍\n珍|珍貴|診趁殄|真針貞甄\n貴|珍貴|貿貪貧貸|會桂櫃跪\n頁|書頁|貝只|業夜葉射\n修|修正|候侯|休羞咻饈\n廚|廚房|廣|除儲雛櫥\n刀|開刀|刃|叨\n載|記載|裁栽哉|在再\n吊|懸吊|匝只|調掉釣弔\n板|地板|版返販阪|版闆阪鈑\n館|圖書館|棺綰倌|管莞\n熟|成熟|塾孰烈|\n盛|盛放|誠成盒盧|成程城承\n串|一連串|申中|\n炮|炮製|跑抱胞泡|跑袍咆刨\n響|影響|饗鄉韾|想享饗餉\n彼|彼此|破被坡波|比筆鄙柀\n研|研究|刑妍邢趼|言嚴延炎\n究|研究|丸突穿窗|就舊救舅\n員|人員|喜呈另吊|原園元源\n配|配備|妃杞圮|佩沛轡珮\n視|電視|規覦覬覲|是事市世\n廂|車廂|箱霜|相香鄉箱\n賽|比賽|塞騫謇|塞\n創|創作|搶槍艙滄|愴\n樓|大樓|摟嘍縷螻|摟嘍螻婁\n技|技術|枝肢妓吱|計記濟際\n巧|技巧|朽兮|悄愀\n層|層次|贈僧憎蹭|曾\n智|智慧|痴蜘普昏|知至治制\n慧|智慧|怎念思態|會繪匯惠\n態|態度|熊能|太泰汰\n婆|外婆|菠娘|繁皤\n鐵|鐵路|鏡鐘鎮針|帖\n硬|硬體|便甦梗埂|應映\n愈|每下愈況|念悉愁|育語與雨\n蒼|蒼蠅|創搶槍艙|倉艙滄\n憶|回憶|億臆噫薏|意義易議\n盪|震盪|蕩燙|當蕩宕\n防|防止|訪彷芳妨|房妨肪坊\n盜|海盜|羨益盤盛|到倒稻蹈\n挖|挖掘|拍探控掉|蛙哇窪媧\n史|歷史|吏名|使始駛屎\n型|造型|荊基塞塑|行刑邢\n蘭|蘭嶼|爛藥藏藍|藍籃欄攔\n敗|失敗|狽啟敬|拜\n榕|榕樹|溶蓉熔鎔|容榮融溶\n堅|堅持|賢腎豎|間監尖肩\n固|固定|圈囚圃囝|告故顧估\n寄|寄生蟲|椅騎倚琦|計記濟際\n歷|歷史|曆歲武|力立利例\n穫|田裡收穫|護獲鑊|和或獲貨\n祕|祕密|泌鉍|密蜜泌覓\n透|透過|誘琇遇途|\n談|座談會|淡毯啖課|彈壇潭譚\n制|制度|到分前利|知至治質\n讚|稱讚|鑽攢|贊\n孔|孔子|扎札軋|恐\n舟|龍舟|丹|洲周州週\n灑|揮灑|驪儷邐鸝|撒\n忌|禁忌|記改紀配|計記濟際\n妒|嫉妒|肩雇|度渡杜肚\n囪|煙囪|因回園四|從聰匆蔥\n遇|遭遇|偶隅耦喁|育語與雨\n鳴|共鳴|鴻鴨鵝鴉|明名銘冥\n臭|臭氧層|突默伏吠|\n匠|工匠|巨匝匡|強將降醬\n換|轉換|喚煥渙|患幻喚煥\n菊|菊花|鞠掬麴|局鞠掬侷\n投|投資|股般役骰|頭骰\n箭|火箭|剪煎|間見建件\n懂|懂事|恨恢|\n慌|恐慌|謊懷慢|荒\n枚|袁枚|牧玫孜赦|沒媒梅眉\n銅|銅板|洞桐酮峒|同童洞桐\n椅|座椅|騎倚琦崎|以已蟻倚\n周|周圍|同只合問|洲州舟粥\n晨|早晨|震脣蜃宸|沉陳塵臣\n壯|壯觀|狀妝戕|狀撞\n嫩|細嫩|嬌奴嫁嫌|\n築|建築|筑第策答|逐竹燭竺\n巢|卵巢|裹窠|朝潮嘲晁\n誠|誠實|城許話計|成程城承\n杜|杜絕|社吐肚牡|度渡肚妒\n鮮|新鮮|祥詳徉佯|先仙纖掀\n繪|繪畫|檜膾劊獪|會慧匯惠\n翔|飛翔|養洋鮮祥|降祥羊詳\n綿|綿延|棉錦|眠棉\n盆|盆栽|盛監盒盟|\n抽|抽獎|迪袖軸柚|\n翼|羽翼|糞羿翌|意義易議\n鬆|輕鬆|菘松髮鬍|松嵩忪\n似|似乎|姒例值健|四食寺飼\n乎|似乎|乃乖乍|戲忽呼惚\n股|股市|般役骰|古鼓骨滑\n欣|欣賞|所近析折|心新辛薪\n賞|欣賞|常黨堂掌|上晌\n紗|面紗|沙妙吵炒|沙殺煞莎\n濕|浸濕|顯隰|師失詩施\n順|順利|訓圳頓項|瞬舜\n摺|存摺|褶熠|折哲轍輒\n隊|軍隊|遂陰階隆|對敦兌\n私|私立|弘稚稿稀|司斯思絲\n廣|廣告|簧府座廠|獷\n郊|郊區|效較咬餃|教交焦膠\n柔|柔軟|茅案架桌|揉蹂\n斜|斜坡|除餘途徐|協鞋脅諧\n映|反映|秧殃怏泱|硬\n剪|剪接|箭煎|減簡檢撿\n逐|逐漸|遺退迎避|竹築燭竺\n移|移民|侈哆|宜疑儀姨\n狀|狀況|壯妝戕|壯撞\n淺|擱淺|錢殘踐賤|遣譴\n染|感染|森柔柴桑|冉\n濃|濃厚|膿噥儂穠|農膿噥儂\n狂|瘋狂|汪旺枉|\n寬|放寬|家實定安|髖\n躍|活躍|戳曜濯擢|說樂月越\n愉|愉快|偷輸喻瑜|於與魚餘\n互|互相|亙亞|護戶滬扈\n葛|杯葛|董蒼萊菌|格革隔閣\n莖|根莖類食物|氫荷蘇蓋|經精青驚\n棋|圍棋|期斯欺淇|其期奇齊\n垂|垂直|重|槌錘陲搥\n略|策略|洛絡駱咯|掠\n枯|枯木|故胡估姑|哭窟骷\n諒|原諒|景涼鯨掠|量亮涼輛\n依|依然|停休伯|一醫衣伊\n牌|品牌|碑脾啤痺|排徘\n察|觀察|蔡祭守宜|查茶搽\n鑽|鑽研|讚攢|\n撲|撲滿|樸僕噗璞|噗仆\n桐|梧桐|洞銅筒酮|同童洞銅\n初|初期|叨釗補複|出齣\n覆|反覆|履覃|父負富婦\n取|採取|恥餌弭珥|曲娶齲\n梢|樹梢|消銷悄稍|燒稍捎\n禮|禮物|醴祇禧祀|裡理里李\n髮|頭髮|鬍鬚髦鬢|法\n肩|肩膀|雇育|間堅監尖\n紛|糾紛|份粉扮盼|分氛芬吩\n鋪|鋪陳|補輔捕埔|撲噗仆\n尋|尋找|帚尹|巡循詢旬\n柳|柳丁|留貿聊昴|綹\n質|品質|資費賽買|直值職執\n岬|海岬|鴨押匣舺|假夏甲賈\n岩|岩石|宕泵|研言嚴延\n菇|香菇|蒜蓉蒐|家骨孤估\n豆|豆腐|旦白|讀鬥逗痘\n累|累積|胃緊繁|蕾壘儡磊\n斧|斧頭|交斤斥|父府輔腐\n黏|黏土|點站貼佔|年拈鯰\n液|血液|腋掖|業夜葉射\n毒|病毒|母每毋|讀獨頓瀆\n敵|敵人|適滴摘嘀|的迪笛狄\n尺|公尺|戶灰|齒恥侈呎\n蟬|蟬聯|戰彈禪闡|單纏禪蟾\n碌|忙碌|綠錄剝祿|路陸六錄\n鋸|拉鋸戰|踞据裾|足具劇據\n睜|睜開|靜淨掙諍|正爭徵蒸\n誤|錯誤|娛蜈許話|物務惡悟\n費|消費者|賽買貨貴|廢肺沸吠\n齒|牙齒|齡齣齲|尺恥侈呎\n幕|開幕|墓暮募摹|目木莫墓\n啟|啟示|敬攻敵敏|起豈杞乞\n紋|皺紋|蚊汶玟|文聞蚊雯\n舌|舌頭|舍|折\n論|不論|輪淪綸掄|\n壓|壓力|饜靨魘|呀鴨鴉啞\n輩|一輩子|悲翡斐裴|備被背貝\n乃|乃是|九丸|奶迺\n巨|巨大|巧巫|足具劇據\n趁|趁機|珍診疹殄|襯讖\n溜|溜冰|榴瘤遛餾|\n漫|漫畫|饅鰻幔謾|慢曼蔓幔\n盼|期盼|紛份粉扮|判拚叛畔\n恍|恍然|晃胱觥|晃謊幌\n悟|孫悟空|語梧晤唔|物務惡誤\n愚|愚蠢|遇偶寓隅|於與魚餘\n笨|笨拙|缽苯|坌\n拆|拆除|訴坼柝|差釵荖\n耍|玩耍|要安汝囡|\n極|積極|林樹格條|吃及集即\n村|農村|付肘忖紂|皴\n皇|皇帝|皂|黃煌惶凰\n帝|皇帝|旁常帶|的地第弟\n肯|肯定|肩腎脣胃|墾懇啃\n牢|套牢|字|勞嘮撈\n島|島嶼|鳥鳳|導倒禱搗\n央|中央|盎|秧殃鴦泱\n漆|油漆|膝清滿|七妻戚欺\n凌|凌晨|陵稜菱綾|靈零齡鈴\n幽|幽默|函|優憂悠攸\n晃|一晃眼|晁昆昂昊|恍謊幌\n擠|擁擠|濟劑臍儕|己幾給濟\n漸|逐漸|慚汽洋減|間見建件\n橘|橘子|劀譎|局菊鞠掬\n耀|閃耀|躍翹|要樂藥鑰\n嘆|感嘆|味嗎吸|探碳炭\n捨|捨棄|啥指投推|舍\n窮|貧窮|窺窯竊竄|瓊\n適|適合|敵滴摘嘀|是事市世\n慣|習慣|實怕慢忙|觀冠貫灌\n獨|獨立|觸燭濁鐲|讀毒頓瀆\n官|官員|家實定安|關觀冠棺\n靈|心靈|雪露震雷|零齡鈴陵\n敏|敏感|海梅悔侮|憫閩皿泯\n旋|旋轉|於族旅施|懸玄漩璿\n律|法律|津聿彼徑|率綠慮壘\n曾|曾孫|酋|增憎\n伐|步伐|找划戔|發\n絢|絢麗|詢筍殉峋|旋眩渲\n伍|退伍|代什|五舞午武\n鷹|貓頭鷹|應膺|應英嬰櫻\n琴|鋼琴|琵琶瑟|勤秦芹禽\n弦|心弦|炫眩泫|閒賢嫌銜\n盤|方向盤|磐槃盛盒|般胖蟠磐\n礁|礁石|瞧蕉憔樵|教交焦膠\n佇|佇立|貯倫佳付|著住助注\n擺|擺脫|襬|百襬\n露|透露|璐震雷|路陸六錄\n鼠|老鼠|舅兒|數屬暑署\n劃|規劃|剛刊刺|化話華樺\n矮|矮小|魏逶|藹靄欸\n偕|白頭偕老|階諧楷揩|協鞋斜脅\n奉|奉獻|奔奏奪奈|風鳳縫諷\n獻|貢獻|獃狀|現見縣線\n醫|醫生|翳醬|衣依伊漪\n療|治療|寮症疾痕|聊僚遼寥\n訓|訓練|圳馴誰訂|訊孫迅遜\n衛|衛生|諱緯街衝|為位未味\n雜|雜誌|難離雖|咱砸\n診|診斷|珍趁殄|枕疹縝\n藥|藥物|礫菜藏藍|要樂耀鑰\n捐|捐獻|鵑娟絹涓|身鵑娟涓\n款|貸款|敖|\n倫|倫理|淪綸掄|論輪淪崙\n凱|凱旋|皚覬獃愷|慨楷愷\n勒|勾勒|功助動|樂垃肋\n蹟|奇蹟|積績債嘖|機其期幾\n歲|歲月|歷武|碎隧遂穗\n蘇|蘇聯|藏若茶藍|甦穌酥囌\n觸|接觸|燭濁鐲躅|處畜矗黜\n克|克服|充兄允兆|可客刻課\n障|障礙|彰蟑樟璋|丈漲帳脹\n礙|障礙|擬凝疑|愛艾隘曖\n付|付出|耐肘忖紂|父負富婦\n豪|豪華|毫|號毫嚎壕\n版|出版|飯板返販|板闆阪鈑\n職|職棒|織幟熾|直質值執\n描|描述|貓瞄喵錨|苗瞄\n基|基本|棋欺淇琪|機其期幾\n礎|基礎|確破礙硬|處楚杵\n攻|攻擊|紅功江項|公工紅功\n畢|畢業|畏異|比必避幣\n折|挫折|所近析欣|哲摺轍輒\n棄|放棄|業果樂|氣器企汽\n攀|攀登|礬擊擎|番潘\n登|登場|痘荳癸|燈\n峰|高峰|逢鋒蜂烽|風豐封瘋\n擁|擁有|臃揮播|永勇泳湧\n朗|明朗|期朋服朦|\n穆|穆斯林|程積稱稅|目木幕莫\n洲|歐洲|酬況港注|周州週舟\n嚴|嚴重|哭單|研言延炎\n驗|經驗|險臉檢撿|豔宴燕厭\n挑|挑選|逃眺姚頫|\n戰|挑戰|彈禪蟬撣|站占暫佔\n標|標準|漂飄瓢嫖|飆彪鑣鏢\n氧|氧氣|養姜恙庠|養仰癢\n丘|山丘|兵丕丞|秋邱蚯鰍\n麵|麵包|緬湎麴|面瞑\n拋|拋棄|拍探控掉|泡\n薄|薄弱|簿籍籠籌|百伯博柏\n烙|烙印|路客格略|落勞絡\n咖|咖啡|迦伽枷珈|喀\n哩|咖哩|裡理童埋|裡理里李\n甩|甩掉|用甫甬甭|\n醬|醬油|獎蔣漿鏘|強將降匠\n殼|貝殼|段殺殿毀|咳\n郁|濃郁|賄囿鮪侑|育語與雨\n酸|果酸|俊梭峻駿|痠\n壽|壽險|籌濤|受售授瘦\n醋|吃醋|錯惜借措|數趣促簇\n既|既然|即卻|計記濟際\n蒙|啟蒙|著花英落|盟濛朦萌\n嚮|嚮往||相像向象\n茫|茫然|茂莫莊荒|忙芒盲氓\n駛|行駛|驅騎騰馳|始史屎矢\n托|托兒所|託吒|託脫拖\n烤|燒烤|拷銬|考拷\n瞬|瞬間|眺瞇瞎眨|順舜\n際|國際|漈除隨|計記濟技\n英|英國|苦草芯芥|應嬰櫻鷹\n濟|經濟|擠劑臍儕|計記際技\n徵|象徵|徽黴|正爭蒸掙\n融|金融|隔膈嗝|容榮溶絨\n阻|阻止|助組姐祖|組祖袓詛\n震|地震|晨脣蜃宸|陣鎮振枕\n跨|跨越|誇垮胯|胯\n塔|金字塔|搭嗒|\n訊|資訊|迅汛託訓|訓孫迅遜\n隆|乾隆|陣隱隔陶|龍籠嚨聾\n棟|梁棟|陳凍鶇|動洞凍恫\n疊|重疊|壘宜|蝶跌碟迭\n乳|乳房|乾亂乩|女汝\n鐘|分鐘|撞幢憧瞳|中終忠鍾\n敲|敲門|稿搞槁|蹺橇鍬\n齊|整齊|齋|其期奇旗\n奏|節奏|奠奢奕|驟揍\n鳳|鳳梨|鷥鷲鳶|風奉縫諷\n筋|傷腦筋|符篇籍籠|金今禁津\n斗|墨斗|米|抖陡蚪枓\n劈|雷劈|避壁臂譬|被批匹披\n啪|劈里啪啦|啞唸吱|趴葩\n蔗|甘蔗|遮鷓摭|這浙鷓\n稽|稽查|穗秤穢稼|機其期幾\n簧|彈簧|廣橫磺潢|黃皇煌惶\n兄|兄弟|免兔允兆|胸凶洶兇\n憂|憂心|慮慶|優悠幽攸\n陷|陷入|餡焰掐諂|現見縣線\n阱|陷阱|耕限降|景警井頸\n即|即使|卻印既|吃及集極\n損|虧損|韻隕勛殞|筍\n爭|競爭|爬爪爵|正徵蒸掙\n貧|貧窮|盆忿岔坌|頻蘋嬪顰\n敘|敘述|除餘途徐|續緒序蓄\n述|描述|怵朮週逃|數術樹束\n奮|興奮|奧套奔奏|分份憤糞\n揀|揀菜|練鍊煉闌|減簡檢剪\n陰|陰影|階隆陣隱|因音姻殷\n毫|絲毫|豪氅|號豪嚎壕\n彷|彷彿|放防訪芳|放訪紡仿\n彿|彷彿|佛沸拂狒|服夫福佛\n拖|拖延|施迤|託脫托\n培|培養|陪倍賠剖|陪賠裴荖\n養|培養|氧餐饗饕|仰氧癢\n磨|折磨|摩魔靡糜|麼無模摩\n耐|耐心|討村付肘|奈\n鹽|鹽埕|鹼|研言嚴延\n盎|盎然|英映秧殃|\n璧|原璧歸趙|避壁臂譬|比必畢避\n歸|回歸|薛|規瑰傀鮭\n趙|原璧歸趙|消銷悄稍|照召罩兆\n秦|秦俑|春舂|琴勤芹禽\n弱|脆弱|羽|若偌\n氏|攝氏|民|是事市世\n朝|宋朝|韓戟朦朧|著招昭釗\n武|武器|歷歲|五舞午伍\n遞|傳遞|褫遺|的地第弟\n膽|大膽|擔瞻蟾檐|撢撣\n殺|自殺|殿毅殷毆|沙煞紗莎\n騙|欺騙|編遍偏篇|片\n尚|尚未|同回|上\n佛|佛教|彿沸拂狒|\n遙|遙遠|搖謠瑤|搖陶謠窯\n夠|能夠|多夥|構句購勾\n缽|托缽|笨苯|般波玻撥\n緣|邊緣|經總統|原員園元\n廟|祖廟|床廢序庫|妙繆\n宿|宿命|害富察寒|數速訴素\n霜|風霜|想箱廂湘|雙孀\n毅|毅然|段殺殿殼|意義易議\n慚|慚愧|漸暫嶄塹|殘蠶\n愧|羞愧|塊瑰醜槐|歸潰饋匱\n慮|考慮|感應慶|率綠律壘\n束|結束|本樂東|數術樹述\n潔|清潔|清滿演|結節傑捷\n甚|甚至|甘甜|慎腎滲蜃\n懶|懶惰|籟瀨癩獺|覽攬纜欖\n惰|懶惰|隋情性|度墮踱舵\n儀|儀式|議蟻艤|遺移宜疑\n亂|混亂|乾乳乩|\n梳|梳子|流琉硫|書輸舒殊\n髒|髒亂|髓骸骼骯|贓\n插|插畫|拉找招|差叉荖\n塵|塵埃|漉轆|沉陳晨臣\n叢|叢林|受曼叟|從淙琮\n暢|順暢|楊揚腸場|唱倡悵\n眺|眺望|跳桃挑逃|跳\n黎|黎明|黏黍|離麗璃梨\n陡|陡峭|徒|斗抖蚪枓\n峻|險峻|酸俊梭痠|菌俊郡駿\n碩|碩士|煩碼碰|數爍朔鑠\n覽|展覽|鑒覺|懶攬纜欖\n遺|遺址|潰饋退|移宜疑儀\n焰|火焰|陷餡閻掐|驗豔宴燕\n拂|吹拂|費佛彿沸|服夫福佛\n蜿|蜿蜒|碗婉腕惋|灣彎豌\n蜒|蜿蜒|誕涎筵|研言嚴延\n怨|抱怨|苑怎念思|院遠願苑\n艱|艱難|難漢歎|間堅監尖\n燦|燦爛|璨澯|璨澯\n氛|氣氛|氣氧氫氯|分紛芬吩\n慶|慶祝|度廣府底|親磬罄\n蘿|蘿蔔|鑼邏籮囉|羅螺鑼邏\n蔔|蘿蔔|菌薪葡|百伯博薄\n漿|岩漿|獎蔣醬鏘|將江疆僵\n蒸|蒸發|蓮荷蘇蓋|正爭徵掙\n祭|祭祀|票禁|計記濟際\n粿|碗粿|課棵顆巢|果裹\n艾|方興未艾|花英苦|愛礙隘曖\n菌|細菌|蒙苗董|俊峻郡駿\n端|極端|瑞喘揣惴|\n漢|漢堡|艱歎淨漫|和汗憾撼\n豐|豐富|喜豎|風封峰瘋\n裹|包裹|課棵顆巢|果粿\n迫|強迫|怕伯柏泊|破魄珀朴\n陀|佛陀|蛇駝舵鴕|駝馱鴕酡\n螺|陀螺|騾嫘|羅蘿鑼邏\n製|製造|掣制裁裴|知至治制\n繩|繩子|蠅經總統|\n繞|環繞|燒曉澆翹|\n踢|踢毽子|賜錫剔惕|梯剔\n笛|長笛|油抽宙迪|的敵迪狄\n傅|師傅|博搏膊縛|復負富婦\n縫|縫合|蓬篷|逢馮\n惡|惡化|堊患忍恩|餓厄愕遏\n劇|戲劇|據遽噱|足具據句\n孝|孝順|字存荖|校笑效肖\n眾|民眾|從巫|中重種仲\n效|效果|郊絞救敗|校孝肖嘯\n嗓|嗓子|嘴哈喝|\n俠|小飛俠|峽狹頰挾|峽霞狹暇\n恩|感恩|茵思態息|\n引|引擎|弔強張彈|飲隱癮蚓\n厚|濃厚|原厲厭厄|後候后逅\n承|承認|丞|成程城盛\n泰|泰山|秦舂春|太態汰\n莊|莊嚴|裝奘|裝妝樁庄\n搬|搬家|操據擔|班般頒斑\n埃|塵埃|挨唉欸騃|哀挨唉哎\n漠|沙漠|模摸膜蟆|沒默脈莫\n羅|侏羅紀|罷罰罹羈|蘿螺鑼邏\n袍|長袍|抱胞泡飽|炮咆刨\n駱|駱駝|路客格略|落洛絡酪\n駝|駱駝|蛇陀舵鴕|陀馱鴕酡\n窪|低窪|窟窒窈|挖蛙哇媧\n堤|堤岸|提題匙醍|提題啼蹄\n莫|切莫|蓋茂莊荒|沒默脈末\n札|札記|孔扎軋|炸扎紮閘\n鴿|鴿子|給答拿哈|哥歌割戈\n餵|餵養|喂偎猥|為位未味\n湊|拼湊|揍使候何|\n陌|陌生|院陸陽際|沒默脈莫\n澎|澎湃|膨測潮湖|烹亨抨砰\n判|判斷|伴胖畔拌|盼拚叛畔\n索|探索|系等|所鎖瑣\n返|返回|飯板版販|反\n顛|顛倒|鎮慎填闐|巔滇癲\n磁|磁場|滋慈孳|詞慈辭瓷\n綁|綁架|梆綠紙織|膀榜\n辰|時辰|晨|沉陳晨塵\n未|未來|果木|為位味衛\n昆|昆蟲|皆屁庇疪|混坤崑焜\n淳|淳樸|敦郭醇諄|脣醇屯鶉\n播|傳播|潘蟠幡皤|薄簸擘亳\n局|當局|司展居屋|菊橘鞠掬\n授|教授|把提接打|受售壽瘦\n省|臺省|沙妙吵炒|\n攝|拍攝|懾躡囁|設社葉射\n憑|憑藉|惡患忍慮|平評瓶屏\n仗|打仗|杖使候何|障丈漲帳\n陋|簡陋|陣隱隔陶|露漏鏤\n獲|獲得|穫鑊|和或貨禍\n獎|得獎|蔣漿醬槳|講蔣槳\n皆|皆是|批昆屁|結接街階\n週|週年|調雕綢凋|洲州舟粥\n宙|宇宙|笛胄官室|皺晝咒縐\n汐|汐止|多名矽飧|系細戲係\n漲|漲大|洗測潮湖|障丈帳脹\n缺|缺乏|訣抉袂|闕\n斷|不斷|斬|段緞鍛\n繽|繽紛|濱檳鬢嬪|賓濱檳瀕\n鍵|關鍵|健毽腱|間見建件\n彈|飛彈|禪蟬撣憚|但石擔淡\n鋼|鋼琴|剛綱|剛缸綱崗\n傾|傾向|穎潁|清輕青卿\n鑰|鑰匙|銷錯錄鐵|要樂藥耀\n匙|湯匙|提題堤醍|持遲池馳\n茁|茁壯|屈拙祟黜|著卓濁灼\n湛|精湛|堪勘斟葚|戰站占暫\n俯|俯視|腐腑|父府輔腐\n跡|痕跡|奕弈亦|機其期幾\n聳|聳立|縱蹤慫樅|悚慫\n脈|動脈|派脫胞胡|賣麥邁\n含|包含|念貪岑|寒幹汗韓\n嘹|嘹亮|療瞭僚遼|療聊僚遼\n舍|校舍|含合|設社葉射\n般|一般|役骰船航|搬頒斑扳\n穗|稻穗|蕙穢|歲碎隧遂\n黝|黝黑|窈拗蚴坳|有友蚴酉\n膚|皮膚|臂胃膏|夫敷孵\n膛|胸膛|螳瞠|堂糖唐塘\n徒|信徒|陡後從很|圖突途塗\n否|是否|盃丕甭|不\n柴|火柴|些紫髭貲|儕\n燒|發燒|繞曉澆翹|稍梢捎\n惠|優惠|念思態息|會慧繪匯\n施|實施|於族旅旁|師失詩溼\n幹|幹部|翰乾|贛\n歪|歪風|否甭|\n茂|繁茂|若茶花英|貿貌冒帽\n講|演講|構購溝搆|獎蔣槳\n輸|輸出|偷愉喻瑜|書舒殊疏\n贏|贏家||營迎盈螢\n素|因素|毒責紊累|數速訴塑\n譬|譬如|避壁臂闢|副闢屁僻\n豔|鮮豔|豌豇|驗宴燕厭\n刺|刺激|策利別制|次伺\n稟|稟告|廩澟|屏餅秉柄\n賦|賦予|鵡斌|父復負富\n揶|揶揄|爺椰|爺耶斜邪\n揄|揶揄|偷輸愈愉|於與魚餘\n確|正確|鶴榷破礙|卻雀怯鵲\n咀|咀嚼|助組宜姐|舉矩沮枸\n嚼|細嚼慢嚥|嘴哈喝|\n糙|粗糙|糖粉粗糊|操\n範|範圍|箱符篇籍|飯犯販泛\n襲|襲擊|籠聾壟蘢|習息惜席\n餘|盈餘|途徐斜敘|於與魚予\n駁|反駁|驕騙駝騷|百伯博薄\n纍|果實纍纍|壘儡|雷鐳擂嫘\n迴|巡迴|徊蛔洄|回蛔洄\n冠|皇冠|冥冤冗冢|關觀官棺\n蘋|蘋果|瀕藍蓮|平評瓶屏\n溢|洋溢|隘港注源|意義易議\n悉|熟悉|番悲志忘|西希吸析\n屬|屬於|屋層尼尾|數暑署鼠\n逝|逝世|哲誓浙|是事市世\n啞|沙啞|惡堊椏|雅\n艘|一艘船|瘦搜嫂颼|騷搔臊繅\n航|航空|坑杭炕吭|行杭吭\n歉|道歉|賺嫌謙縑|欠倩茜縴\n閉|閉幕|閒閃闆|比必畢避\n哄|鬧哄哄|異供洪拱|轟烘\n嗯||吧呼啊|\n稚|幼稚園|進推維誰|知至治制\n挨|挨罵|埃唉欸騃|哀埃唉哎\n握|掌握|喔渥屋|臥沃喔渥\n架|架構|茄迦伽枷|價假駕嫁\n滑|滑雪|猾鶻|華劃嘩划\n按|按照|鞍胺桉|案岸暗黯\n雕|雕塑|調週綢凋|凋鯛貂鵰\n威|威脅|咸成|委萎偎崴\n沾|沾染|點站店貼|占瞻詹氈\n汁|果汁|什計針|之知只支\n爽|清爽|爾爻|\n炸|爆炸|作昨詐咋|乍柵吒詐\n凍|冷凍|陳棟鶇|動洞棟恫\n郎|新郎|那都部鄉|廊狼榔螂\n婚|婚姻|娜妳婉媳|昏葷\n媒|媒體|謀煤|沒梅眉玫\n眉|眉頭|盾盲省|沒媒梅玫\n扁|扁平|扇扉戾扈|貶匾\n尖|尖兵|少尚|間堅監肩\n肢|肢體|技枝翅妓|之知只支\n億|億萬富翁|憶臆噫薏|意義易議\n潛|潛力|簪僭|前錢乾虔\n覓|覓食|妥舀孚|密祕秘蜜\n偏|偏遠|編遍騙翩|篇扁翩\n擊|攻擊|繫摯摹|吃及集即\n逃|逃避|跳桃挑眺|桃陶萄淘\n逼|逼近|福幅副輻|\n欺|欺負|期斯基棋|七妻漆戚\n幼|幼稚園|肋觔叻|有又右誘\n荒|荒謬|花英落華|慌\n倍|倍數|部培陪賠|備被背貝\n豹|獵豹|的約釣灼|報抱暴爆\n雉|帝雉|疾|知至治制\n延|延伸|址扯趾祉|研言嚴炎\n降|降低|絳附陳障|強將匠醬\n值|價值|植殖直|直質職執\n程|過程|埕逞積稱|成城承盛\n遍|普遍|偏騙翩蝙|變便辯辨\n彰|彰化縣|障蟑樟璋|張章蟑樟\n潮|潮流|嘲朝湖洞|朝巢嘲晁\n置|位置|署罩罪|知至治制\n褲|牛仔褲|袖袍襯裙|庫酷\n扣|折扣|如知加鳴|寇叩釦佝\n補|補助|捕鋪埔浦|捕卜哺\n舊|依舊|舅舀|就究救舅\n鈴|馬鈴薯|領玲聆伶|靈零齡陵\n羞|害羞|羨羹羔羌|修休咻饈\n皺|皺紋|趨雛縐鄒|宙晝咒縐\n勉|勉強|晚挽娩輓|免冕緬娩\n胃|胃口|思雷累苗|為位未味\n飲|飲食|軟吹坎砍|引隱癮蚓\n德|道德|待復律彼|得\n避|避免|僻透遇途|比必畢幣\n距|距離|拒矩鉅炬|足具劇據\n宣|宣傳|宗寬審宇|暖喧軒暄\n妝|化妝品|狀壯戕|裝莊樁庄\n忠|忠實|衷盅|中終鐘鍾\n批|批評|枇紕砒蚍|被匹披霹\n評|批評|坪秤抨砰|平瓶屏憑\n編|編輯|遍偏騙翩|邊鞭蝙\n織|組織|幟熾|之知只支\n帽|帽子|帆幢幟帖|貿茂貌冒\n戴|愛戴|戒截戚|大代帶待\n絕|絕對|經總統結|覺角掘訣\n蓆|蓆棚|蕭萎蕙|習息惜席\n津|津貼|建律|金今禁筋\n蚊|蚊子|紋虔汶玟|文聞紋雯\n博|博士|搏傅膊縛|百伯薄柏\n叮|叮嚀|打頂訂釘|丁釘盯町\n超|超過|招紹昭沼|抄鈔\n願|願意|源嫄頂順|院遠怨苑\n茶|茶葉|荼著花英|查察搽\n謐|靜謐|試談課|密祕秘蜜\n苔|海苔|治始胎抬|臺抬颱檯\n溪|溪流|雞蹊谿|西希吸析\n甘|甘心|廿|乾肝干竿\n醇|膽固醇|敦郭淳諄|純脣屯淳\n泉|礦泉水|帛泰|全權卷拳\n撒|撒野|推持技排|\n爛|燦爛|欄攔瀾斕|濫瀾\n舔|舔吮|添|靦腆忝\n哦||義俄餓鵝|\n盞|一盞茶工夫|錢殘淺踐|展斬嶄輾\n玉|玉山|王土士|育語與雨\n莓|草莓|海梅敏悔|沒媒梅眉\n胞|細胞|泡飽炮袍|包炮褒孢\n衝|衝突|腫鍾踵|充沖憧忡\n碰|碰到|研確破踫|踫\n壁|壁畫|臂譬璧劈|必畢避幣\n寺|寺院|志吉|四食似飼\n尼|尼古丁|匕尺屏尿|兒呢泥妮\n偉|偉大|衛違諱緯|委尾葦娓\n后|皇后|戶|後候厚逅\n株|植株|珠殊蛛侏|珠豬諸朱\n挺|挺立|蜓霆筳鋌|艇\n喚|呼喚|換煥瘓渙|換患幻煥\n邀|邀請|激繳|要腰喲妖\n抹|抹滅|沫秣|\n麥|麥當勞|卒|賣脈邁\n丹|牡丹花|主凡丸|單擔耽眈\n杖|虎杖|仗村材|障丈漲帳\n仰|信仰|迎抑|養氧癢\n致|導致|臻|知至治制\n炎|肝炎|狄杰煮焚|研言嚴延\n陸|陸續|睦陽際除|路六錄露\n免|避免|兔奐|勉冕緬娩\n副|副總裁|福幅逼輻|父復負富\n爍|閃爍|藥礫鑠|數碩朔鑠\n椏|枝椏|惡啞堊|壓呀鴨鴉\n繫|聯繫|擊細紀|系細戲係\n繁|繁榮|緊素累|煩凡藩帆\n墨|水墨|黑默嘿|沒默莫末\n嫵|嫵媚|撫蕪|五舞午武\n媚|媚力|楣湄嵋|妹昧寐袂\n簇|簇擁|篩笨笛籲|數趣促卒\n鵑|杜鵑|捐娟絹涓|身捐娟涓\n渾|渾身|運揮暈暉|魂餛\n玫|玫瑰|牧枚孜赦|沒媒梅眉\n瑰|玫瑰|塊醜愧槐|規歸傀鮭\n毀|毀滅|段殿殼毅|會悔燬\n嬌|嬌客|橋轎僑矯|教交焦膠\n曇|曇花|暈暮|談彈壇潭\n苞|花苞|跑抱胞泡|包胞炮褒\n勁|強勁|經輕徑頸|境請靜竟\n萎|萎縮|矮魏逶|委威偎崴\n蕉|香蕉|瞧礁憔樵|教交焦膠\n裙|裙子|群窘郡|群\n桃|桃園縣|挑逃眺姚|逃陶萄淘\n拌|涼拌|伴判胖畔|辦半伴扮\n蒜|大蒜|茂莫莊荒|算\n誇|誇張|跨垮胯|夸\n脆|乾脆|跪詭桅|翠粹萃悴\n韓|韓國|朝戟|寒含幹涵\n醃|醃製|掩淹庵俺|煙燕菸殷\n辣|辛辣|速悚剌敕|落臘蠟剌\n芥|芥蒂|界尬疥|界解介借\n末|週末|本果東未|沒默脈莫\n鷗|海鷗|歐驅軀嘔|區歐嘔毆\n划|划船|找伐戔|華劃滑嘩\n槳|螺旋槳|獎蔣漿醬|獎講蔣\n惜|可惜|錯借措醋|習息席襲\n焚|焚化爐|禁森琳淋|墳\n屏|屏東縣|展局居屋|平評瓶憑\n巒|山巒|彎戀蠻攣|攣鑾孿鸞\n尊|尊重|猶奠遒猷|遵樽鱒\n賢|賢慧|緊堅腎豎|閒嫌弦銜\n簍|竹簍|數樓摟屢|摟\n供|提供|洪拱烘哄|公工紅功\n崎|崎嶇|椅寄騎倚|其期奇齊\n嶇|崎嶇|歐驅軀嘔|區曲驅屈\n樵|樵夫|瞧蕉礁憔|橋喬僑瞧\n壺|茶壺|壹索|和湖胡糊\n疲|疲倦|破被坡波|比皮罷脾\n憊|疲憊|恐忽悲志|備被背貝\n桶|垃圾桶|通痛勇誦|統\n渡|偷渡|踱鍍|度杜肚妒\n埕|鹽埕|程逞|成程城承\n查|調查|疸李森|察茶搽\n營|經營|莒|迎盈贏螢\n稿|投稿|敲搞槁|搞槁\n輯|編輯|緝揖楫|吃及集即\n訣|祕訣|快決缺抉|覺決角絕\n須|必須|衫杉願頂|虛鬚墟吁\n務|服務|矜|物惡誤悟\n嶄|嶄新|漸暫慚塹|展斬盞輾\n傍|依傍|膀榜螃磅|旁棒膀磅\n町|西門町|可打頂訂|丁釘叮盯\n盯|盯梢|打頂訂釘|丁釘叮町\n娓|娓娓道來|屘姨姊|委尾偉葦\n役|服役|設投股般|意義易議\n眶|眼眶|框筐劻|框筐匡\n資|投資|姿瓷恣咨|滋齊姿茲\n弗|無遠弗屆|弓弔|服夫福佛\n屆|屆時|展局居屋|界解介借\n聯|聯合國|朕耿|連蓮廉憐\n蒐|蒐集|塊瑰醜愧|颼餿\n某|某些|酣柑鉗坩|\n惑|誘惑|念思態息|和或獲貨\n泛|廣泛|貶眨砭|飯範犯販\n據|根據|遽噱|足具劇句\n敞|寬敞|躺倘趟淌|場廠氅\n僕|僕人|撲樸噗璞|葡樸菩蒲\n侍|侍者|時特持詩|是事市世\n愣|愣住|惟憾|\n頓|牛頓|純肫沌鈍|盾遁沌鈍\n戒|戒毒|羿戍戎戊|界介借藉\n搧|搧風|揮播抽|扇珊衫杉\n熄|熄滅|媳螅|習息惜席\n菩|菩薩|部培陪倍|葡樸僕蒲\n薩|菩薩|蓮荷蘇蓋|摋颯\n觔|翻觔斗|男另幼肋|金今禁津\n弄|玩弄|弊弁弈|\n痛|痛苦|勇療症|慟\n魔|魔術|摩磨嘛靡|麼無模摩\n咒|詛咒|兄兇|宙皺晝縐\n奪|爭奪|奮套奔奏|鐸掇\n湧|洶湧|踴清滿演|永擁勇泳\n汽|汽車|洋減沙波|氣器企妻\n繼|繼續|編紛納|計記濟際\n價|價值|便備件低|假架駕嫁\n趴|趴在地上|分只叭扒|啪葩\n吼|吼聲|孔|\n獸|鴨嘴獸|猷獃|受售授壽\n鎖|鎖定|瑣銀銷錯|所索瑣\n箱|箱子|廂霜符篇|相香鄉廂\n眠|催眠|泯抿岷|棉綿\n恨|仇恨|很眼根銀|\n搗|搗亂|操據擔|導倒島禱\n霧|蓮霧|雲雪露震|物務惡誤\n伶|伶俐|領冷零齡|靈零齡鈴\n俐|俐落|梨莉痢犁|力立利歷\n餡|餡子|陷焰閻掐|現見縣線\n膩|細膩|腰腸脹|泥逆溺匿\n存|存在|子孩孔|\n概|大概|慨溉既|蓋溉丐鈣\n骨|骨髓|胃|古股鼓滑\n粥|八寶粥|弼溺|洲周州週\n撞|撞擊|鐘幢憧瞳|狀壯\n薑|生薑|僵殭韁|將江疆漿\n矯|矯正|橋轎嬌驕|角腳餃繳\n騰|折騰|滕謄|疼藤籐謄\n荔|荔枝|協脅|力立利歷\n零|零件|震雷霧霍|靈齡鈴陵\n粒|粒子|拉垃泣靖|力立利歷\n秀|優秀|孕扔禿|宿袖繡臭\n削|削減|消銷悄稍|穴\n嘗|嘗試|常黨堂掌|長常腸償\n癮|過癮|瘤瘡癢瘍|引飲隱蚓\n杯|杯子|坏|背悲碑卑\n坎|坎坷|飲軟吹砍|砍嵌侃檻\n坷|坎坷|何河奇阿|可渴\n洛|洛陽|路格略絡|落絡駱酪\n縷|一縷|數樓摟屢|旅呂侶鋁\n炊|野炊|飲軟吹坎|吹\n緩|緩慢|暖援媛|\n濺|濺溼|測湖|間見建件\n瘋|瘋狂|諷楓嵐|風豐封峰\n鞠|鞠躬|菊掬麴|局菊橘掬\n躬|鞠躬|夷穹|公工紅功\n畔|河畔|伴判胖拌|判盼拚叛\n藤|藤椅|籐蘭藥|騰疼籐謄\n碎|破碎|醉粹悴猝|歲隧遂穗\n稜|稜線|陵凌菱綾|楞\n訝|驚訝|呀雅鴉邪|亞軋揠\n瘡|痔瘡|創搶蒼槍|創窗囪\n徐|不疾不徐|除餘途斜|\n瀰|瀰漫|獼溪潔溝|迷謎靡獼\n碼|號碼|媽嗎瑪闖|馬嗎瑪螞\n悠|悠閒|怎念思態|優憂幽攸\n悲|悲哀|翡斐裴蜚|背杯碑卑\n懼|恐懼|臞衢|足具劇據\n徜|徜徉|躺敞倘趟|長常腸嘗\n徉|徜徉|養洋鮮祥|陽洋揚楊\n釣|釣魚|的約豹灼|調掉吊弔\n蛹|蝶蛹|通痛勇誦|永擁勇泳\n褪|褪衣|腿袓褂|\n睹|目睹|著都暑豬|肚賭堵篤\n灌|灌溉|觀歡權勸|觀冠慣貫\n腹|腹部|復複馥愎|父復負富\n曉|揭曉|燒繞澆翹|小篠\n晾|晾乾|景涼鯨諒|量亮涼輛\n限|限制|退恨痕狠|現見縣線\n階|階段|諧楷偕揩|結接街揭\n颱|颱風|治始胎抬|抬檯苔台\n尤|尤其|大犬|由遊油游\n支|支持|皮反|之知只隻\n檜|檜木|繪膾薈劊|會快塊筷\n鹹|鹹水|感減喊緘|閒賢嫌弦\n董|董事長|動種衝腫|懂\n源|資源|愿嫄原汽|原員園元\n陳|陳述|凍棟鶇|沉晨塵臣\n輔|輔導|補捕鋪埔|父府腐撫\n縮|收縮|蓿宿純|梭莎嗦娑\n坊|作坊|放房防訪|方芳\n懸|懸掛|思態息急|旋玄漩璿\n汪|汪洋大海|狂旺枉|\n純|單純|頓肫沌鈍|脣醇屯淳\n樸|樸實|撲僕噗璞|葡菩僕蒲\n執|執行|执|質值職植\n暴|暴力|晨暑暮暈|報抱爆豹\n馨|溫馨|聲韾磬罄|心新辛欣\n涯|生涯|捱流清滿|牙芽衙蚜\n套|一套|契夷奠奢|\n境|環境|鏡增塔堆|請靜竟競\n緻|精緻|綠紙織繼|知至治制\n絡|聯絡|路格略洛|落洛駱酪\n梁|橋梁|粱樂|量良涼糧\n係|關係|孫供依仍|系細戲夕\n峽|海峽|狹俠頰挾|霞狹俠暇\n飾|服飾|餓餵餃飼|是事市世\n殿|宮殿|殺殼毀毅|電店墊奠\n曳|拖曳|更曾|意義易議\n蝕|侵蝕|餅餓餵餃|時實什十\n勝|優勝|騰朦|盛聖乘剩\n負|負責|敻責貨貴|父復富婦\n函|來函|出凸凶凹|寒含幹汗\n責|負責|貨貴貿貪|則擇澤嘖\n災|火災|巡焚|栽哉\n禍|車禍|過鍋渦蝸|和或獲貨\n殘|殘障|淺踐賤棧|蠶慚\n辭|辭職|辦辯辨|詞慈磁瓷\n哀|悲哀|衰|埃挨唉哎\n愁|鄉愁|悲志忘|籌酬仇綢\n環|環境|珍璃玻瑞|還寰桓圜\n諸|諸侯|都豬緒賭|珠豬朱株\n懈|不懈|蟹邂|謝契蟹械\n諾|承諾|偌喏|懦糯喏\n瞧|瞧不起|蕉礁憔樵|橋喬僑翹\n稀|稀有|烯唏欷|西希吸析\n邁|邁進|厲癘|賣脈麥\n醜|醜聞|塊瑰愧蒐|丑吜瞅\n烘|烘托|異供洪拱|轟哄\n酥|酥軟|和利委季|蘇甦穌囌\n吳|我姓吳|呈另|無亡吾梧\n宴|喜宴|害富察寒|驗豔燕厭\n翩|翩然|編遍偏篇|偏篇扁\n帳|帳單|張脹悵賬|障丈漲脹\n紉|縫紉機|忍韌仞|認任韌刃\n顯|顯示|濕隰須|險洗鮮冼\n蓬|蓬勃|縫篷|朋逢膨澎\n坦|平坦|但袒靼|毯袒忐\n瞰|鳥瞰|憨橄|看\n濁|濁水溪|獨觸燭鐲|著卓灼啄\n肌|肌肉|飢脫胞胡|機其期幾\n吞|吞嚥|癸合含|\n寸|尺寸|才|吋\n奔|奔波|賁|賁\n猛|猛烈|艋蜢錳|艋蜢錳\n欠|欠缺|次矛|歉倩茜縴\n丟|丟掉|丘|\n票|股票|栗賈粟|漂驃\n足|滿足|是|卒\n吉|吉普車|志寺告|吃及集即\n欲|欲望|卻俗裕浴|育語與雨\n吱|麻雀吱吱叫|技枝肢翅|之知只支\n喳|嘰嘰喳喳|渣楂|查扎渣楂\n慰|安慰|蔚熨|為位未味\n跪|下跪|脆詭桅|會貴桂櫃\n掀|掀起|據換採|先鮮仙纖\n浪|浪費|娘狼琅踉|\n姑|姑娘|估枯咕沽|家骨孤估\n速|速度|辣悚剌敕|訴素塑宿\n雄|高雄市|肱雅雉|熊\n碧|碧潭|磨磬|比必畢避\n框|鏡框|眶筐劻|眶筐匡\n俗|民俗|欲裕浴峪|\n佳|佳作|鞋娃桂蛙|家加嘉傢\n唐|荒唐|府底座|堂糖塘膛\n宜|便宜|疽宮宣宗|遺移疑儀\n聖|聖誕|呈塑望|勝盛乘剩\n桑|滄桑|樂榮|喪\n貨|貨幣|貴貿貪貧|和或獲禍\n增|增加|層贈僧憎|曾憎\n疾|疾病|病痛症|吃及集即\n截|截然|戴戒戚|結節潔傑\n疼|疼痛|終咚苳氡|騰藤籐謄\n袖|領袖|油抽迪軸|秀宿繡臭\n摸|觸摸|模漠膜蟆|\n企|企業|止令介今|氣器汽妻\n淹|淹沒|庵俺醃閹|煙燕菸殷\n蠟|蠟燭|獵臘邋鬣|落臘辣剌\n摘|摘取|適敵滴嘀|齋\n籠|籠罩|寵龐蘢|龍隆嚨聾\n秧|插秧|英映盎殃|央殃鴦泱\n糟|糟糕|遭槽嘈漕|遭\n憐|可憐|鄰鱗麟磷|連聯蓮廉\n飼|飼養|詞伺祠|四食似寺\n憤|憤怒|噴墳|分份奮糞\n怒|憤怒|努弩呶駑|\n胡|胡亂|故估姑枯|和湖糊蝴\n鼻|鼻子|奔|\n嚇|恐嚇|啦喊吸|和喝荷賀\n恐|恐龍|鞏筑忽悲|孔\n蛇|蛇行|駝陀舵鴕|折舌\n鯨|鯨魚|景涼諒掠|經精驚京\n潑|活潑|廢撥癈|坡陂\n豎|豎立|緊堅賢腎|數術述束\n扇|桃花扇|栩房扁扉|單善禪擅\n曹|曹植|會書曾|槽嘈漕\n秤|磅秤|評坪抨砰|稱\n堵|防堵|著都暑豬|肚賭睹篤\n桿|保險桿|趕悍銲焊|感趕敢橄\n宰|主宰|梓鋅莘|仔載\n割|切割|瞎豁轄|哥歌戈擱\n梭|穿梭|酸俊峻痠|縮莎嗦娑\n澄|澄清湖|證燈鄧瞪|成程城承\n頑|頑皮|完玩阮沅|完玩丸烷\n肥|減肥|把吧粑靶|腓\n珊|珊瑚|刪柵姍跚|山扇衫杉\n瑚|珊瑚|湖糊蝴鬍|和湖胡糊\n丑|小丑|並丕丞|醜吜瞅\n葵|海葵|揆睽|魁揆奎睽\n亢|高亢|凡肌朵飢|抗炕伉\n薔|薔薇|牆檣|強牆戕檣\n薇|紫薇|萌蔚藻蘊|為維圍危\n漩|漩渦|璇油溫洲|懸玄璿\n渦|漩渦|過禍鍋窩|窩\n催|催眠|摧璀|衰摧崔\n粼|波光粼粼|鄰|林臨鄰琳\n濤|波濤|籌禱鑄疇|桃逃陶萄\n洶|洶湧|胸|兄胸凶兇\n凹|凹凸|出凸凶函|坳\n溝|溝通|講構購搆|句勾鉤枸\n蘊|蘊藏|草葉蘭藥|運韻孕暈\n煤|煤炭|媒謀|沒媒梅眉\n礦|礦泉水|擴曠獷|況曠\n兵|士兵|岳乒乓|冰屏\n蓄|儲蓄|搐董蒼萊|續緒序敘\n鬃|馬鬃|崇綜棕粽|從宗縱蹤\n蹄|羊蹄甲|蒂締啼諦|提題堤啼\n鋒|先鋒|峰逢蜂烽|風豐封峰\n蹲|蹲俯|遵樽鱒|敦墩燉\n譯|翻譯|擇釋澤繹|意義易議\n丁|園丁|不上下|釘叮盯町\n鏟|鏟子|鈞錐釗|闡諂\n焦|焦點|售熟烈|教膠郊嬌\n炒|炒作|沙妙吵紗|吵\n蔥|洋蔥|總聰|從聰匆囪\n扒|扒開來|分只叭趴|巴八吧芭\n楓|楓樹|瘋諷嵐|風豐封峰\n醉|麻醉|碎粹悴猝|最罪蕞\n蘚|苔蘚植物|鮮|顯險洗鮮\n暮|暮色|幕墓寞募|目木幕莫\n祥|祥和|洋鮮翔徉|降羊翔庠\n凝|凝聚|礙擬|寧嚀檸獰\n縣|縣長|納練絲|現線限獻\n凰|鳳凰|鳳皇|黃皇煌惶\n麒|麒麟|期斯基棋|其期奇齊\n麟|麒麟|鄰憐鱗磷|林臨鄰琳\n潭|日月潭|譚撢罈蕈|談彈壇譚\n籟|天籟|懶瀨癩獺|賴睞瀨癩\n恆|永恆|怕慢|橫衡\n普|普遍|碰踫並昏|譜埔浦圃\n嶺|山嶺|崑崙嵌|領\n隔|區隔|融膈嗝|格革閣葛\n颳|颳風|活話括甜|瓜括刮蝸\n穩|穩定|隱種科程|吻\n賀|朝賀|架駕茄|和喝荷嚇\n序|程序|廣府底|續緒蓄敘\n祠|生祠|飼伺|慈辭磁瓷\n馳|馳騁|他地她牠|持遲池匙\n卦|八卦山|街佳封鞋|掛褂\n拱|拱手|異供洪烘|鞏栱\n橫|縱橫|磺潢|衡恆\n帆|帆船|汎帳帽帕|煩凡繁藩\n椰|椰子|爺揶|爺耶斜邪\n李|行李|仔囝朵柴|裡理里哩\n籌|籌碼|燾籮籬籟|愁酬仇綢\n募|募款|模幕摸墓|目木幕莫\n饅|饅頭|慢漫蔓鰻|蔓蠻瞞蹣\n屁|屁股|批皆昆庇|副譬闢僻\n預|預算|野抒紓妤|育語與雨\n訂|訂定|釘叮汀盯|定釘碇\n揉|揉合|蹂持技排|柔蹂\n喪|奔喪|長|桑\n爐|出爐|驢顱鱸臚|蘆盧廬顱\n淚|眼淚|捩唳戾|類累\n絞|心絞痛|校效較郊|角腳餃繳\n喔||握渥|呵\n胼|胼手胝足|瓶屏併拼|便駢\n胝|胼手胝足|底低抵邸|之知只支\n繭|抽絲剝繭|蓿蕈薺薊|減簡檢剪\n孺|婦孺|儒蠕懦糯|如儒蠕嚅\n篇|篇幅|匾籍籠籌|偏扁翩\n控|控制|腔倥掉搖|空\n鰍|泥鰍|愁揪啾鞦|秋丘邱蚯\n磋|切磋|搓嗟蹉嵯|差搓荖蹉\n規|規劃|扶伕|歸瑰傀鮭\n激|刺激|邀繳派浪|機其期幾\n僅|不僅|勤謹覲瑾|緊儘錦謹\n蟋|蟋蟀|蟬蠟螞|西希吸析\n蟀|蟋蟀|摔蛛蜿螂|率帥\n鍬|鐵鍬|愁揪啾鰍|敲蹺橇\n益|利益|善盤盛監|意義易議\n擇|選擇|釋譯澤繹|則責澤嘖\n伙|伙伴|秋狄耿|火\n暉|春暉|運揮渾暈|揮灰輝恢\n嬉|嬉戲|嘻禧熹|西希吸析\n構|結構|購溝搆|夠句購勾\n呈|呈現|皇笙|成程城承\n劑|劑量|濟擠臍儕|記濟際技\n緒|情緒|都豬諸賭|續序蓄敘\n湍|湍急|端瑞喘揣|\n痕|痕跡|痛療症疾|\n吻|口吻|物易忽囫|穩\n艇|遊艇|庭挺蜓霆|挺\n賺|賺錢|廉嫌歉謙|傳轉撰饌\n狹|狹窄|峽俠頰挾|峽霞俠暇\n窄|狹窄|作怎昨炸|\n渠|溝渠|梁|麴瞿鴝臞\n蘆|葫蘆|爐驢廬顱|爐盧廬顱\n葦|蘆葦|衛圍偉違|委尾偉娓\n遮|遮掩|蔗鷓摭|折螫\n廬|廬山|爐蘆驢顱|爐蘆盧顱\n宋|宋朝|困床閑|送誦頌訟\n軾|詩人蘇軾|試拭|是事市世\n側|側面|測惻鍘|策測冊廁\n貌|面貌|貓豹貂|貿茂冒帽\n析|分析|近折欣祈|西希吸溪\n縱|縱使|蹤慫樅|從綜粽\n浴|浴室|卻俗欲裕|育語與雨\n蔽|蒙蔽|幣弊撇瞥|比必畢避\n酷|殘酷|造靠浩皓|庫褲\n鷺|白鷺鷥|露璐潞|路陸六錄\n鷥|白鷺鷥|鷺鶯|司斯思私\n蔚|蔚藍|慰熨|為位未味\n廈|大廈|座康庭|下夏嚇\n鑲|鑲嵌|讓嚷釀壤|相香鄉箱\n燕|燕子|無熱照|驗豔宴厭\n暫|暫時|嶄塹|站占佔顫\n駐|進駐|住往注柱|著住助注\n腸|小腸|場陽揚湯|長常嘗償\n臥|臥室|化臨|握沃喔渥\n崇|崇拜|綜棕粽淙|重蟲\n頌|歌頌|松翁訟忪|送宋誦訟\n喬|喬遷|商茍|橋僑瞧翹\n肺|肺葉|沛芾|費廢沸吠\n咳|咳嗽|孩該刻核|殼\n擦|摩擦|操據擔|\n疑|懷疑|疏疋|遺移宜儀\n嫂|大嫂|瘦搜艘颼|掃\n厲|厲害|原厚厭癘|力立歷例\n劉|我姓劉|劇列劃剛|流留榴瘤\n銘|座右銘|茗酩|明名鳴冥\n霄|雲霄|消銷悄稍|消銷蕭宵\n暈|頭暈|運揮渾暉|氳\n紡|紡織|放房防訪|放訪彷仿\n擴|擴大|礦曠獷|括闊廓\n櫃|衣櫃|模構樓|會貴桂跪\n購|購買|溝搆贈貶|夠構句勾\n啡|咖啡|排徘腓緋|非飛菲妃\n渣|殘渣|喳楂|查扎喳楂\n妨|不妨|放房防訪|房防肪坊\n纜|電纜|攬欖|覽懶攬欖\n蕩|掃蕩|盪燙|當盪宕\n漾|春心蕩漾|樣湊溢泣|樣養恙怏\n優|優勢|擾憂偏偶|憂悠幽攸\n雅|優雅|呀鴉訝邪|啞\n榮|繁榮|螢瑩鶯縈|容融溶絨\n撫|撫摸|蕪嫵|父府輔腐\n痍|瘡痍|姨胰咦|遺移宜疑\n淵|淵源|清滿演治|冤宛鴛鳶\n託|信託|托宅吒訓|脫托拖\n膝|膝蓋|漆脈肥肌|西希吸析\n隱|隱藏|穩隔陶阻|引飲癮蚓\n鼎|金鼎獎|弊|頂酊\n鞭|鞭炮|鞋靴鞍鞠|邊編蝙\n昂|昂貴|迎仰抑|\n臍|臍帶|濟擠劑儕|其期奇齊\n埂|田埂|便硬甦梗|頸梗耿哽\n檳|檳榔|濱繽鬢嬪|賓濱繽瀕\n榔|檳榔|廊螂瑯啷|郎廊狼螂\n栽|栽培|載裁哉|災哉\n汙|汙染|迂吁紆圩|於屋惡烏\n廠|廠商|氅敞康庭|敞氅\n循|循環|遁徑彷彿|尋巡詢旬\n均|平均|鈞場|軍君鈞囷\n瘧|瘧疾|謔痴癮疹|虐謔\n措|措施|錯惜借醋|錯挫撮厝\n贈|贈送|增僧憎蹭|\n拯|拯救|拉找招拿|整\n振|振興|娠賑侲|陣鎮震枕\n封|封建|卦佳娃桂|風豐峰瘋\n卯|卯足全力|卵印|\n亨|大亨|交亮京享|哼\n癒|痊癒|瘡癢瘍|育語與雨\n綜|綜合|棕粽淙琮|從縱粽\n聊|無聊|柳泖|療僚遼寥\n馴|溫馴|訓圳|尋巡循詢\n仿|仿冒|放防訪彷|放訪彷紡\n默|幽默|伏吠汱畎|沒脈莫末\n譜|光譜|調論語讀|普埔浦圃\n敦|敦促|郭醇淳諄|蹲墩燉\n競|競爭|站端竭竣|境請靜竟\n乏|缺乏|芝之乎|法罰閥筏\n審|評審|蕃家實|嬸沈瀋\n瑞|祥瑞|端喘揣惴|銳睿芮\n維|維持|誰唯堆稚|為微圍危\n卓|卓越|卑卒卉|著濁灼啄\n鉅|艱鉅|距拒矩炬|足具劇據\n儘|儘管|燼偏偶|緊僅錦謹\n囑|遺囑|矚嘴|主屬煮矚\n貢|貢獻|空責貨賞|共供\n褐|褐色|喝揭渴葛|和合何河\n圃|菜圃|補輔捕鋪|普譜埔浦\n蔬|蔬菜|茫莖蓄芽|書輸舒殊\n壤|土壤|讓嚷釀鑲|嚷\n籽|菜籽|好李仔囝|子仔紫姊\n龐|龐大|籠襲寵攏|旁彷膀傍\n倦|疲倦|捲蜷|圈卷眷絹\n廢|廢紙|癈廠康|費肺沸吠\n秉|秉持|雪尹|屏餅柄丙\n銷|銷售|悄稍趙削|消蕭宵削\n沮|沮喪|助組宜姐|舉矩枸咀\n屢|屢次|樓摟嘍縷|呂侶鋁履\n挫|挫折|座唑|錯措撮厝\n扳|扳手|飯版返販|班般搬頒\n頹|頹勢|額頂頓|\n寂|寂寞|菽惄家實|吃及集即\n幻|幻想|幼|換患喚煥\n塞|阻塞|賽騫謇|色圾瑟澀\n焉|焉能|鳥馬|煙燕菸殷\n兀|突兀|天正百旦|物務惡誤\n測|預測|側惻鍘|策側冊廁\n謂|所謂|喟渭蝟|為位未味\n腕|手腕|碗婉蜿惋|萬惋\n署|地檢署|羅置罪罷|數屬暑鼠\n斤|公斤|斥|金今禁津\n碑|口碑|牌脾啤睥|背悲杯卑\n裔|華裔|裝|意義易議\n仍|仍然|奶扔休付|\n穎|新穎|傾潁|影景潁\n簽|簽名|驗險臉檢|千牽遷謙\n拭|擦拭|試軾|是事市世\n淙|淙淙流水|崇綜棕粽|從叢琮\n獵|獵豹|臘蠟邋|列烈裂劣\n銜|銜接|荇桁|閒賢嫌弦\n域|區域|惑或培|育語與雨\n沼|沼澤|超招紹昭|找爪\n澤|沼澤|擇釋譯繹|則責擇嘖\n孤|孤獨|狐弧呱|家骨估姑\n遷|變遷|選運造|千牽簽謙\n喧|喧囂|渲暄|宣暖軒暄\n瀑|瀑布|爆曝|暴鋪曝\n豚|海豚|豬豫|屯臀魨囤\n哺|哺乳類|補輔捕鋪|補捕卜\n捷|捷運|睫婕|結節潔傑\n軀|軀體|驅嘔樞鷗|區曲驅屈\n肪|脂肪|放房防訪|房防妨坊\n蹤|追蹤|縱慫樅|從宗縱棕\n偵|偵測|禎任價便|真珍針貞\n警|警察|敬譬誓|景井頸阱\n額|金額|喀順頓|俄鵝哦娥\n顎|下顎|愕萼鄂|惡餓厄愕\n脅|威脅|協肩|協鞋斜諧\n棲|棲息|淒悽萋|七妻漆戚\n壇|政壇|顫擅氈檀|談彈潭譚\n涵|內涵|流清滿演|寒含幹汗\n譟|鼓譟|操燥澡躁|造燥灶躁\n鏽|不鏽鋼|蕭嘯簫|秀宿袖臭\n錨|拋錨|貓描瞄喵|毛矛茅髦\n牧|牧師|玫枚孜赦|目木幕莫\n窺|窺見|竊竄窘竅|虧盔\n琉|琉璃|流梳硫|流留劉榴\n璃|玻璃|離漓現理|離麗黎梨\n逆|逆轉|朔|泥溺膩匿\n愕|錯愕|顎萼鄂|惡餓厄遏\n峭|峭壁|消銷悄稍|翹竅俏鞘\n韌|韌性|忍仞紉|認刃飪仞\n鍛|鍛鍊|緞鑑鍋鋒|斷段緞\n魄|魄力|習怕拍伯|破迫珀朴\n遂|順遂|隊追逐|歲碎隧穗\n逸|安逸|冤菟|意義易議\n墮|墮落|橢塑塵|度惰踱舵\n屈|委屈|茁居屋|區驅趨軀\n邃|深邃|遷遙邀|歲碎隧遂\n琥|琥珀|唬|虎滸唬\n珀|琥珀|習怕拍伯|破迫魄朴\n嚏|打噴嚏|唸吱咱喃|弟替涕惕\n薰|薰陶|醺燻|勛醺葷熏\n陶|陶藝|淘掏啕|桃逃萄淘\n恬|恬淡|活話括甜|田甜填闐\n罷|選罷法|羅置罪署|爸把伯霸\n掩|掩飾|淹俺醃鵪|眼演衍儼\n扉|心扉|排悲啡輩|非飛啡菲\n藉|藉口|籍蘭藥菜|界解介借\n寞|寂寞|幕墓暮募|沒默脈莫\n擅|擅長|壇顫氈檀|單善扇禪\n摯|誠摯|墊蟄|知至治制\n誼|友誼|設調論語|意義易議\n詠|吟詠|泳護訴請|永擁勇泳\n吟|呻吟|矜黔衿|銀淫齦垠\n墜|墜落|壁塞塑塵|綴惴贅\n惦|惦念|踮恃悸懾|電店殿墊\n遐|遐思|假霞蝦暇|峽霞狹俠\n抵|抵達|低邸柢砥|底邸柢砥\n脊|脊柱|脣背|己幾給濟\n顫|顫動|壇擅氈檀|戰站占暫\n甦|復甦|便硬梗埂|蘇穌酥囌\n澗|溪澗|簡淵澀|間見建件\n幢|鬼影幢幢|鐘撞憧瞳|床\n夥|夥伴|課棵裸踝|火\n鵪|鵪鶉|掩淹庵俺|安鞍庵胺\n鶉|鵪鶉|敦郭醇淳|純脣醇屯\n啾|唧唧啾啾|愁揪鰍鞦|糾赳揪鳩\n傻|傻瓜|價便備|\n辱|屈辱|討村守付|入褥縟\n糊|模糊|湖蝴鬍瑚|和湖胡蝴\n憾|遺憾|撼怕慢|和漢汗撼\n售|銷售|誰唯堆稚|受授壽瘦\n煩|煩惱|碩燒爐爛|凡繁藩帆\n嵐|山嵐|瘋諷楓|蘭藍籃欄\n蹦|蹦蹦跳跳|繃蹄趾踴|榜繃迸泵\n鯉|鯉魚|裡理童埋|裡理里李\n篙|在康河上撐篙|稿敲搞膏|高糕膏睪\n丈|丈夫|犬|障漲帳脹\n鉤|鉤爪|狗拘枸苟|句溝勾枸\n嵌|鑲嵌|崖崩巔|千牽遷簽\n妥|妥協|覓舀孚|橢\n諫|諫臣|練鍊揀煉|間見建件\n覷|面面相覷|墟噓|去趣闃\n晏|河清海晏|案按鞍胺|驗豔宴燕\n犯|犯罪|狂猶氾|飯範販泛\n罪|犯罪|羅置署罷|最醉蕞\n政|政府|征怔放收|正證症鄭\n譽|榮譽|嶼歟攀|育語與雨\n委|立委|季姿妥娑|尾偉葦娓\n婉|婉拒|碗腕蜿惋|晚碗挽宛\n瓷|瓷磚|資姿恣茨|詞慈辭茲\n鑄|鑄造|籌濤禱疇|著住助注\n佐|佐證|任|左\n虛|空虛|處虐虔虞|需須鬚墟\n琺|琺瑯|瑤瓏|\n瑯|琺瑯|廊榔螂啷|郎廊狼榔\n嘉|嘉義|售喜|家加佳傢\n勤|勤勞|僅謹覲瑾|琴秦芹禽\n邦|聯邦|蚌那都部|幫傍梆\n痠|痠痛|俊梭峻駿|\n漏|漏洞|流清滿演|露陋鏤\n哲|哲學|逝誓浙|折摺轍輒\n慷|慷慨|糠愉慘憐|康糠\n慨|感慨|概溉|凱楷愷\n竭|衰竭|喝揭渴葛|結節潔傑\n煞|煞氣|照熟烈|霎\n鑼|銅鑼|蘿邏籮囉|蘿螺邏籮\n謹|謹慎|僅勤覲瑾|緊僅儘錦\n凳|冷板凳|證燈鄧澄|鄧澄瞪蹬\n帷|帷幕|進推維售|為維微圍\n齣|兩齣戲|狗拘鉤枸|出初\n襯|襯衫|襟襖褐袱|趁讖\n饗|饗宴|響饕|想響享餉\n虔|虔誠|紋蚊紊吝|前錢乾潛\n祈|祈禱|所近析折|其期奇齊\n巫|巫婆|坐夾|於屋惡汙\n侷|侷限|跼價便|菊橘鞠掬\n詳|詳細|洋鮮祥翔|降祥羊翔\n賓|賓館|賣責貨賞|濱檳繽瀕\n熙|康熙|熟烈然|西希吸析\n攘|擾攘|讓嚷釀壤|瓤\n躂|蹓躂|韃撻|答搭嗒\n添|增添|舔流清滿|天\n遼|遼闊|療瞭僚寮|療聊僚寥\n浸|浸泡|侵深濟|進近盡禁\n殊|特殊|珠株蛛侏|書輸舒疏\n衡|平衡|術衛街衝|橫恆\n卷|問卷|券卮|圈倦眷絹\n茸|鹿茸|取恥餌弭|容榮融溶\n泳|游泳|詠海流清|永擁勇湧\n舵|舵手|蛇駝陀鴕|度墮惰踱\n禦|防禦|票禁祭|育語與雨\n摻|摻雜|慘滲糝|\n殖|繁殖|值植|直質值職\n雌|雌性|些紫柴疵|差疵荖\n蜥|蜥蜴|晰淅皙|西希吸析\n蜴|蜥蜴|踢賜錫剔|意義易議\n夭|夭折|必系千戊|要腰邀喲\n罐|罐子|觀歡權灌|觀冠慣貫\n勃|勃起|脖悖餑|百伯博薄\n隙|空隙|阻陷陪陌|系細戲係\n檔|檔案|擋噹鐺璫|當黨擋\n挪|挪用|哪娜|哪娜儺\n寢|寢具|寬審宇寧|\n寓|公寓|遇偶愚隅|育語與雨\n悻|悻悻然離開|倖睪|行性興幸\n浩|浩劫|造酷皓梏|好號耗皓\n瀚|浩瀚|測潮湖|和漢汗憾\n晷|焚膏繼晷|綹|鬼軌詭癸\n縝|縝密|鎮慎填顛|診枕疹\n盲|盲目|忙忘芒妄|忙茫芒氓\n腐|腐敗|府廉廖康|父府輔撫\n螢|螢幕|勞榮瑩鶯|營迎盈贏\n羔|羔羊|秋炎伙狄|高糕膏睪\n訛|訛稱|花貨靴|額俄鵝哦\n孵|孵化|浮孚俘|夫膚敷\n柢|根柢|底低抵邸|底抵邸砥\n瀲|水光瀲灩|測潮湖|練戀鍊煉\n灩|水光瀲灩|滬濘瀛|驗豔宴燕\n濛|迷濛|朦檬矇|蒙盟朦萌\n亦|亦然|亭亨亢|意義易議\n浙|浙江|哲逝誓|這蔗鷓\n杭|杭菊|抗航坑炕|行航吭\n州|美國加州|洲川|洲周週舟\n罩|籠罩|羅置罪署|照召趙兆\n恰|恰當|給哈拾洽|洽\n喻|比喻|偷輸愉瑜|育語與雨\n栗|苗栗縣|票賈粟|力立利歷\n謙|謙卑|賺廉嫌歉|千牽遷簽\n瑩|晶瑩|勞榮螢鶯|營迎盈贏\n剔|挑剔|踢賜錫惕|梯踢\n偎|依偎|餵喂猥|委威萎崴\n併|合併|瓶拼餅迸|病並摒\n攏|拉攏|籠襲寵龐|壟隴\n巡|巡迴|這過道進|尋循詢旬\n摔|摔角|蟀操據擔|衰\n偽|偽裝|優傷係修|為位未味\n嘲|自嘲|潮廟|朝潮巢晁\n纏|糾纏|織繼編|單禪蟬蟾\n蔓|蔓延|慢漫饅鰻|慢漫曼幔\n遭|遭遇|糟槽嘈漕|糟\n匪|盜匪|排悲啡輩|菲翡斐誹\n濱|海濱|檳繽鬢嬪|賓檳繽瀕\n儉|勤儉|驗險臉檢|減簡檢剪\n涉|涉及|頻滿演治|設社葉射\n崗|崗位|剛鋼綱|港\n獷|粗獷|擴礦曠|廣\n誘|誘惑|透琇莠|有又幼右\n晰|清晰|蜥淅皙|西希吸析\n餌|誘餌|取恥茸弭|爾耳珥邇\n徘|徘徊|排悲啡輩|排牌\n徊|徘徊|迴蛔洄|懷槐淮踝\n鯰|鯰魚|唸捻稔|年黏粘拈\n澈|清澈|徹撤轍|徹撤轍掣\n漣|漣漪|蓮鏈槤|連聯蓮廉\n漪|漣漪|濤洩澄|一醫衣依\n頒|頒獎|紛份粉扮|班般搬斑\n妻|妻子|秦奏|七漆戚欺\n酵|發酵|教哮|校笑效孝\n姻|婚姻|咽胭|因音陰殷\n圜|轉圜|還環寰鬟|還環寰桓\n慎|謹慎|鎮填顛嗔|甚腎滲蜃\n諮|諮詢|試談課講|資滋齊姿\n苟|因循苟且|狗拘鉤枸|狗枸\n肅|嚴肅|肇聿|數速訴素\n締|取締|蒂啼蹄啻|的地第弟\n驟|步驟|駐驕騙駝|奏揍\n臟|心臟|膽|藏葬奘\n軸|軸距|油抽迪袖|\n蒂|芥蒂|締啼蹄諦|的地第弟\n拒|拒絕|距矩鉅炬|足具劇據\n尷|尷尬|藍籃鑑濫|乾甘肝干\n尬|尷尬|界芥疥|\n券|證券|拳眷卷|勸\n旗|花旗|於族旅施|其奇齊棋\n忡|怔忡|忠沖仲衷|充衝沖憧\n赴|遠赴|外仆訃朴|父復負富\n槍|槍擊|創搶艙滄|將搶腔鏘\n韁|脫韁之馬|僵薑殭|將江疆漿\n駕|駕駛|架茄騖驁|價假架嫁\n驅|驅動|歐軀嘔樞|區曲屈軀\n抑|抑制|迎仰昂|意義易議\n辯|辯論|辦辨|變便遍辨\n捏|拿捏|涅持技|\n攔|攔截|蘭爛欄瀾|蘭藍籃欄\n滔|滔天|稻蹈搯|叨掏饕搯\n擂|擂臺|蕾鐳|雷纍鐳嫘\n筵|筵席|誕蜒涎|研言嚴延\n席|主席|常希幫幕|習息惜襲\n菱|菱形|陵凌稜綾|靈零齡鈴\n睽|眾目睽睽|葵揆|魁葵揆奎\n竊|偷竊|竅窟窒窈|切妾愜鍥\n賠|賠償|部培陪倍|培陪裴荖\n朱|朱雀|本未|珠豬諸株\n耗|消耗|眊耕耘耙|好號浩皓\n綢|絲綢|調週雕凋|籌愁酬仇\n繆|未雨綢繆|膠謬寥廖|謀牟哞眸\n毋|毋寧|母每毒|無亡吳吾\n掘|挖掘|崛倔|覺決絕訣\n瓦|瓦解|凡|\n饈|珍饈|飩餉餛|修休羞咻\n勿|切勿|匆勾匈勻|物務惡誤\n患|患者|愈您怨|換幻喚煥\n嚎|嚎啕大哭|壕蠔濠|號豪毫壕\n率|率先|卒|帥蟀\n喉|喉嚨|猴堠篌|猴侯篌\n嚨|喉嚨|籠襲寵攏|龍隆籠聾\n哆|哆嗦|移爹侈|多\n嗦|囉嗦|咳唉哦|縮梭莎娑\n惺|惺惺相惜|醒猩腥|星興猩腥\n忪|怔忪|松翁頌訟|中終鐘忠\n蓮|花蓮縣|鏈蘭藥菜|連聯廉憐\n雁|雁陣|雀雇|驗豔宴燕\n喏|應喏|諾惹匿偌|諾懦糯\n澳|蘇澳|襖懊噢燠|奧傲懊拗\n貂|狗尾續貂|超招紹昭|雕凋鯛鵰\n墾|濫墾|懇壁塞|肯懇啃\n轟|轟動|輩品|烘哄\n怡|心曠神怡|治始胎抬|遺移宜疑\n諧|和諧|階楷偕揩|協鞋斜脅\n軌|軌道|較輪輸軟|鬼詭癸晷\n隧|隧道|燧陵陡陋|歲碎遂穗\n嘩|嘩啦嘩啦|樺燁譁|化花華\n嶼|蘭嶼|譽歟|語與雨宇\n曝|曝光|爆瀑|暴鋪瀑\n核|核心|孩該刻咳|和合何河\n准|核准|進推維售|準隼\n勘|勘察|堪斟湛葚|看刊堪龕\n磚|瓷磚|傳轉|專\n址|遺址|延扯趾祉|只指止紙\n傑|傑出|磔但像信|結節潔捷\n括|包括|甜刮颳聒|瓜刮蝸呱\n頻|頻道|涉顧額頂|貧蘋嬪顰\n矚|矚目|囑瞭睜|主屬煮囑\n揭|揭曉|喝渴歇褐|結接街階\n塌|倒塌|榻蹋遢|他她它牠\n玻|玻璃|破被坡波|般波撥剝\n緬|緬懷|麵湎|免勉冕娩\n甸|伊甸園|句旬|電店殿墊\n踝|腳踝|課棵顆巢|懷槐徊淮\n襬|裙襬搖搖|擺|百擺\n恣|恣意|資姿瓷茨|自字漬\n徑|途徑|輕勁頸逕|境請靜竟\n屑|紙屑|消銷悄稍|解謝契蟹\n嗤|嗤笑|嘈噢吁吭|吃痴鴟笞\n帖|妥帖|點站店貼|貼\n闢|開闢|避壁臂譬|副譬屁僻\n衷|熱衷|忠沖仲忡|終鐘忠鍾\n畏|畏懼|喪|為位未味\n拮|拮据|結頡髻桔|結節潔傑\n据|拮据|鋸踞裾|車且居拘\n洩|宣洩|拽決消|解謝契蟹\n鍾|鍾愛|動種衝董|中終忠衷\n貫|一貫|資質費賽|觀冠灌罐\n魂|靈魂|耘紜|渾餛\n鑿|開鑿|鑒鎏|\n犀|犀牛||西希吸析\n策|政策|刺答簡筆|測側冊廁\n狡|狡猾|校效較郊|角腳餃繳\n窟|石窟|掘崛倔|哭枯骷\n蚌|蚌珠|邦|旁棒膀傍\n憚|忌憚|戰彈禪蟬|但石擔淡\n吾|維吾爾族|伍告名|無亡吳梧\n違|違反|衛偉諱緯|為維微圍\n旨|宗旨|此死它尼|只指止紙\n諷|諷刺|瘋楓嵐|風奉鳳縫\n擬|擬定|礙凝|你\n惕|警惕|踢賜錫剔|弟替涕屜\n瘠|貧瘠|鶺蹐|吃及集即\n懇|誠懇|墾惡患|肯墾啃\n垮|垮臺|跨誇胯|\n茅|茅坑|柔艾茫|毛矛髦錨\n穀|五穀|設投般段|古鼓骨滑\n旱|乾旱|刊汗肝竿|和漢汗憾\n憫|悲憫|懷怕慢忙|敏閩皿泯\n沫|泡沫|抹茉秣|沒默脈莫\n刃|利刃|太良尤斥|認任韌飪\n嗅|嗅覺|糗嗎吸|秀宿袖繡\n熬|煎熬|傲遨螯贅|遨螯鰲敖\n砂|砂石|省妙吵炒|殺煞紗莎\n舀|舀水|妥覓孚|咬窈杳\n勺|湯勺|太良尤斥|芍韶杓\n痺|麻痺|牌碑脾啤|比必畢避\n啜|啜飲|綴輟掇|綽輟\n淌|淌血|躺敞倘趟|躺倘\n沛|充沛|肺芾|配佩轡珮\n廳|餐廳|聽廢庫廂|聽汀\n撰|撰寫|選饌|賺饌篆\n懿|懿德|噎|意義易議\n糧|糧食|籽糯糗|量良涼梁\n魏|北魏時期|矮萎逶|為位未味\n幟|旗幟|職織熾|知至治制\n欄|專欄|蘭爛攔瀾|蘭藍籃攔\n杆|欄杆|刊汗肝旱|乾甘肝干\n撤|裁撤|徹澈轍|徹澈轍掣\n丞|丞相|丑丐丙丕|成程城承\n桂|桂林|街佳封鞋|會貴櫃跪\n卒|獄卒|卑卓卉|足族\n宅|住宅|定安完容|\n繡|刺繡|鏽嘯|秀宿袖臭\n簷|屋簷|擔膽瞻蟾|研言嚴延\n拙|笨拙|屈茁祟黜|著卓濁灼\n縈|縈繞|勞榮螢瑩|營迎盈贏\n籮|籮筐|蘿鑼邏囉|羅蘿螺鑼\n嬸|嬸婆|瀋奶娘|審沈瀋\n漉|溼漉漉|塵轆|路陸六錄\n蔑|蔑視|篾|滅篾\n撮|撮合|蕞撒擬撿|錯措挫厝\n檀|紫檀木|壇顫擅氈|談彈壇潭\n裊|裊裊炊煙|梟|鳥嬝嫋\n滷|滷味|港注|魯虜擄鹵\n孟|孟嘗君|盡益盤盛|夢\n黍|玉蜀黍|黎|數屬暑署\n蠶|蠶寶寶|蠢蠡|殘慚\n曆|日曆|歷|力利歷例\n茱|茱麗葉|珠殊株蛛|珠豬諸朱\n萸|山茱萸|腴|於與魚餘\n殷|殷切|殼毀毅毆|因音陰姻\n簾|窗簾|濂鐮|連聯蓮廉\n酣|酒酣耳熱|某柑鉗疳|憨鼾頇\n藻|海藻|葉蘭藥|早澡棗蚤\n扶|扶手|規伕|服夫福佛\n羈|羈押|罷罵罰罩|機其期幾\n絆|絆腳石|伴判胖畔|辦半伴扮\n惘|迷惘|網悍怡悵|往網枉罔\n魯|吐魯番|普眷署|虜滷擄鹵\n饋|回饋|遺潰匱簣|潰愧匱喟\n迢|千里迢迢|超招紹昭|調條蜩\n窘|窘境|群裙郡|迥炯\n壘|堡壘|纍儡|累蕾儡磊\n寮|工寮|療瞭僚遼|療聊僚遼\n叛|背叛|取叔|判盼拚畔\n疇|範疇|籌濤禱鑄|籌愁酬仇\n圳|深圳|順訓馴|\n瀉|腹瀉|消準油溫|解謝契蟹\n擲|投擲|躑推持|直質值職\n汲|汲取|級圾岌笈|吃及集即\n盹|打盹|頓純肫沌|\n吠|狂吠|突默伏臭|費廢肺沸\n躡|躡足|攝懾囁|孽涅囁嚙\n潺|潺潺水流|孱|單纏禪蟬\n輝|李登輝|揮|揮灰恢徽\n滅|滅絕|活灣海流|蔑篾\n疏|疏忽|疑|書輸舒殊\n啕|嚎啕大哭|陶萄淘掏|桃逃陶萄\n逢|遭逢|峰鋒蜂烽|縫馮\n怯|怯場|法丟劫祛|卻確雀鵲\n艙|船艙|創搶蒼槍|蒼倉滄\n檯|檯面|標根權|臺抬颱苔\n蹙|蹙眉|戚|數趣促簇\n濡|耳濡目染|儒蠕孺懦|如儒蠕孺\n恢|恢復|懷怕慢忙|揮灰輝徽\n援|支援|緩暖媛|原員園元\n輾|輾轉|碾轉輕|展斬盞嶄\n櫛|櫛比鱗次|節|結節潔傑\n鱗|魚鱗|鄰憐麟磷|林臨鄰琳\n幣|人民幣|弊瞥彆憋|比必畢避\n瀕|瀕臨|蘋漸汽減|賓檳繽彬\n廓|輪廓|庸廁廬龐|括擴闊\n掠|掠奪|景涼鯨諒|略\n趟|走一趟|躺敞倘淌|燙\n岌|岌岌可危|級吸圾汲|吃及集即\n眩|眩暈|弦畜炫絃|旋炫絢渲\n豁|豁免|割瞎轄|和或獲貨\n耘|耕耘|雲魂芸紜|員雲云勻\n弧|圓弧|孤狐呱|和湖胡糊\n辮|辮子|瓣辦辯|變便遍辯\n嚀|叮嚀|檸濘擰獰|寧凝檸獰\n稈|麥稈|趕悍銲焊|感趕敢橄\n矗|矗立|森|處觸畜黜\n頗|偏頗|破被坡波|叵\n綴|點綴|啜輟掇|墜惴贅\n嫌|涉嫌|賺廉歉謙|閒賢弦銜\n闆|老闆|區閣闢闖|版阪鈑\n刊|刊物|汗肝杆利|看堪勘龕\n矩|規矩|距拒鉅炬|舉沮枸咀\n賜|賜宴|踢錫剔惕|四食似寺\n倆|伎倆|輛住任價|兩\n闖|闖關|媽嗎碼瑪|\n皂|肥皂|切皇|造噪燥灶\n掏|掏腰包|陶萄淘啕|滔叨饕搯\n鈔|鈔票|省沙妙吵|超抄\n柄|葉柄|病炳|屏餅秉丙\n扔|扔掉|仍奶秀孕|\n眷|眷村|券拳|圈卷倦絹\n戀|戀愛|彎蠻巒攣|練鍊煉鏈\n穴|洞穴|六大|削\n豈|豈能|疝豐豎|起啟杞乞\n霆|雷霆|庭挺艇蜓|庭停廷亭\n梗|梗阻|便硬甦埂|頸耿埂哽\n鈍|遲鈍|頓純肫沌|頓盾遁沌\n巔|巔峰|癲嵐岱崔|滇癲\n緯|緯度|衛圍偉違|委尾偉葦\n攪|攪拌|操據擔|角腳餃繳\n纖|纖維|籤懺殲讖|先鮮仙掀\n糾|糾紛|收叫赳|赳揪啾鳩\n塑|塑膠|溯蒴型基|數速訴素\n饒|富饒|燒繞曉澆|蟯\n鋁|鋁合金|宮侶閭莒|旅呂侶履\n唷|唉唷|唯|\n孜|孜孜不倦|牧玫枚赦|資滋齊姿\n頰|面頰|峽狹俠挾|夾戛蛺袷\n猶|猶如|遒猷狂獵|由遊油尤\n彌|彌補|邇璽|迷謎瀰靡\n盧|盧布|盥盂盔盦|爐蘆廬顱\n彥|廟廊之彥|產|驗豔宴燕\n晉|晉級|暴晨暑昏|進近盡禁\n垣|牆垣|宣桓|原員園元\n篤|篤定|媽嗎碼瑪|肚賭睹堵\n羹|肉羹|義善|更耕庚粳\n坪|草坪|評秤抨砰|平評瓶屏\n遵|遵守|蹲樽鱒|尊樽鱒\n煉|提煉|練鍊揀闌|練戀鍊鏈\n跋|跋涉|髮拔鈸|拔鈸\n冊|手冊|皿血|策測側廁\n俊|英俊|酸梭峻痠|菌峻郡駿\n誨|訓誨|海梅敏悔|會慧繪匯\n驪|驪歌|灑儷邐鸝|離麗璃黎\n匱|匱乏|遺潰饋簣|歸潰愧饋\n皓|明眸皓齒|造靠浩酷|好號耗浩\n喟|喟嘆|謂渭蝟|歸潰愧饋\n靦|靦怍|現硯峴筧|舔腆忝\n腆|靦腆|膜脂|舔靦忝\n錦|錦標賽|棉綿|緊僅儘謹\n稍|稍微|消銷悄趙|燒梢捎\n扛|力能扛鼎|空式紅功|剛鋼缸綱\n釘|釘子|打頂訂叮|丁叮盯町\n潢|裝潢|廣橫簧磺|黃皇煌惶\n績|成績|債蹟嘖漬|機其期幾\n咧|咧嘴|例烈裂冽|\n簿|相簿|薄籍籠籌|不部步布\n攤|攤位|灘癱儺|貪灘癱坍\n綵|剪綵|彩採菜踩|彩採采踩\n啄|啄木鳥|琢冢|著卓濁灼\n慈|慈悲|孳態息急|詞辭磁瓷\n毽|毽子|健鍵腱|間見建件\n倚|倚天|椅寄騎琦|以已椅蟻\n瞪|目瞪口呆|證燈鄧澄|鄧澄凳蹬\n勞|勞動|榮螢瑩鶯|牢嘮撈\n慘|悲慘|滲摻糝|\n忱|熱忱|枕耽沈眈|沉陳晨塵\n販|販賣|飯板版返|飯範犯泛\n翱|翱翔|翻翎|熬螯鰲敖\n蝟|刺蝟|謂喟渭|為位未味\n螃|螃蟹|膀榜傍磅|旁彷膀傍\n蟹|螃蟹|懈邂|解謝契械\n暇|閒暇|假霞蝦瑕|峽霞狹俠\n駭|駭人|孩該刻核|亥\n棘|棘手|刺林|吃及集即\n桀|桀敖不馴|朵杲|結節潔傑\n驁|桀驁不馴|傲熬遨螯|熬遨螯鰲\n搏|脈搏|博傅膊縛|百伯博薄\n騷|騷動|搔駝驟|艘搔臊繅\n瞥|瞥見|幣弊蔽撇|撇\n厝|古厝|錯惜借措|錯措挫撮\n乍|乍見|怎乘乖|炸柵吒詐\n剎|剎那|殺切刻|詫岔荖\n雛|雛妓|趨皺縐鄒|除廚儲櫥\n鴉|烏鴉|呀雅訝邪|壓呀鴨啞\n涓|涓涓流水|捐鵑娟絹|身捐鵑娟\n匯|外匯|匠匪匣匱|會慧繪惠\n魅|魅力|味妹昧|妹昧寐袂\n摩|觀摩|魔磨靡糜|麼無模魔\n膜|膜拜|模摸漠蟆|麼無模摩\n瓢|瓢蟲|標漂飄嫖|嫖朴\n途|前途|徐斜敘蜍|圖突徒塗\n鑑|評鑑|濫艦尷檻|間見建件\n嘈|嘈雜|遭糟槽漕|曹槽漕\n澱|沉澱|臀淅渭漱|電店殿墊\n肖|不肖|育背肯|校笑效孝\n聘|聘請|騁娉|\n蜚|蜚短流長|排悲啡輩|菲匪翡斐\n薪|薪水|葉蘭菜藏|心新辛欣\n傲|驕傲|熬遨嗷|奧澳懊拗\n財|財產|材貶賦賭|才材裁\n炫|炫耀|弦畜眩絃|旋眩絢渲\n黯|黯然|意暗諳喑|案岸暗按\n鍊|鍛鍊|練揀煉闌|練戀煉鏈\n窖|地窖|造靠浩酷|教覺校叫\n鬍|鬍子|湖糊蝴瑚|和湖胡糊\n禱|祈禱|籌濤鑄疇|導倒島搗\n緞|綢緞|鍛縣線細|斷段鍛\n栩|栩栩如生|扇詡|許煦咻詡\n凸|凸顯|出凶函凹|圖途徒塗\n齋|書齋|齊雀|\n倘|倘若|躺敞趟淌|躺淌\n阡|阡陌縱橫|陡陋陀|千牽遷簽\n渺|渺小|漫泥滋液|秒緲眇藐\n曠|空曠|擴礦獷|況礦\n眸|眼眸|哞|謀牟繆哞\n闔|闔家|蓋瞌磕溘|和合何河\n籤|標籤|纖懺殲讖|千牽遷簽\n溶|溶解|榕蓉鎔|容榮融絨\n滄|滄桑|創搶蒼槍|蒼倉艙\n瀏|瀏覽|澆濾涕|留劉榴瘤\n粹|純粹|醉碎翠萃|翠脆萃悴\n府|政府|附符康庭|父輔腐撫\n吝|吝嗇|紋蚊虔紊|藺賃躪\n烊|打烊|養洋鮮祥|陽洋揚楊\n籍|省籍|藉答簡筆|吃及集即\n權|權力|灌勸罐|泉卷拳詮\n彬|文質彬彬|禁森琳淋|賓濱檳繽\n暄|寒暄|渲|宣暖軒\n櫥|櫥窗|躕構樓檢|除廚儲雛\n稅|稅率|脫悅銳蛻|說睡\n癟|乾癟|瘩瘞痍痂|\n坑|坑洞|抗航杭炕|鏗吭\n喂||餵偎猥|為位未味\n釋|解釋|譯澤繹驛|是事市世\n搜|搜尋|嫂艘颼餿|颼餿\n綽|寬綽|掉悼淖焯|啜輟\n踐|實踐|錢殘淺賤|間見建件\n囊|行囊|襄|\n贊|贊成|資質費賽|讚\n驕|驕傲|橋轎嬌僑|教交焦膠\n沸|沸點|費佛彿拂|費廢肺吠\n燭|蠟燭|獨觸濁鐲|逐竹築竺\n疚|內疚|灸痰瘁|就究舊救\n京|北京|亮享亭亨|經精青驚\n宗|宗教|奈定安完|從縱蹤棕\n噓|吹噓|墟覷|需須虛鬚\n潸|潸然淚下|淵澀瀟|山扇珊衫\n榜|排行榜|膀傍螃磅|膀綁\n膾|膾炙人口|繪檜薈劊|會快塊筷\n炙|炙熱|灰災|知至治制\n遲|遲到|樨還通選|持池馳匙\n煦|和煦|煮煎|許栩咻詡\n撼|震撼|憾揮播抽|和漢汗憾\n嘯|海嘯|繡蕭鏽簫|校笑效孝\n臘|臘月|獵蠟邋|辣蠟剌\n瘟|瘟疫|溫醞塭氳|溫塭\n唯|唯一|進推維誰|為維微圍\n襟|衣襟|噤襖褐袱|金今禁津\n兼|兼顧|前並|間堅監尖\n飢|飢餓|凡肌朵亢|機其期幾\n溺|溺斃|嫋潮湖|泥逆膩匿\n虞|無虞|誤娛蜈|於與魚餘\n僑|華僑|橋轎嬌驕|橋喬瞧翹\n俱|俱樂部|颶保但像|足具劇據\n骯|骯髒|抗航坑杭|\n系|系統|千夭戊|細戲係夕\n戳|郵戳|躍曜濯擢|\n隘|狹隘|溢|愛礙艾曖\n穢|汙穢|稍穀穫|會慧繪匯\n衫|襯衫|須杉|山扇珊杉\n筐|籮筐|框眶劻|框眶匡\n契|契約|挈奕|氣器企汽\n瞭|瞭解|僚遼撩嘹|\n鈕|按鈕|扭紐妞吜|扭紐\n絮|花絮|恕茹|續緒蓄敘\n赫|顯赫|郝哧|和喝荷嚇\n燥|乾燥|操噪澡躁|造噪灶躁\n紜|紛紜|雲魂耘芸|員雲耘云\n溉|灌溉|概慨|概蓋丐鈣\n齡|年齡|領冷鈴玲|靈零鈴陵\n擎|引擎|警擊摩攣|情晴\n葬|火葬|董蒼萊藉|藏臟奘\n爪|鉤爪|瓜|找沼\n紳|紳士|神伸坤呻|身深參伸\n酬|報酬|洲醇醋酪|籌愁綢疇\n徹|貫徹|撤澈轍|撤澈轍掣\n燼|灰燼|儘|進近盡禁\n蜷|蜷縮|圈倦捲鬈|全權泉卷\n爆|爆發|瀑曝|報抱暴豹\n俑|秦俑|通痛勇誦|永擁勇泳\n君|李香君|各右含|軍均鈞囷\n陵|陵墓|凌稜菱綾|靈零齡鈴\n墓|墓碑|幕寞暮募|目木幕莫\n魁|奪魁|科抖蚪枓|葵揆奎睽\n梧|梧桐|語悟晤唔|無亡吳吾\n弩|劍拔弩張|努怒呶駑|努\n煥|煥發|換喚瘓渙|換患幻喚\n堪|不堪|勘斟湛葚|看刊勘龕\n垢|汙垢|詬逅|夠構句購\n攜|攜手|據擔|西希吸析\n霾|陰霾|霞霜靂霹|埋\n愜|愜意|篋|切竊妾鍥\n淘|淘汰|陶掏啕|桃逃陶萄\n複|複雜|復腹馥愎|父復負富\n烹|烹飪|哼燕熙|澎亨抨砰\n糯|糯米|儒蠕孺懦|諾懦喏\n灶|灶神|去社杜吐|造噪燥躁\n蒲|蒲公英|薛蒜蓉|葡樸菩僕\n扯|扯鈴|延址趾祉|尺\n喋|喋喋不休|葉蝶碟諜|蝶疊跌碟\n甕|酒甕|擁壅臃|\n窯|燒窯|糕窟窒|搖遙謠瑤\n瞅|瞅了一眼|愁揪啾鰍|醜丑吜\n傢|傢伙|嫁稼|家加佳嘉\n絨|絨布|賊續組級|容榮融溶\n脯|肉脯|補輔捕埔|父府輔腐\n飧|盤中飧|多名矽汐|孫蓀\n樽|金樽|蹲遵鱒|尊遵鱒\n籬|籬笆|灕籠籌籃|離麗璃黎\n甫|神甫|用甩甬甭|府輔腐撫\n浣|浣熊|院烷莞|晚碗挽婉\n餚|佳餚|淆飾飽|搖陶遙謠\n濾|過濾|洲港注源|率綠律慮\n釀|醞釀|讓嚷壤鑲|\n笆|籬笆|爸把吧爬|巴八吧芭\n僻|孤僻|避壁臂譬|副譬闢屁\n斥|排斥|太良尤叉|赤翅熾叱\n玄|玄武岩|率|懸旋漩璿\n痘|水痘|頭登短逗|讀豆鬥逗\n敷|敷衍|效散救敗|夫膚孵\n脾|脾氣|牌碑啤痺|比皮罷疲\n瞞|隱瞞|滿蹣顢|埋蔓蠻饅\n徽|徽章|微徹|揮灰輝恢\n擤|擤鼻子|劓|省醒\n涕|鼻涕|梯剃睇悌|弟替惕屜\n鎂|鎂光燈|銖鉻銬|美每\n混|混合|棍焜餛錕|渾\n靴|皮靴|花貨訛|薛噱\n櫻|櫻桃|鸚嚶纓|應英嬰鷹\n枇|枇杷|批皆昆屁|比皮罷疲\n杷|枇杷|爸把吧爬|爬扒琶耙\n頃|公頃|頸顆頒|請\n墊|墊子|摯蟄|殿奠甸澱\n靡|風靡|摩魔磨嘛|米弭\n嘖|嘖嘖稱奇|積績債蹟|則責擇澤\n枕|枕頭|耽沈忱眈|診疹縝\n泣|哭泣|位拉垃粒|氣器企汽\n燃|燃燒|撚爆爐爛|然髯\n剝|剝奪|綠錄碌祿|般波玻撥\n鬚|鬍鬚|髮鬍髦鬢|需須虛墟\n竄|流竄|窯竊窘竅|\n旺|旺盛|狂汪枉|望王忘妄\n熾|熾熱|職織幟|赤翅斥叱\n橙|橙色|證燈鄧澄|成程城承\n砰|砰然|評坪秤抨|澎烹亨抨\n諜|匪諜|葉蝶碟喋|蝶疊跌碟\n豫|猶豫|像橡襐|育語與雨\n嗡||鶲|翁鶲\n跛|跛腳|破被坡波|簸\n睫|睫毛|捷婕|結節潔傑\n誦|朗誦|通桶俑蛹|送宋頌訟\n誌|雜誌|鋕|知至治制\n嚥|吞嚥|喊吹噴嘆|驗豔宴燕\n歇|歇後語|喝揭渴葛|些楔蠍\n懊|懊惱|澳襖噢燠|奧澳傲拗\n吁|氣喘吁吁|宇汙迂芋|需須虛鬚\n抉|抉擇|快決缺訣|覺決角絕\n跆|跆拳道|治始胎抬|臺抬颱檯\n蹣|蹣跚|滿瞞顢|埋蔓蠻瞞\n跚|蹣跚|珊刪柵姍|山扇珊衫\n搔|搔癢|騷|騷艘臊繅\n闡|闡釋|戰彈禪蟬|產鏟諂\n犧|犧牲|曦犢|西希吸析\n牲|犧牲|性姓|生聲升勝\n妄|妄想|忙忘芒盲|望王忘旺\n硯|硯臺|現靦峴筧|驗豔宴燕\n菠|菠菜|婆莉茲|般玻撥剝\n挽|挽救|晚勉娩輓|晚碗婉宛\n瀾|波瀾|爛欄攔斕|藍籃欄攔\n拚|拚命|候何|判盼叛畔\n躊|躊躇|籌濤禱鑄|籌愁酬仇\n躇|躊躇|踢跪蹲|除廚儲雛\n吶|吶喊|納鈉芮訥|那納娜捺\n泄|排泄|油溫洲況|謝契蟹械\n禿|光禿禿|四竟虎匹|\n繃|緊繃|蹦絕續組|崩\n迪|迪化街|油抽袖軸|的敵笛狄\n劍|寶劍|驗險臉檢|間見建件\n迅|迅速|訊汛|訊訓孫遜\n凜|凜冽|廩凌凋|稟廩\n冽|冷冽|例烈裂咧|列烈裂獵\n搞|搞定|稿膏嵩篙|稿槁\n惹|招惹|諾匿偌喏|若\n摟|摟住|數樓屢嘍|簍\n鋤|荷鋤|鏘鈞錐|除廚儲雛\n凋|凋謝|調週雕綢|雕鯛貂鵰\n寥|寂寥|膠謬廖繆|療聊僚遼\n銳|敏銳|說稅脫悅|瑞睿芮\n琢|雕琢|啄冢|著卓濁灼\n杏|杏壇|中如知回|行性興幸\n霞|晚霞|假蝦暇瑕|峽狹俠暇\n醞|醞釀|溫瘟塭氳|運韻孕暈\n窠|窠臼|課棵顆巢|科柯棵顆\n蓑|孤舟蓑笠翁|簑|縮梭莎嗦\n擻|抖擻|藪|叟藪\n胳|胳膊|路客格略|哥歌割戈\n膊|胳膊|博搏傅縛|百伯博薄\n曦|晨曦|犧遙邀迅|西希吸析\n盔|盔甲|恢|虧窺\n喃|呢喃|楠湳|難南男楠\n沐|沐浴|相林集休|目木幕莫\n倉|倉儲|企侖|蒼艙滄\n廊|走廊|榔螂瑯啷|郎狼榔螂\n赧|羞赧|服|湳\n悍|強悍|趕桿銲焊|和漢汗憾\n芋|姑婆芋|宇汙迂吁|育語與雨\n耙|釘齒耙|爸把吧爬|爬扒琶杷\n趨|趨勢|雛皺縐鄒|區曲驅屈\n胎|輪胎|治始抬颱|\n隸|奴隸|奈|力立利歷\n尉|上尉|射封|為未味衛\n詣|造詣|指脂酯|意義易議\n雋|雋永|隼集|圈卷倦眷\n戚|親戚|戍戎戊|七妻漆欺\n吏|官吏|史|力立利歷\n昔|昔日|共旨|習息惜席\n奕|神采奕奕|跡弈|意義易議\n軼|軼事|跌秩迭瓞|意義食衣\n瑣|瑣事|鎖琦瑕|所索鎖\n罰|懲罰|羅置罪署|法乏閥筏\n鸚|鸚鵡|櫻嚶纓|應英嬰櫻\n鵡|鸚鵡|賦斌|五舞午武\n囚|囚犯|化閃臥戍|球求仇泅\n瑙|瑪瑙|腦惱|腦惱\n撕|撕裂|廝嘶|司斯思私\n娜|婀娜|哪挪|哪挪儺\n嘶|嘶吼|撕廝|司斯思私\n獄|監獄|獨狀獲狗|育語與雨\n癱|癱瘓|攤灘儺|貪攤灘坍\n厥|昏厥|闕|覺決角絕\n棍|光棍|混崑焜餛|\n羚|羚羊|羯羶|靈零齡鈴\n捺|按捺|括攝擴|那納娜吶\n狠|狠心|很眼根銀|很\n揍|挨揍|湊擁抱揮|奏驟\n瑜|瑕不掩瑜|偷輸愈愉|於與魚餘\n寡|多寡|密寶害富|\n斬|斬獲|連陣庫|展盞嶄輾\n簸|顛簸|籍籠籌籃|跛\n晝|晝夜|畫書|宙皺咒縐\n硫|硫磺|流梳琉|流留劉榴\n磺|硫磺|廣橫簧潢|黃皇煌惶\n狽|狼狽|員則敗|備被背貝\n鞏|鞏固|恐筑|拱栱\n荊|荊棘|型莫莊|經精青驚\n岔|岔路|紛份粉貧|剎詫荖\n罕|罕見|干空|喊\n稔|熟稔|唸鯰捻|忍\n諱|不諱言|衛圍偉違|會慧繪匯\n邋|邋遢|獵臘蠟鬣|拉啦\n遢|邋遢|塌榻蹋|踏拓榻蹋\n拘|拘泥|狗鉤枸苟|車且居沮\n遜|遜色|蓀邊遠|訊訓孫迅\n搓|搓湯圓|磋嗟蹉嵯|差磋荖蹉\n寵|寵物|籠龐聾壟|\n菸|吸菸|淤瘀|燕殷焉淹\n啤|啤酒|牌碑脾痺|比皮罷疲\n蜻|蜻蜓|情清精請|清輕青傾\n蜓|蜻蜓|庭挺艇霆|庭停廷亭\n踏|腳踏車|跳距跡躍|拓榻蹋遢\n芙|芙蓉|花英落華|服夫福佛\n蓉|椰蓉|溶榕熔鎔|容榮融溶\n翡|翡翠|排悲啡輩|菲匪斐誹\n凡|平凡|丸亢冗|煩繁藩帆\n令|令人|企|另\n蔭|樹蔭|蒼萊藉菌|印飲\n懷|關懷|壞怕慢忙|槐徊淮踝\n囂|喧囂|器|消銷蕭宵\n抒|抒情|預野序紓|書輸舒殊\n郵|郵票|睡唾錘陲|由遊油尤\n呎|一呎十二吋|唸吱咱|尺齒恥侈\n邏|邏輯|蘿鑼籮囉|羅蘿螺鑼\n謬|荒謬|膠寥廖繆|繆\n皙|白皙|晰蜥淅|西希吸析\n糞|糞便|翼|分份奮憤\n褶|皺褶|摺熠|折哲摺轍\n儲|儲蓄|藷偏偶偷|除廚雛櫥\n剖|剖析|部培陪倍|培\n納|容納|吶鈉訥|那娜吶捺\n亞|東南亞|五互井云|訝軋揠\n廁|廁所|測側惻鍘|策測側冊\n鞍|馬鞍|案按晏胺|安庵胺諳\n憋|憋尿|幣弊蔽撇|鱉\n繳|繳納|激邀竅|角腳餃攪\n註|註冊|住往柱駐|著住助祝\n押|抵押|鴨匣舺閘|壓呀鴨鴉\n裕|富裕|卻俗欲浴|育語與雨\n哽|哽咽|便硬甦梗|頸梗耿埂\n咽|咽喉|恩姻茵胭|煙燕菸殷\n屜|抽屜|層屬履|弟替涕惕\n咐|吩咐|府附符駙|父復負富\n瞄|瞄準|貓描喵錨|描苗\n錶|手錶|裱婊|裱婊\n乞|乞丐|午九乙|起啟豈杞\n綺|綺麗|椅寄騎倚|起啟豈杞\n亙|橫亙|亞五互井|艮\n熔|熔岩|溶榕蓉鎔|容榮融溶\n愴|悲愴|創搶蒼槍|創\n曼|曼陀羅|叢叟|慢漫蔓幔\n泊|湖泊|怕拍伯迫|百伯博薄\n宇|宇宙|芋盂定安|語與雨予\n璞|返璞歸真|撲樸僕噗|葡樸菩僕\n墳|墳墓|噴憤|焚\n蜘|蜘蛛|智痴踟|之知只支\n蛛|蜘蛛|珠殊株侏|珠豬諸朱\n蠅|蒼蠅|繩蝸蛻|營迎盈贏\n哨|前哨|消銷悄稍|少紹召邵\n嫉|嫉妒|蒺嬉妒嫦|吃及集即\n蟑|蟑螂|障彰樟璋|張章彰樟\n螂|蟑螂|廊榔瑯啷|郎廊狼榔\n膨|膨脹|澎脆腺|朋逢澎蓬\n脹|膨脹|張帳悵賬|障丈漲帳\n萃|薈萃|醉碎翠粹|翠脆粹悴\n酪|乳酪|路客格略|落洛絡駱\n奈|無奈|宗奔奏奉|耐\n滲|滲透|慘摻糝|甚慎腎蜃\n磕|磕頭|蓋闔瞌溘|科柯棵顆\n駿|駿馬|酸俊梭峻|菌俊峻郡\n督|監督|寂淑菽惄|都嘟\n仇|仇恨|究軌丸旭|籌愁酬綢\n矢|矢志|失天|使始史駛\n喇|喇叭|嘴哈喝哪|\n叭|喇叭|分只趴扒|巴八吧芭\n淇|冰淇淋|期斯基棋|其期奇齊\n綑|綑綁|睏|\n紮|紮實|素累緊|炸札閘煠\n咄|咄咄逼人|屈拙茁祟|度墮惰踱\n擾|困擾|優據擔|\n頤|頤和園|姬|遺移宜疑\n爹|老爹|移侈哆|\n憨|憨厚|瞰橄|酣鼾頇\n睏|睏倦|捆綑|困\n虐|虐待|虛虎虔虞|瘧謔\n誕|誕生|蜒涎調論|但石擔淡\n拳|太極拳|券眷卷|全權泉卷\n奢|奢侈|著都暑豬|賒\n侈|奢侈|移爹哆|尺齒恥呎\n晦|晦暗|海梅敏悔|會慧繪匯\n脣|紅脣|震晨振蜃|純醇屯淳\n葫|葫蘆|湖糊蝴鬍|和湖胡糊\n勵|鼓勵|蠣礪|力立利歷\n虎|老虎|處虛虐虞|滸唬琥\n侃|調侃|何做位|坎砍嵌檻\n薯|馬鈴薯|曙藉菌薪|數屬暑署\n腺|腺體|線脈肥|現見縣線\n淑|淑女|寂椒菽惄|叔贖孰塾\n腔|口腔|控倥脈肥|將搶槍鏘\n霸|稱霸|霜靂霹霖|爸把伯罷\n遛|遛狗|榴瘤餾|陸六餾\n剌|大剌剌|速辣悚敕|落臘辣蠟\n彤|彤霞|坍|同童洞銅\n椒|胡椒|寂督淑菽|教交焦膠\n莽|魯莽|菌薪葡薩|蟒\n鵬|鵬程萬里|棚崩硼|朋逢膨澎\n蚩|蚩尤|蚤蛋|吃痴嗤鴟\n謠|民謠|搖遙瑤|搖陶遙窯\n夷|夷陵|躬穹|遺移宜疑\n榆|榆樹|偷輸愈愉|於與魚餘\n溯|追溯|塑蒴|數速訴素\n斕|斑斕|蘭爛欄攔|蘭藍籃欄\n笙|葫蘆笙|性星姓牲|生聲升勝\n蕭|蕭條|繡鏽嘯簫|消銷宵削\n藹|和藹|靄蓄芽|矮靄欸\n痊|痊癒|栓詮銓拴|全權泉卷\n菲|菲薄|悲輩匪翡|匪翡斐誹\n奐|美侖美奐|奉奈夾|換患幻喚\n蠕|蠕動|儒孺懦糯|如儒孺嚅\n緋|緋聞|排悲啡輩|非飛啡菲\n嬰|嬰兒|罌婆|應英櫻鷹\n攫|攫取|撐攤拓|覺決角絕\n奄|奄奄一息|電夯|煙燕菸殷\n僵|僵化|薑殭韁|將江疆漿\n劣|惡劣|省沙妙吵|列烈裂獵\n諳|不諳|意暗黯喑|鞍庵胺氨\n蕊|雄蕊|蓉蒐蔓|\n脂|脂肪|指酯詣|之知只支\n茵|綠草如茵|恩姻咽胭|因音陰姻\n朦|朦朧|濛檬|蒙盟濛萌\n朧|朦朧|籠襲寵攏|龍隆籠嚨\n揣|揣摩|端瑞喘惴|\n拓|開拓|岩宕泵|魄唾\n譚|天方夜譚|潭撢罈蕈|談彈壇潭\n芳|芳香|放房防訪|方坊\n倡|提倡|唱娼猖菖|唱暢悵\n椿|椿象|模構樓|春\n旬|下旬|句甸|尋巡循詢\n燠|燠熱|澳襖懊噢|育語與雨\n淒|淒涼|棲悽萋|七妻漆戚\n惆|惆悵|調週雕綢|籌愁酬仇\n悵|悵然|張帳脹賬|唱暢倡\n輛|車輛|倆較輸|亮涼諒晾\n篷|敞篷車|縫蓬|朋逢膨澎\n騁|馳騁|聘娉|逞\n捎|捎信|消銷悄稍|燒稍梢\n躁|暴躁|操噪燥澡|造噪燥灶\n懺|懺悔|纖籤殲讖|羼\n斂|收斂|險臉檢撿|練戀鍊煉\n蚱|蚱蜢|作怎昨炸|炸乍柵吒\n蜢|蚱蜢|猛艋錳|猛艋錳\n鱒|鱒魚|蹲遵樽|尊遵樽\n洄|洄游|迴徊蛔|回迴蛔\n促|促進|捉浞|數趣簇卒\n勾|勾勒|公私允矣|句溝鉤枸\n萊|好萊塢|草葉|徠\n昇|昇平|是星|聲升勝牲\n勛|勛章|圓損韻隕|薰醺葷熏\n鬟|丫鬟|還環寰圜|還環寰桓\n閩|閩南語|閉闆閱闊|敏憫皿泯\n樊|樊籠|攀焚|煩凡繁藩\n貞|貞操|真資質費|真珍針甄\n薛|我姓薛|莊荒蒙苗|靴噱\n莎|阿莎力|鯊娑挲|沙殺煞紗\n瞇|瞇眼|謎瞪矚睹|咪\n赦|赦免|牧玫枚孜|設社葉射\n惶|惶恐|煌徨遑蝗|黃皇煌凰\n詭|詭異|脆跪桅|鬼軌癸晷\n縛|束縛|博搏傅膊|服夫福佛\n捆|捆綁|睏|\n淮|淮河|進推維售|懷槐徊踝\n申|申請|甲由|身深參伸\n餞|蜜餞|錢殘淺踐|間見建件\n梅|梅毒|海敏悔侮|沒媒眉玫\n貶|貶值|泛眨砭|扁匾\n罵|挨罵|羅置罪署|螞\n丰|丰采|采禾|豐封峰瘋\n喲|哎喲|嘴哈喝哪|要腰邀妖\n啃|啃食|嘖嚥|肯墾懇\n芭|芭蕾舞|爸疤笆|巴八吧叭\n柚|柚子|油抽宙迪|有又右誘\n呷|呷茶|鴨押匣舺|峽霞狹俠\n咯|咯出血|路客格略|卡\n篩|篩檢|獅螄|\n瑟|琴瑟和鳴|琵琶琴|色塞圾澀\n彙|語彙|彗彝|會慧繪匯\n芬|芬芳|紛份粉扮|分紛氛吩\n楝|苦楝樹|練鍊揀煉|練戀鍊煉\n咿|咿喔|呀唯|一醫衣依\n穹|穹蒼|夷躬|\n嗜|嗜好|鰭嘴哈喝|是事市世\n謊|說謊|慌許|晃恍幌\n艦|戰艦|藍籃鑑濫|間見建件\n樁|樁腳|樹格條標|裝莊妝庄\n畝|英畝|畔畸|母姆牡拇\n蕪|荒蕪|撫嫵|無亡吳吾\n吩|吩咐|紛份粉貧|分紛氛芬\n賤|卑賤|錢殘淺踐|間見建件\n榴|石榴|溜瘤遛餾|流留劉瘤\n闌|闌尾炎|練鍊揀煉|蘭藍籃欄\n莉|茉莉花|梨俐痢犁|力立利歷\n襪|襪子|衊襖褐袱|\n黛|林黛玉|袋貸岱玳|大代帶待\n怔|怔忡|政症征|正爭徵蒸\n諄|諄諄教誨|敦郭醇淳|肫屯\n誡|告誡|械請謝試|界解介借\n坳|山坳|黝窈拗蚴|凹\n蓓|蓓蕾|荊茵|備被背貝\n姆|保姆|拇妹婚姐|牡畝拇姥\n綰|綰轂|管館棺菅|晚碗挽婉\n颺|高颺|場陽揚楊|陽洋揚楊";
+
+/* 每個字一句短句，＿是要填的字 */
+var SENTENCES = "的|這是我＿書包。\n一|我有＿個蘋果。\n是|他＿我的好朋友。\n了|我的功課寫好＿。\n不|這＿是我的鉛筆。\n我|＿們一起去公園玩。\n有|我沒＿鉛筆，可以借我嗎？\n在|他＿家裡寫功課。\n人|大＿都很忙，小孩在旁邊玩。\n來|媽媽回＿了，我們去開門。\n大|＿家一起來唱歌。\n上|書放在桌子＿面。\n這|＿裡很安靜，我們小聲說話。\n到|他走路來＿學校。\n們|我＿一起去圖書館。\n個|我有一＿弟弟。\n小|＿孩在公園裡玩球。\n你|＿們今天好嗎？\n子|孩＿們在教室裡看書。\n他|哥哥和弟弟是好朋友，＿們常常一起玩。\n以|我可＿自己穿鞋子。\n好|他是我的＿朋友。\n為|因＿下雨，我們留在家裡。\n就|這＿是我的書包。\n生|學＿們在教室裡上課。\n要|我想＿喝水。\n說|他在跟同學＿話。\n中|他住在＿國的一個小城市。\n天|＿氣很好，我們去公園玩。\n和|大家要＿平相處，不吵架。\n時|現在是上課的＿間。\n可|我＿以自己完成作業。\n麼|這是什＿東西？\n看|他坐在椅子上＿書。\n會|老師們在教室裡開＿。\n地|這個＿方很漂亮，有很多花。\n家|放學了，我要回＿。\n下|小貓躲在桌子＿面。\n出|他走＿教室去喝水。\n學|我每天去＿校上課。\n著|他看＿窗外的小鳥。\n國|我在＿小讀書，每天都很開心。\n得|我覺＿這本書很好看。\n也|他＿是我們班的學生。\n用|請使＿鉛筆寫字。\n多|公園裡有很＿人在散步。\n成|他努力練習，終於＿功了。\n年|今＿我八歲了。\n裡|書包＿面有一本書。\n過|請你走＿來這邊。\n去|＿年暑假，我到海邊玩。\n能|明天可＿會下雨，要帶傘。\n後|他站在我的＿面排隊。\n長|我＿大了，可以自己上學。\n都|他們＿是我的同學。\n分|請等我五＿鐘。\n很|老師對我們＿好。\n老|＿師在教室裡上課。\n動|我喜歡運＿，每天都跑步。\n起|我們一＿去操場玩。\n物|這隻動＿很可愛。\n公|我去＿園散步。\n水|我喜歡吃＿果，尤其是蘋果。\n什|＿麼東西在桌子上？\n心|他今天＿情很好，一直笑。\n把|我有一＿雨傘。\n面|書放在桌＿上。\n作|爸爸每天去工＿。\n方|這個地＿很安靜，適合看書。\n那|＿裡有一棵大樹。\n十|我買了＿枝鉛筆。\n想|請你仔細＿，再回答。\n樣|我們穿的衣服一＿。\n自|我＿己穿鞋子。\n所|下雨了，＿以我們留在家裡。\n然|當＿可以，你先請。\n如|＿果下雨，我們就不去公園。\n三|桌上有＿個蘋果。\n發|我在草地上＿現一隻小貓。\n事|這件＿情很重要。\n對|你說＿了，答案就是這個。\n沒|我＿有帶傘。\n還|我＿有一本書沒看完。\n同|這兩個杯子相＿，一模一樣。\n高|收到禮物，他很＿興。\n道|我知＿答案了。\n師|老＿在黑板上寫字。\n氣|弟弟弄壞他的玩具，他很生＿。\n種|我把＿子埋進土裡。\n而|他很聰明，＿且很努力。\n回|放學後，我走路＿家。\n二|我買了＿個麵包。\n開|請你＿門，讓小狗進來。\n於|由＿下大雨，比賽取消了。\n頭|她的＿髮很長。\n現|＿在是早上八點。\n做|媽媽正在＿飯。\n文|我在學校學中＿。\n媽|我的＿媽在廚房煮飯。\n體|他的身＿很健康。\n些|我買了一＿水果。\n最|這是我＿喜歡的書。\n寫|他在本子上＿字。\n又|他昨天來過，今天＿來了。\n因|＿為生病，他今天請假。\n前|他站在隊伍的＿面。\n從|＿前有一隻小兔子。\n法|這個方＿很好，我學會了。\n明|＿天我們要去校外教學。\n行|請慢慢＿走，不要跑。\n問|他舉手向老師提＿。\n意|過馬路時要注＿安全。\n花|＿朵開了，很漂亮。\n日|今天是我的生＿，大家唱歌給我聽。\n形|這個＿狀是圓的。\n知|我＿道他的名字。\n四|我有＿個好朋友。\n快|他今天很＿樂，一直唱歌。\n之|吃飯＿後，我們去散步。\n常|他經＿去圖書館看書。\n經|我已＿吃飽了。\n教|我們在＿室裡上課。\n活|他的生＿很忙碌。\n太|＿陽出來了，天氣變暖了。\n兩|我有＿個弟弟。\n果|我喜歡吃水＿。\n本|他＿來要來，後來有事沒來。\n兒|他的＿子今年五歲。\n點|我吃了一＿飯，已經飽了。\n當|＿然可以，請進來坐。\n美|花園裡的花很＿麗。\n校|我每天走路去學＿。\n進|請＿來教室坐下。\n等|請＿一下，我馬上就好。\n但|我想去公園，＿是外面在下雨。\n樂|他很快＿，因為考試考得很好。\n部|全＿的人都到齊了。\n再|明天見，＿見！\n數|我喜歡上＿學課。\n像|他好＿很累，想睡覺。\n只|我＿有一枝鉛筆。\n力|請用＿推門。\n色|這是什麼顏＿？\n外|他站在門＿等我。\n真|這是＿的嗎？我不敢相信。\n各|＿位同學，請坐好。\n山|那座高＿很高，上面有雲。\n題|這道＿目有點難。\n表|他戴著手＿看時間。\n請|＿坐下，我們開始上課。\n課|我們正在上＿，請安靜。\n月|＿亮出來了，照亮了夜空。\n呢|我很好，你＿？\n第|他跑步跑了＿一名。\n位|這是我的＿子，請不要坐。\n定|我一＿會準時到。\n比|我們明天去＿賽跑步。\n與|他參＿了這次比賽。\n字|他在紙上寫＿。\n身|他的＿體很健康。\n相|我＿信你說的話。\n間|我沒有時＿了，要趕快出門。\n手|他的小＿很乾淨。\n王|國＿住在城堡裡。\n主|這隻狗的＿人是我的鄰居。\n西|夏天我喜歡吃＿瓜。\n電|他在客廳看＿視。\n五|我有＿個蘋果，分給大家吃。\n話|他正在說＿，請等一下。\n見|我看＿一隻小鳥飛過去。\n才|剛＿他來過，現在走了。\n使|請＿用剪刀時要小心。\n名|你的＿字是什麼？\n走|他＿路去學校。\n打|請＿開門，讓我進去。\n聲|他的＿音很好聽。\n邊|他坐在我的旁＿。\n將|＿來我想當老師。\n海|大＿很藍，有很多魚。\n給|請＿我一枝筆。\n白|這是一張＿色的紙。\n正|你的答案是＿確的。\n幾|你有＿個蘋果？\n愛|他很有＿心，常常幫助別人。\n音|我聽到鳥叫的聲＿。\n並|他聰明＿且努力。\n加|大家一起＿油，我們快到了。\n怎|你＿麼了？看起來不舒服。\n少|這裡的人很＿，很安靜。\n新|＿年快樂！\n吃|這個蛋糕很好＿。\n習|我學＿寫國字。\n她|姐姐很開心，＿笑了。\n變|毛毛蟲會＿成蝴蝶。\n被|我蓋著棉＿睡覺。\n光|陽＿照進窗戶，很溫暖。\n情|他今天心＿很好。\n重|這件事很＿要，請記住。\n或|你想吃飯，＿者吃麵？\n由|小鳥在天空中自＿地飛。\n記|我＿得他的名字。\n謝|他向老師道＿。\n爸|我的＿爸在工作。\n民|人＿在市場買菜。\n親|＿愛的媽媽，謝謝你。\n聽|我＿見小鳥在唱歌。\n全|這裡很安＿，不要擔心。\n化|天氣變＿很快，一下冷一下熱。\n空|天＿很藍，沒有雲。\n向|請往這個方＿走。\n其|＿他的人都已經到了。\n嗎|你好＿？最近怎麼樣？\n實|其＿我也不知道答案。\n每|我＿天都去上學。\n風|今天有大＿，樹葉被吹走了。\n望|我希＿你明天能來。\n別|不要拿＿人的東西。\n原|＿來是你，我還以為是別人。\n畫|他在紙上＿圖。\n星|夜空中那顆＿很亮。\n候|你什麼時＿回家？\n次|我去過海邊一＿。\n口|我＿渴了，想喝水。\n先|吃飯前請＿洗手。\n答|＿案寫在黑板上。\n度|他的速＿很快，一下就跑完了。\n哪|你去＿裡了？\n東|這是什麼＿西？\n平|這樣分很公＿，大家一樣多。\n它|這本書很好看，我很喜歡＿。\n無|我覺得很＿聊，想出去玩。\n工|爸爸每天去＿作。\n石|地上有一顆＿頭。\n合|我們＿作完成了這幅畫。\n此|因＿，我們決定早點回家。\n及|他＿時趕到車站，沒有遲到。\n元|＿旦是新年的第一天。\n已|我＿經寫完功課了。\n母|我的＿親很溫柔。\n特|今天是很＿別的一天。\n六|我有＿個同學來我家玩。\n己|我自＿洗碗。\n女|她是我們班的＿生。\n球|我們在操場上打＿。\n馬|小＿在草原上跑。\n讓|請＿開一點，我要過去。\n安|這裡很＿全。\n帶|老師＿領我們去圖書館。\n感|我＿覺今天很開心。\n圖|我喜歡看＿書。\n龍|恐＿很大，住在很久以前。\n書|他在教室裡看＿。\n叫|我聽到小狗的＿聲。\n樹|大＿下很涼快。\n友|他是我的好朋＿。\n類|人＿住在地球上。\n理|這個道＿我懂了。\n您|＿好，老師！\n路|不要在馬＿上玩球。\n放|請＿下書包，坐下來。\n覺|我＿得有點累。\n代|他＿表我們上台說話。\n內|他＿心很開心，臉上帶著笑。\n應|我們＿該早一點睡覺。\n張|請＿開嘴巴，讓醫生看。\n住|我＿在學校附近。\n量|他很有力＿，搬得動桌子。\n立|請站＿，不要坐著。\n更|明天會＿好，不要擔心。\n許|這裡有＿多人。\n喜|我＿歡看故事書。\n關|請＿門，外面風很大。\n機|飛＿在天空中飛。\n歡|我喜＿和朋友一起玩。\n便|這樣很方＿，不用走遠。\n完|我＿成作業了。\n世|＿界很大，有很多國家。\n解|我了＿你的意思了。\n造|工廠製＿玩具。\n利|請＿用時間好好讀書。\n流|小河的水＿向大海。\n處|到＿都是花，很漂亮。\n算|他在計＿數學題目。\n期|今天是星＿一。\n臺|我住在＿灣。\n弟|他是我的小＿，今年六歲。\n車|汽＿開過去了。\n入|這是學校的＿口。\n北|他往＿方走去。\n業|他今年畢＿了。\n眼|她的＿睛很大。\n例|＿如蘋果、香蕉都是水果。\n找|我＿到我的鑰匙了。\n百|我有一＿元。\n直|他＿在笑，停不下來。\n照|這張＿片拍得很好看。\n朋|他是我的＿友，我們常常一起玩。\n式|這個方＿很好用。\n節|今天是一個重要的＿日。\n接|我們玩＿力賽跑。\n目|他的＿的是學好中文。\n讀|他在圖書館＿書。\n指|我的手＿受傷了。\n神|這件事很＿奇，我不敢相信。\n飛|小鳥＿走了。\n非|他＿常開心，一直跳。\n希|我＿望明天是好天氣。\n七|我有＿個同學。\n條|我有一＿魚。\n吧|好＿，我們一起走。\n陽|太＿升起來了。\n食|桌子上有許多＿物。\n南|他往＿方走，越走越遠。\n八|我有＿枝鉛筆。\n結|＿果他贏了比賽。\n門|大＿開著，請進來。\n展|花朵＿開了。\n連|他＿續跑了三天。\n今|＿天是星期一。\n河|小＿裡有魚在游。\n通|這裡的交＿很方便。\n容|這道題目很＿易。\n觀|他＿察小蟲怎麼爬。\n玩|小朋友在公園裡＿耍。\n興|我對畫畫很有＿趣。\n句|請寫一個完整的＿子。\n傳|這是一個古老的＿說。\n認|我＿識這位老師。\n隻|我有一＿小貓。\n詞|這個＿語我學過了。\n性|他的＿別是男生。\n卻|他想出去玩，＿是外面在下雨。\n木|地上有一塊＿頭。\n近|學校附＿有一個公園。\n萬|他有一＿元，存了很久。\n金|這是一枚＿色的徽章。\n選|請＿擇正確的答案。\n清|我聽得很＿楚。\n火|＿車進站了。\n信|我相＿他不會說謊。\n填|請＿寫你的名字。\n孩|＿子們在操場上玩。\n者|讀＿們喜歡這本書。\n父|我的＿親在醫院工作。\n魚|小＿在水裡游來游去。\n受|他接＿了大家的禮物。\n號|你的電話＿碼是多少？\n亮|月＿很圓，照著大地。\n收|請＿好書包，準備回家。\n林|森＿裡有很多樹。\n熱|市場裡很＿鬧，很多人。\n品|這是他的作＿，畫得很好。\n班|我們的＿級很團結。\n斯|他說話很＿文，很有禮貌。\n牠|小狗很可愛，＿的尾巴一直搖。\n稱|這個名＿很好記。\n肉|我喜歡吃烤＿。\n腦|他用電＿寫作業。\n難|這道題目很困＿。\n念|我想＿媽媽。\n線|請畫一條直＿。\n思|他在＿考問題。\n片|這張照＿是去年拍的。\n語|我在學校學國＿。\n故|媽媽講＿事給我聽。\n市|這個城＿很大，有很多人。\n角|小貓躲在＿落裡。\n網|我用＿路查資料。\n場|我們在球＿上踢球。\n提|老師＿醒我們要帶傘。\n草|小＿從土裡長出來了。\n啊|好＿，我們一起去公園。\n遠|學校離我家很＿。\n九|我買了＿個蘋果。\n跟|他＿著媽媽去市場。\n麗|花園裡的花很美＿。\n區|我們住在這個社＿。\n笑|她微＿著跟我打招呼。\n術|我喜歡美＿課，可以畫畫。\n影|我們一起看電＿。\n滿|他很＿足，笑得很開心。\n達|我們到＿學校了。\n且|他聰明而＿努力。\n建|他們＿立了一所學校。\n辦|我想到了＿法。\n早|＿上好，今天天氣很好。\n園|我去公＿散步。\n管|老師＿理班級的秩序。\n往|請＿前走，不要停。\n注|請＿意安全，慢慢走。\n除|我們在數學課學＿法。\n黃|這是一朵＿色的花。\n死|花＿掉了，因為沒有澆水。\n示|他點頭表＿同意。\n段|我讀了一＿故事。\n科|我喜歡＿學課。\n保|我們要＿護動物。\n器|這台機＿很大。\n服|他的衣＿很乾淨。\n紅|這是一個＿色的蘋果。\n留|他＿下了一封信。\n曲|這首歌＿很好聽。\n何|任＿人都可以參加。\n味|這個＿道很好，我喜歡。\n單|這道題目很簡＿。\n界|世＿很大，我們要多看看。\n站|他＿在門口等我。\n命|生＿很寶貴，要珍惜。\n包|我的書＿很重。\n告|請＿訴我你的名字。\n產|這是工廠的新＿品。\n導|老師教＿我們寫字。\n交|這裡的＿通很方便，有公車。\n練|我每天＿習寫字。\n拿|他＿起書包去上學。\n土|這片＿地很肥沃。\n該|我們應＿早點睡覺。\n拉|他＿著我的手過馬路。\n運|我喜歡＿動，每天都跑步。\n義|這件事很有意＿。\n古|＿代的人住在山洞裡。\n共|我們＿同努力，完成任務。\n歌|她在台上唱＿。\n育|老師教＿我們做人。\n奇|這件事很＿怪。\n計|他＿算出答案了。\n灣|我住在臺＿，這裡很美。\n布|這塊＿料很柔軟。\n祝|我＿福你生日快樂。\n列|＿車來了，我們準備上車。\n鳥|小＿在天空中飛。\n功|他成＿了，大家為他歡呼。\n求|老師要＿我們安靜。\n城|這座＿市有很多高樓。\n寶|他是媽媽的＿貝。\n報|爸爸在看＿紙。\n約|我們＿定明天見面。\n改|請＿好錯誤的地方。\n深|這是一件＿色的衣服。\n較|這兩個比＿起來，左邊大一點。\n爾|他偶＿會來我家玩。\n象|大＿很大，鼻子很長。\n福|他覺得很幸＿。\n幫|請＿忙我搬桌子。\n格|紙上有許多＿子。\n葉|＿子從樹上掉下來。\n細|請仔＿看，不要看錯。\n設|他＿計了一個有趣的遊戲。\n任|他遇到＿何困難都不怕。\n始|我們開＿上課了。\n晚|＿上我們一起吃飯。\n哈|他打了一個＿欠，想睡覺。\n苦|媽媽工作很辛＿。\n春|＿天到了，花都開了。\n識|我認＿這位老師。\n久|我等了很＿，他才來。\n步|他的腳＿很快。\n千|他有一＿元。\n強|他很＿壯，搬得動箱子。\n溫|陽光很＿暖。\n跑|他在操場上＿步。\n落|葉子從樹上＿下。\n至|＿少要寫一行字。\n輕|這本書很＿，我拿得動。\n積|我喜歡玩＿木。\n則|請遵守規＿，不要插隊。\n雨|今天下＿了，要帶傘。\n參|我＿加了跑步比賽。\n根|樹＿長在土裡。\n整|桌子收得很＿齊。\n巴|小狗的尾＿一直搖。\n統|這是傳＿文化，要好好保存。\n轉|車子在路口＿彎。\n里|學校離家有一公＿遠。\n總|他＿是遲到，要早點出門。\n首|＿先洗手，再吃飯。\n錢|他存了很多金＿。\n具|我有一個新玩＿。\n哥|他是我的大＿，很照顧我。\n精|他今天很有＿神。\n試|明天要考＿，我要複習。\n雖|＿然下雨，他還是來了。\n考|明天＿試，我要早點睡。\n離|他＿開教室回家了。\n士|護＿在醫院裡照顧病人。\n言|我們學習語＿，可以跟別人溝通。\n底|到＿發生了什麼事？\n華|我們學習中＿文化。\n夫|她的丈＿在工作。\n阿|＿姨來我家玩。\n藝|他很有才＿，會唱歌也會跳舞。\n演|他在台上表＿。\n呀|哎＿，我忘了帶書包。\n件|我有一＿新衣服。\n青|＿草綠綠的，很漂亮。\n送|我＿給他一本書。\n組|我們是同一＿的同學。\n皮|他的＿膚很白。\n半|我吃了一＿蘋果。\n夜|＿晚很安靜，大家都睡了。";
+
+function parseData(text, withRank){
+  return text.split("\n").filter(Boolean).map(function(line,i){
+    var p = line.split("|");
+    return {c:p[0], ex:p[1]||"", sim:p[2]||"", homo:p[3]||"",
+            sentence:"", rank: withRank ? i+1 : 0};
+  });
+}
+var WORDS = parseData(DATA500, true);
+var SENT = {};
+SENTENCES.split("\n").filter(Boolean).forEach(function(line){
+  var i = line.indexOf("|");
+  if(i>0) SENT[line.slice(0,i)] = line.slice(i+1);
+});
+WORDS.forEach(function(e){ e.sentence = SENT[e.c] || ""; });
+var LOOKUP = {};
+WORDS.concat(parseData(EXTRA,false)).forEach(function(e){
+  e.sentence = SENT[e.c] || "";
+  if(!LOOKUP[e.c]) LOOKUP[e.c]=e;
+});
+function defaultSentence(c){
+  if(SENT[c]) return SENT[c];
+  var hit = LOOKUP[c];
+  if(hit && hit.ex && hit.ex.indexOf(c)>=0)
+    return "我今天學到一個新詞：「"+hit.ex.replace(c,"＿")+"」。";
+  return "";
+}
+function validCustom(e){
+  return !!(e && e.c && e.sentence &&
+    (e.sentence.indexOf("＿")>=0 || e.sentence.indexOf(e.c)>=0));
+}
+function validCustomCount(){ return state.custom.filter(validCustom).length; }
+function migrateCustom(list){
+  return (Array.isArray(list)?list:[]).filter(function(e){return e && e.c;}).map(function(e){
+    var c = String(e.c).slice(0,1);
+    var hit = LOOKUP[c];
+    return {c:c, ex:(typeof e.ex==="string" && e.ex) ? e.ex : (hit?hit.ex:""),
+            sentence:(typeof e.sentence==="string" && e.sentence) ? e.sentence : defaultSentence(c)};
+  });
+}
+function sanitizeSettings(s){
+  s = (s && typeof s==="object") ? s : {};
+  return {
+    range: RANGES.some(function(r){return r.id===s.range;}) ? s.range : "1-100",
+    count: [10,20,30,50,0].indexOf(s.count)>=0 ? s.count : 10,
+    optCount: s.optCount===3 ? 3 : 4,
+    tts: s.tts===true
+  };
+}
+
+var RANGES = [
+  {id:"1-100", label:"第 1–100 字", from:0, to:100},
+  {id:"101-200", label:"第 101–200 字", from:100, to:200},
+  {id:"201-300", label:"第 201–300 字", from:200, to:300},
+  {id:"301-400", label:"第 301–400 字", from:300, to:400},
+  {id:"401-500", label:"第 401–500 字", from:400, to:500},
+  {id:"all", label:"全部 500 字", from:0, to:500},
+  {id:"custom", label:"我的自訂字表", from:0, to:0}
+];
+/* sentence 是現在唯一的題型；其餘是舊版紀錄匯入時顯示用的名稱 */
+var MODES = {sentence:"短句選字", mixed:"綜合挑戰", zhuyin:"看字選注音", char:"看注音選字", shape:"字形辨認"};
+
+/* ---------- state ---------- */
+var LS_KEY = "zifreq500.v1";
+var state = {
+  settings:{range:"1-100", count:10, optCount:4, tts:false},
+  custom:[], game:null, lastResult:null, studentName:"", history:[]
+};
+function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){} }
+function load(){
+  try{
+    var raw = localStorage.getItem(LS_KEY);
+    if(raw){ var s = JSON.parse(raw);
+      state.settings = sanitizeSettings(s.settings);
+      state.custom = migrateCustom(s.custom);
+      /* 舊版玩到一半的題目不是短句題，不能接著玩，直接捨棄；紀錄和字表保留 */
+      if(s.game && Array.isArray(s.game.questions) && s.game.questions.length &&
+         s.game.questions.every(function(q){ return q && q.mode==="sentence" && q.entry && q.entry.sentence; }))
+        state.game = s.game;
+      if(s.lastResult) state.lastResult = s.lastResult;
+      if(typeof s.studentName==="string") state.studentName = s.studentName;
+      if(Array.isArray(s.history)){
+        state.history = s.history;
+        state.history.forEach(function(r){
+          (r.questions||[]).forEach(function(q){ delete q.zhuyin; });
+        });
+      }
+    }
+  }catch(e){}
+}
+load();
+
+function $(id){ return document.getElementById(id); }
+function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
+function esc(s){ return String(s).replace(/[&<>"']/g,function(m){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m];}); }
+
+/* 數字與數量字：數詞（含大寫）、多少幾半、量詞與單位。
+   答案是這類字時，選項裡不能再放另一個，否則像「我有＿個蘋果」
+   同時出現一和二，兩個都通，學生無從判斷。 */
+var QUANTITY_CHARS =
+  "零一二三四五六七八九十百千萬億兆兩倆半幾多少第" +
+  "壹貳參肆伍陸柒捌玖拾佰仟" +
+  "個箇隻條把件段次回遍趟些點位名本張片雙對組班級顆粒塊根支枝棵朵面台輛艘架門戶間所處種樣類部冊封層樓頁行列排" +
+  "歲年月日時分秒鐘天週周晚早夜刻元角毛斤克米里步號倍成升斗" +
+  "匹頭尾口杯碗盤瓶盒袋包箱籃桶句題課節篇章首場陣頓番下度圈滴串堆群批套副幅座扇頂領羽峰盞具尊幢棟";
+/* 空格本身是數量位置也算：空格前是數詞／第（如一＿弟弟、五＿鐘），
+   或空格後是量詞／單位／數詞（如＿個蘋果、＿元），都不能放數量字當選項 */
+function isQuantitySlot(entry){
+  if(!entry) return false;
+  if(QUANTITY_CHARS.indexOf(entry.c)>=0) return true;
+  var s = entry.sentence || "";
+  var i = s.indexOf("＿");
+  if(i<0) return false;
+  var before = i>0 ? s.charAt(i-1) : "";
+  var after = i+1<s.length ? s.charAt(i+1) : "";
+  return (!!before && "零一二三四五六七八九十百千萬億兩幾第".indexOf(before)>=0)
+      || (!!after && QUANTITY_CHARS.indexOf(after)>=0);
+}
+
+/* 選項混合同音字和形近字，句子裡已經出現的字不拿來當選項；
+   數量題另外排除所有數字／數量字（見上） */
+function charDistractors(entry, need, pool){
+  var sims = shuffle((entry.sim||"").split(""));
+  var homos = shuffle((entry.homo||"").split(""));
+  var sentence = entry.sentence || "";
+  var noQuantity = isQuantitySlot(entry);
+  var out = [];
+  function take(c){
+    if(c && c!==entry.c && out.indexOf(c)<0 && sentence.indexOf(c)<0
+       && !(noQuantity && QUANTITY_CHARS.indexOf(c)>=0)) out.push(c);
+  }
+  while(out.length<need && (sims.length || homos.length)){
+    if(homos.length) take(homos.shift());
+    if(out.length<need && sims.length) take(sims.shift());
+  }
+  var guard=0;
+  while(out.length<need && pool && pool.length && guard++<120){
+    take(pool[Math.floor(Math.random()*pool.length)].c);
+  }
+  if(out.length<need){
+    /* 字表太小或剩下的都是數量字時，從全部 500 字補非數量字，
+       保證選項數足夠、也不會為了湊數放進另一個數量字 */
+    var rest = shuffle(WORDS);
+    for(var i=0;i<rest.length && out.length<need;i++) take(rest[i].c);
+  }
+  return out.slice(0,need);
+}
+
+/* 舊版存下來的未答題目若有「數量題放了另一個數量字」的選項，換掉選項再接著玩 */
+function repairSavedGame(){
+  var g = state.game;
+  if(!g || !Array.isArray(g.questions)) return;
+  var need = ((g.settingsSnapshot && g.settingsSnapshot.optCount)
+              || state.settings.optCount || 4) - 1;
+  var changed = false;
+  g.questions.forEach(function(q,i){
+    if(!q || !q.entry || !Array.isArray(q.options)) return;
+    if(i<g.pos) return; /* 已答過的保留原樣，紀錄才對得起來 */
+    if(i===g.pos && g.cur && g.cur.answered) return;
+    var violates = isQuantitySlot(q.entry) && q.options.some(function(o){
+      return o!==q.answer && QUANTITY_CHARS.indexOf(o)>=0;
+    });
+    if(violates || q.options.length<need+1){
+      q.options = shuffle([q.answer].concat(charDistractors(q.entry, need, WORDS)));
+      changed = true;
+    }
+  });
+  if(changed) save();
+}
+
+/* ---------- 精熟推估 ----------
+   隨機抽 sampled 題、答對 correct 題，推估整個 poolSize 個字的精熟比例。
+   estimatePct：扣掉猜題（1/選項數）後的推估值。
+   lowerPct：考慮抽樣（不放回）與猜題後，95% 把握的保守下限
+   （找最小的「真正會的字數」K，使答對這麼多題的機率仍有 5%）。 */
+function masteryEstimate(poolSize, sampled, correct, optCount){
+  if(!poolSize || !sampled || sampled>poolSize || correct<0 || correct>sampled)
+    return null;
+  var g = 1/(optCount||4);
+  var est = Math.max(0, Math.min(1, (correct/sampled - g)/(1-g)));
+  var lf = [0];
+  for(var i=1;i<=poolSize;i++) lf[i] = lf[i-1] + Math.log(i);
+  function logC(n,k){ return (k<0||k>n) ? -Infinity : lf[n]-lf[k]-lf[n-k]; }
+  function probAtLeast(K){
+    var U = poolSize-K, total = 0;
+    var hMin = Math.max(0, sampled-K), hMax = Math.min(sampled, U);
+    for(var h=hMin;h<=hMax;h++){
+      var ph = Math.exp(logC(U,h) + logC(K,sampled-h) - logC(poolSize,sampled));
+      var needGuess = correct - (sampled-h);
+      var pg;
+      if(needGuess<=0) pg = 1;
+      else if(needGuess>h) pg = 0;
+      else{
+        pg = 0;
+        for(var j=needGuess;j<=h;j++)
+          pg += Math.exp(logC(h,j) + j*Math.log(g) + (h-j)*Math.log(1-g));
+      }
+      total += ph*pg;
+    }
+    return total;
+  }
+  var lo = 0, hi = poolSize;
+  while(lo<hi){
+    var mid = (lo+hi)>>1;
+    if(probAtLeast(mid)>=0.05) hi = mid; else lo = mid+1;
+  }
+  return {
+    poolSize:poolSize, sampled:sampled, correct:correct,
+    estimatePct:Math.round(est*100),
+    lowerPct:Math.round(lo/poolSize*100), lowerCount:lo
+  };
+}
+function masteryVerdict(est){
+  if(!est) return "";
+  if(est.estimatePct>=90 && est.sampled>=30)
+    return "推估約九成精熟，先視為初步精熟，期間可以往下一級距；一週後再抽另一組沒測過的字確認，測前不要先複習。";
+  if(est.estimatePct>=90)
+    return "表現很好，但抽的題數偏少，還不足以判定整個範圍精熟；建議抽滿 30 題再判定。";
+  if(est.estimatePct>=75)
+    return "接近精熟：把錯字補練後，兩週後再抽一輪不同字確認。";
+  if(est.estimatePct>=60)
+    return "大部分會了，但還沒精熟：先補練錯字和同類字，教完約一週後再抽測。";
+  return "還在學習中：先教這個範圍的字，教完約一週後再測，不要為了推估硬做更多題。";
+}
+function rangePoolSize(rangeId){
+  var r = RANGES.filter(function(x){return x.id===rangeId;})[0];
+  return (r && r.id!=="custom") ? (r.to-r.from) : null;
+}
+
+/* ---------- 不重複抽題與複測追蹤 ----------
+   依學生姓名（空格不計）＋字頻段，從這台裝置的測驗紀錄（state.history）
+   推導每位學生測過哪些字；舊紀錄、匯入的學生結果檔都自動納入。
+   錯題重玩（kind:"retry-wrong"）不計入：錯字另外補練，不混進複測推估。
+   抽題優先抽沒測過的字，不夠時補入最早測過的字（保留檢查）。
+   複測日期配合每週一節：初步精熟一週後確認、接近精熟兩週後確認、
+   還不穩先教學約一週後再測、穩定精熟約一個月後抽查。 */
+function normName(name){ return String(name||"").replace(/\s+/g,""); }
+function rangeById(id){
+  return RANGES.filter(function(x){return x.id===id;})[0] || null;
+}
+function recordRangeId(rec){
+  if(rec && rec.settings && rangeById(rec.settings.range)) return rec.settings.range;
+  var label = String((rec && rec.label) || "").replace(/\s+/g,"").replace(/-/g,"–");
+  for(var i=0;i<RANGES.length;i++){
+    if(label.indexOf(RANGES[i].label.replace(/\s+/g,""))>=0) return RANGES[i].id;
+  }
+  var ranks = ((rec && rec.questions) || [])
+    .map(function(q){ return Number(q.rank)||0; })
+    .filter(function(n){ return n>0; });
+  if(ranks.length){
+    var lo = Math.min.apply(null,ranks), hi = Math.max.apply(null,ranks);
+    for(var j=0;j<5;j++){
+      if(lo>RANGES[j].from && hi<=RANGES[j].to) return RANGES[j].id;
+    }
+    return "all";
+  }
+  return "custom";
+}
+function isRealTest(rec){ return !!rec && rec.kind!=="retry-wrong"; }
+function studentTestRecords(name, rangeId){
+  var key = normName(name);
+  if(!key) return [];
+  return state.history.filter(function(r){
+    return isRealTest(r) && normName(r.studentName)===key
+      && (!rangeId || recordRangeId(r)===rangeId);
+  }).slice().sort(function(a,b){
+    return String(a.finishedAt).localeCompare(String(b.finishedAt));
+  });
+}
+function seenMapForStudent(name){
+  var map = {};
+  studentTestRecords(name).forEach(function(rec){
+    (rec.questions||[]).forEach(function(q){
+      if(!q || !q.char) return;
+      var prev = map[q.char];
+      map[q.char] = {
+        firstAt: prev ? prev.firstAt : rec.finishedAt,
+        firstOk: prev ? prev.firstOk : !!q.ok,
+        lastAt: rec.finishedAt, lastOk: !!q.ok,
+        count: prev ? prev.count+1 : 1
+      };
+    });
+  });
+  return map;
+}
+function poolForRange(rangeId){
+  var r = rangeById(rangeId) || RANGES[0];
+  if(r.id==="custom"){
+    var seenChar = {}, out = [];
+    state.custom.filter(validCustom).forEach(function(e){
+      if(seenChar[e.c]) return;
+      seenChar[e.c] = 1;
+      var base = LOOKUP[e.c] || {sim:"",homo:""};
+      out.push({c:e.c, ex:e.ex||"", sentence:e.sentence, sim:base.sim, homo:base.homo, rank:0});
+    });
+    return out;
+  }
+  return WORDS.slice(r.from, r.to);
+}
+function coverageFor(name, rangeId){
+  var pool = poolForRange(rangeId);
+  var seen = seenMapForStudent(name);
+  var tested = pool.filter(function(e){ return !!seen[e.c]; });
+  return {
+    poolSize: pool.length,
+    testedUnique: tested.length,
+    remaining: pool.length - tested.length,
+    firstCorrect: tested.filter(function(e){ return seen[e.c].firstOk; }).length
+  };
+}
+function selectionPlan(name, pool, count){
+  count = Math.min(count, pool.length);
+  if(!normName(name)){
+    return {tracked:false, picked:shuffle(pool).slice(0,count),
+            newCount:null, repeatCount:null, unseenBefore:null};
+  }
+  var seen = seenMapForStudent(name);
+  var unseen = pool.filter(function(e){ return !seen[e.c]; });
+  var seenPool = pool.filter(function(e){ return !!seen[e.c]; });
+  /* 補位用最早測過的字；同一次測驗的字先洗牌，順序才不會固定 */
+  var oldestFirst = shuffle(seenPool).sort(function(a,b){
+    return String(seen[a.c].lastAt).localeCompare(String(seen[b.c].lastAt));
+  });
+  var fresh = shuffle(unseen).slice(0,count);
+  var fill = oldestFirst.slice(0, count-fresh.length);
+  return {tracked:true, picked:shuffle(fresh.concat(fill)),
+          newCount:fresh.length, repeatCount:fill.length,
+          unseenBefore:unseen.length};
+}
+function localDateOnly(d){ return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+function addDays(date, days){
+  var d = localDateOnly(date); d.setDate(d.getDate()+days); return d;
+}
+function dateKey(d){
+  function p(n){ return (n<10?"0":"")+n; }
+  return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());
+}
+function parseDateKey(s){
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s||""));
+  return m ? new Date(Number(m[1]), Number(m[2])-1, Number(m[3])) : null;
+}
+function fmtDateOnly(d){
+  if(typeof d==="string") d = parseDateKey(d) || new Date(d);
+  if(!d || isNaN(d.getTime())) return "";
+  return d.getFullYear()+"/"+(d.getMonth()+1)+"/"+d.getDate();
+}
+function dueRelative(due){
+  var diff = Math.round((localDateOnly(due)-localDateOnly(new Date()))/86400000);
+  if(diff<0) return "已到期 "+(-diff)+" 天";
+  if(diff===0) return "今天到期";
+  if(diff===1) return "明天到期";
+  return "還有 "+diff+" 天";
+}
+function classifyAttempt(rec){
+  var total = Number(rec.total) || (rec.questions||[]).length;
+  var correct = Number(rec.correct) || 0;
+  var poolSize = (rec.inference && Number(rec.inference.poolSize))
+    || rangePoolSize(recordRangeId(rec)) || total;
+  var est = (rec.inference && isFinite(Number(rec.inference.estimatePct)))
+    ? Number(rec.inference.estimatePct)
+    : (masteryEstimate(poolSize, total, correct,
+        (rec.settings && rec.settings.optCount) || 4) || {}).estimatePct;
+  var level;
+  if(total<30 && total<poolSize) level = "small";
+  else if(est>=90) level = "pass";
+  else if(est>=75) level = "near";
+  else level = "low";
+  return {level:level, total:total, correct:correct, poolSize:poolSize, estimatePct:est};
+}
+function retestPlan(name, rangeId){
+  var attempts = studentTestRecords(name, rangeId);
+  var plan = {rangeId:rangeId, attempts:attempts.length,
+              last:attempts[attempts.length-1] || null,
+              coverage:coverageFor(name, rangeId)};
+  if(!attempts.length){
+    plan.status = "not-started"; plan.statusLabel = "尚未測驗";
+    plan.dueDate = dateKey(new Date());
+    plan.advice = "先抽 30 題（4 個選項）判定，系統會優先抽沒測過的字。";
+    return plan;
+  }
+  var last = plan.last;
+  var lastDate = new Date(last.finishedAt);
+  if(isNaN(lastDate.getTime())) lastDate = new Date();
+  var cls = classifyAttempt(last);
+  plan.classify = cls;
+  if(cls.level==="small"){
+    plan.status = "unjudged"; plan.statusLabel = "尚未判定精熟";
+    plan.dueDate = dateKey(addDays(lastDate,7));
+    plan.advice = "這次只抽 "+cls.total+" 題，適合練習或篩檢；下次上課抽 30 題判定，會避開已測過的字。";
+  }else if(cls.level==="pass"){
+    /* 連續通過且相隔至少 5 天，才算隔週確認過的穩定精熟；
+       同一天做兩組不算，仍要一週後再確認一次 */
+    var stable = false;
+    for(var i=attempts.length-1;i>=0;i--){
+      if(classifyAttempt(attempts[i]).level!=="pass") break;
+      if(lastDate - new Date(attempts[i].finishedAt) >= 5*86400000) stable = true;
+    }
+    if(stable){
+      plan.status = "stable"; plan.statusLabel = "穩定精熟";
+      plan.dueDate = dateKey(addDays(lastDate,28));
+      plan.advice = "已隔週兩次通過，這一段可以放心；約一個月後抽查 20–30 題就好，測前不要先複習。";
+    }else{
+      plan.status = "preliminary"; plan.statusLabel = "初步精熟，待確認";
+      plan.dueDate = dateKey(addDays(lastDate,7));
+      plan.advice = "一週後一上課先複測另一組沒測過的 30 題，測前不要先複習；期間可以往下一級距。";
+    }
+  }else if(cls.level==="near"){
+    plan.status = "near"; plan.statusLabel = "接近精熟";
+    plan.dueDate = dateKey(addDays(lastDate,14));
+    plan.advice = "把錯字和容易混淆的字短暫補一下，兩週後再抽一組不同字確認。";
+  }else{
+    plan.status = "low"; plan.statusLabel = "還不穩，先教學";
+    plan.dueDate = dateKey(addDays(lastDate,7));
+    plan.advice = "先回到教學補練錯字，教完約一週後再測，不要教完當天馬上測。";
+  }
+  return plan;
+}
+function statusPill(plan){
+  return '<span class="status-pill '+esc(plan.status)+'">'+esc(plan.statusLabel)+'</span>';
+}
+function renderCoverage(){
+  var box = $("coverage-box"); if(!box) return;
+  var name = (state.studentName||"").trim();
+  var rangeId = state.settings.range;
+  var pool = currentPool();
+  var count = state.settings.count===0 ? pool.length
+    : Math.min(state.settings.count, pool.length);
+  if(pool.length<4){
+    box.innerHTML = '<b class="title">不重複抽題・複測追蹤</b>'
+      + '<p>自訂字表還不到 4 個有例句的字，先補好字表再開始。</p>';
+    return;
+  }
+  if(!name){
+    box.innerHTML = '<b class="title">不重複抽題・複測追蹤</b>'
+      + '<p>打上學生姓名後，會依這位學生測過的字避開重複抽題，並顯示這一段還剩多少字沒測過、下次建議複測的日期。'
+      + '沒填姓名（例如全班一起玩）就隨機抽題，也不會記入個人追蹤。</p>';
+    return;
+  }
+  var plan = retestPlan(name, rangeId);
+  var cov = plan.coverage;
+  var newCount = Math.min(count, cov.remaining);
+  var repeatCount = count - newCount;
+  var html = '<b class="title">不重複抽題・複測追蹤</b>'
+    + '<p>'+esc(name)+'・'+esc(rangeLabel())+'：已測過 <b>'+cov.testedUnique+' / '+cov.poolSize
+    + ' 字</b>，還剩 <b>'+cov.remaining+' 字</b>沒測過'
+    + (cov.testedUnique ? '（第一次作答答對 '+cov.firstCorrect+' 字）' : '') + '。<br>'
+    + '本次 '+count+' 題預計抽 <b>'+newCount+' 題沒測過的字</b>'
+    + (repeatCount ? '，另外 '+repeatCount+' 題補入最早測過的字複習（沒測過的字不夠了）' : '')
+    + '。</p>';
+  if(plan.last){
+    var last = plan.last;
+    html += '<p>上次 '+esc(fmtDate(last.finishedAt))+' 答對 '+esc(last.correct)+' / '+esc(last.total)
+      + ' 題　'+statusPill(plan)+'<br>'
+      + '建議下次複測：<b>'+esc(fmtDateOnly(plan.dueDate))+'</b>（'
+      + esc(dueRelative(parseDateKey(plan.dueDate)))+'）。'+esc(plan.advice)+'</p>';
+    var wrong = (last.wrongChars||[]).filter(Boolean);
+    if(wrong.length){
+      html += '<p>上次錯字：<span class="kai">'+esc(wrong.join("、"))
+        + '</span>。錯字另外補練就好，下一組仍優先抽沒測過的字。</p>';
+    }
+  }else{
+    html += '<p>這一段還沒測過。'+esc(plan.advice)+'</p>';
+  }
+  box.innerHTML = html;
+}
+function trackingEntries(){
+  var groups = {};
+  state.history.forEach(function(rec){
+    if(!isRealTest(rec) || !normName(rec.studentName)) return;
+    var rangeId = recordRangeId(rec);
+    var key = normName(rec.studentName)+"|"+rangeId;
+    if(!groups[key]) groups[key] = {name:(rec.studentName||"").trim(), rangeId:rangeId};
+  });
+  return Object.keys(groups).map(function(key){
+    var g = groups[key];
+    var plan = retestPlan(g.name, g.rangeId);
+    plan.name = g.name;
+    return plan;
+  }).sort(function(a,b){
+    return String(a.dueDate).localeCompare(String(b.dueDate))
+      || a.name.localeCompare(b.name) || a.rangeId.localeCompare(b.rangeId);
+  });
+}
+function renderTracking(){
+  var list = $("track-list"); if(!list) return;
+  var entries = trackingEntries();
+  $("tracking-empty").hidden = entries.length>0;
+  list.innerHTML = "";
+  entries.slice(0,30).forEach(function(plan){
+    var last = plan.last, cov = plan.coverage;
+    var due = parseDateKey(plan.dueDate);
+    var overdue = due && localDateOnly(due) < localDateOnly(new Date());
+    var row = document.createElement("div"); row.className = "track-row";
+    row.innerHTML = '<div>'
+      + '<span class="who kai">'+esc(plan.name)+'</span> '
+      + '<span class="range">'+esc((rangeById(plan.rangeId)||{}).label||plan.rangeId)+'</span> '
+      + statusPill(plan)
+      + '<div class="meta">上次 '+esc(fmtDate(last.finishedAt))+'・答對 '
+      + esc(last.correct)+' / '+esc(last.total)+' 題（'+esc(last.pct)+'%）・這一段共測 '
+      + plan.attempts+' 次<br>已測過 '+cov.testedUnique+' / '+cov.poolSize
+      + ' 字，還剩 '+cov.remaining+' 字沒測過</div>'
+      + '<div class="advice"><span class="due'+(overdue?' overdue':'')+'">下次複測 '
+      + esc(fmtDateOnly(plan.dueDate))+'（'+esc(dueRelative(due))+'）</span>：'
+      + esc(plan.advice)+'</div></div>';
+    var b = document.createElement("button");
+    b.className = "btn"; b.textContent = "帶入這位學生";
+    b.addEventListener("click",function(){
+      state.studentName = plan.name;
+      state.settings.range = plan.rangeId;
+      state.settings.count = poolForRange(plan.rangeId).length>=30 ? 30 : 0;
+      save(); refreshHome();
+      window.scrollTo(0,0);
+      $("start-btn").focus();
+    });
+    row.appendChild(b);
+    list.appendChild(row);
+  });
+  var notes = [];
+  if(entries.length>30)
+    notes.push("只顯示最先到期的 30 組（共 "+entries.length+" 組學生＋字頻段）。");
+  var unnamed = state.history.filter(function(r){
+    return isRealTest(r) && !normName(r.studentName);
+  }).length;
+  if(unnamed)
+    notes.push("另有 "+unnamed+" 筆未填姓名的紀錄，無法依學生追蹤，不列在這裡。");
+  $("tracking-note").textContent = notes.join(" ");
+}
+
+/* ---------- pool & game build ---------- */
+function currentPool(){
+  return poolForRange(state.settings.range);
+}
+function makeQuestion(entry, pool){
+  var need = state.settings.optCount - 1;
+  var opts = shuffle([entry.c].concat(charDistractors(entry,need,pool)));
+  return {entry:entry, mode:"sentence", sentence:entry.sentence, options:opts, answer:entry.c};
+}
+function startGame(entriesOverride, labelOverride){
+  var pool = entriesOverride || currentPool();
+  if(pool.length < 4){ alertInPage("字太少了，至少要有 4 個字才能玩。先去自訂字表加一些字吧。"); return; }
+  var count = entriesOverride ? pool.length
+    : (state.settings.count===0 ? pool.length : Math.min(state.settings.count, pool.length));
+  /* 正式測驗依學生姓名避開測過的字；錯題重玩本來就只練錯字，不走這條 */
+  var plan = entriesOverride
+    ? {tracked:!!normName(state.studentName), picked:shuffle(pool),
+       newCount:0, repeatCount:pool.length, unseenBefore:null}
+    : selectionPlan(state.studentName, pool, count);
+  var picked = plan.picked;
+  var questions = picked.map(function(e){ return makeQuestion(e,pool); });
+  state.game = {
+    questions:questions, pos:0, results:[], cur:null,
+    studentName: (state.studentName||"").trim(),
+    kind: entriesOverride ? "retry-wrong" : "test",
+    startedAt: new Date().toISOString(),
+    selection: {
+      tracked: plan.tracked, retry: !!entriesOverride,
+      newCount: plan.newCount, repeatCount: plan.repeatCount,
+      unseenBefore: plan.unseenBefore, poolSize: pool.length,
+      range: state.settings.range
+    },
+    settingsSnapshot: {
+      mode: "sentence", modeLabel: MODES.sentence,
+      range: state.settings.range, rangeLabel: rangeLabel(),
+      optCount: state.settings.optCount, tts: state.settings.tts,
+      count: count,
+      poolSize: entriesOverride ? null : pool.length
+    },
+    label: labelOverride || (MODES.sentence+"・"+rangeLabel())
+  };
+  save(); showView("game"); renderQuestion();
+}
+function rangeLabel(){
+  var r = RANGES.filter(function(x){return x.id===state.settings.range;})[0];
+  return r ? r.label : "";
+}
+function alertInPage(msg){
+  var el = $("backup-msg"); showView("custom"); el.textContent = msg;
+}
+
+/* ---------- game render ---------- */
+var PRAISE = ["答對了！","很棒，就是這個！","太厲害了！","完全正確！","你記得很清楚！"];
+function fullSentence(sentence, c){
+  sentence = String(sentence||"");
+  return sentence.indexOf("＿")>=0 ? sentence.replace("＿",c) : sentence;
+}
+function sentenceHTML(sentence, c, filled){
+  sentence = String(sentence||"");
+  var i = sentence.indexOf("＿");
+  if(i<0 && filled) i = sentence.indexOf(c);
+  if(i<0) return esc(sentence);
+  var mid = filled ? '<span class="hl">'+esc(c)+'</span>'
+                   : '<span class="blank-box">＿</span>';
+  return esc(sentence.slice(0,i)) + mid + esc(sentence.slice(i+1));
+}
+function renderQuestion(){
+  var g = state.game;
+  $("result").hidden = true; $("game-grid").hidden = false;
+  var q = g.questions[g.pos];
+  var done = g.results.length;
+  var correct = g.results.filter(function(r){return r.ok;}).length;
+  $("progress-bar").style.width = Math.round(done/g.questions.length*100)+"%";
+  $("student-text").textContent = g.studentName ? g.studentName+" 測驗中" : "未填姓名";
+  $("progress-text").textContent = "第 "+(g.pos+1)+" / "+g.questions.length+" 題";
+  $("score-text").textContent = "答對 "+correct+" 題";
+  $("prompt-mode").textContent = MODES.sentence;
+  $("prompt-q").textContent = "選出正確的字，填進＿裡。";
+  $("prompt-sentence").innerHTML = sentenceHTML(q.sentence || q.entry.sentence, q.entry.c, false);
+  $("prompt-rank").textContent = q.entry.rank ? "字頻第 "+q.entry.rank+" 名" : "自訂字表";
+  $("speak-btn").hidden = !state.settings.tts;
+  var box = $("options"); box.innerHTML = "";
+  q.options.forEach(function(opt,i){
+    var b = document.createElement("button");
+    b.className = "opt kai"; b.type = "button";
+    b.innerHTML = '<span class="key">'+(i+1)+'</span>'+esc(opt);
+    b.setAttribute("aria-label","選項 "+(i+1)+"："+opt);
+    b.addEventListener("click",function(){ answer(opt,b); });
+    box.appendChild(b);
+  });
+  var fb = document.createElement("div");
+  fb.className = "feedback"; fb.id = "feedback"; fb.setAttribute("aria-live","polite");
+  box.appendChild(fb);
+  var acts = document.createElement("div");
+  acts.className = "game-actions"; acts.id = "game-actions"; acts.hidden = true;
+  box.appendChild(acts);
+  if(g.cur && g.cur.answered){ restoreAnswered(); }
+}
+function markOptions(chosen){
+  var q = state.game.questions[state.game.pos];
+  Array.prototype.forEach.call($("options").querySelectorAll(".opt"),function(b,i){
+    b.disabled = true;
+    if(q.options[i]===q.answer) b.classList.add("right");
+    else if(q.options[i]===chosen) b.classList.add("wrong");
+  });
+}
+function showActions(canRetry){
+  var g = state.game, acts = $("game-actions");
+  acts.hidden = false; acts.innerHTML = "";
+  if(canRetry){
+    var r = document.createElement("button");
+    r.className="btn"; r.textContent="再試一次";
+    r.addEventListener("click",function(){
+      g.cur.retried = true; g.cur.answered = false; save(); renderQuestion();
+    });
+    acts.appendChild(r);
+  }
+  var n = document.createElement("button");
+  n.className="btn primary";
+  n.textContent = g.pos+1>=g.questions.length ? "看結果" : "下一題 →";
+  n.addEventListener("click",nextQuestion);
+  acts.appendChild(n);
+  n.focus();
+}
+function feedbackHTML(ok, q){
+  var full = '<span class="kai">'+sentenceHTML(q.sentence || q.entry.sentence, q.entry.c, true)+'</span>';
+  if(ok) return "<b>"+PRAISE[Math.floor(Math.random()*PRAISE.length)]+"</b><br>"+full;
+  return "<b>再想想看。</b>正確答案是 <b>"+esc(q.answer)+"</b>。<br>"+full;
+}
+function answer(opt){
+  var g = state.game, q = g.questions[g.pos];
+  if(g.cur && g.cur.answered) return;
+  var ok = opt===q.answer;
+  var firstTry = !(g.cur && g.cur.retried);
+  if(firstTry){
+    g.results.push({c:q.entry.c, ex:q.entry.ex, mode:q.mode, ok:ok,
+      sentence:fullSentence(q.sentence || q.entry.sentence, q.entry.c),
+      chosen:opt, answer:q.answer, rank:q.entry.rank||0, entry:q.entry});
+  }
+  g.cur = {answered:true, chosen:opt, ok:ok, retried:!firstTry};
+  save();
+  markOptions(opt);
+  var fb = $("feedback");
+  fb.className = "feedback show "+(ok?"good":"bad");
+  fb.innerHTML = feedbackHTML(ok,q);
+  var correct = g.results.filter(function(r){return r.ok;}).length;
+  $("score-text").textContent = "答對 "+correct+" 題";
+  $("progress-bar").style.width = Math.round(g.results.length/g.questions.length*100)+"%";
+  showActions(!ok);
+}
+function restoreAnswered(){
+  var g = state.game, q = g.questions[g.pos];
+  markOptions(g.cur.chosen);
+  var fb = $("feedback");
+  fb.className = "feedback show "+(g.cur.ok?"good":"bad");
+  fb.innerHTML = feedbackHTML(g.cur.ok,q);
+  showActions(!g.cur.ok);
+}
+function nextQuestion(){
+  var g = state.game;
+  g.pos++; g.cur = null;
+  if(g.pos>=g.questions.length){ finishGame(); return; }
+  save(); renderQuestion();
+}
+/* ---------- result records: download / copy / history ---------- */
+function displayName(name){ return (name||"").trim() || "未填姓名"; }
+function safeFilename(s){
+  return displayName(s).replace(/[\\/:*?"<>|]/g,"").replace(/\s+/g,"") || "未填姓名";
+}
+function fmtDate(iso){
+  var d = new Date(iso);
+  if(isNaN(d.getTime())) return String(iso||"");
+  function p(n){ return (n<10?"0":"")+n; }
+  return d.getFullYear()+"/"+p(d.getMonth()+1)+"/"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes());
+}
+function dateStamp(iso){
+  var d = new Date(iso || Date.now());
+  function p(n){ return (n<10?"0":"")+n; }
+  return d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+"-"+p(d.getHours())+p(d.getMinutes());
+}
+function downloadFile(filename, text, type){
+  var a = document.createElement("a");
+  var url = null;
+  try{
+    var blob = new Blob([text],{type:type||"application/json;charset=utf-8"});
+    url = URL.createObjectURL(blob);
+    a.href = url;
+  }catch(e){
+    a.href = "data:"+(type||"application/json;charset=utf-8")+";charset=utf-8,"+encodeURIComponent(text);
+  }
+  a.download = filename;
+  document.body.appendChild(a); a.click();
+  if(a.parentNode) a.parentNode.removeChild(a);
+  if(url) setTimeout(function(){ try{ URL.revokeObjectURL(url); }catch(e){} }, 2000);
+}
+function buildRecord(g){
+  var total = g.results.length;
+  var correct = g.results.filter(function(r){return r.ok;}).length;
+  var byMode = {};
+  g.results.forEach(function(r){
+    if(!byMode[r.mode]) byMode[r.mode] = {modeLabel:MODES[r.mode]||r.mode, correct:0, total:0};
+    byMode[r.mode].total++;
+    if(r.ok) byMode[r.mode].correct++;
+  });
+  var finishedAt = new Date().toISOString();
+  var snap = g.settingsSnapshot || {};
+  var poolSize = (g.kind==="retry-wrong") ? null
+    : (snap.poolSize || rangePoolSize(snap.range));
+  var inference = masteryEstimate(poolSize, total, correct, snap.optCount);
+  if(inference) inference.verdict = masteryVerdict(inference);
+  return {
+    type:"zifreq500-result", version:1,
+    id: finishedAt+"-"+Math.random().toString(36).slice(2,8),
+    studentName: (g.studentName||"").trim(),
+    kind: g.kind || "test",
+    label: g.label,
+    startedAt: g.startedAt || null,
+    finishedAt: finishedAt,
+    settings: g.settingsSnapshot || null,
+    selection: g.selection || null,
+    coverage: null,
+    retest: null,
+    inference: inference,
+    total: total, correct: correct,
+    pct: total ? Math.round(correct/total*100) : 0,
+    byMode: byMode,
+    wrongChars: g.results.filter(function(r){return !r.ok;}).map(function(r){return r.c;}),
+    questions: g.results.map(function(r,i){
+      return {no:i+1, char:r.c, sentence:r.sentence||"", example:r.ex||"", rank:r.rank||0,
+        mode:r.mode, modeLabel:MODES[r.mode]||r.mode,
+        chosen:(r.chosen==null?"":r.chosen), answer:(r.answer==null?"":r.answer), ok:!!r.ok};
+    })
+  };
+}
+function downloadRecord(rec){
+  downloadFile(safeFilename(rec.studentName)+"_"+dateStamp(rec.finishedAt)+"_生字測驗結果.json",
+    JSON.stringify(rec,null,2));
+}
+function recordToText(rec){
+  var lines = [];
+  lines.push("生字熟悉度測驗結果");
+  lines.push("學生姓名："+displayName(rec.studentName));
+  lines.push("完成時間："+fmtDate(rec.finishedAt));
+  lines.push("測驗："+rec.label+(rec.kind==="retry-wrong"?"（錯題重玩）":""));
+  lines.push("成績：答對 "+rec.correct+" / "+rec.total+" 題，正確率 "+rec.pct+"%");
+  if(rec.inference){
+    var inf = rec.inference;
+    lines.push("精熟推估（給老師）：從 "+inf.poolSize+" 個字隨機抽 "+inf.sampled
+      +" 題，扣掉猜題後推估精熟約 "+inf.estimatePct
+      +"%，考慮抽樣誤差保守估計至少 "+inf.lowerPct+"%。"
+      +(inf.verdict||""));
+  }
+  if(rec.selection && rec.selection.tracked && !rec.selection.retry){
+    lines.push("抽題方式：優先抽沒測過的字，本次新字 "+rec.selection.newCount
+      +" 題、以前測過的複習字 "+rec.selection.repeatCount+" 題。");
+  }
+  if(rec.coverage){
+    lines.push("累計覆蓋：這一段已測過 "+rec.coverage.testedUnique+" / "
+      +rec.coverage.poolSize+" 字，還剩 "+rec.coverage.remaining
+      +" 字沒測過；第一次作答答對 "+rec.coverage.firstCorrect+" 字。");
+  }
+  if(rec.retest){
+    lines.push("複測追蹤："+rec.retest.statusLabel+"，建議下次複測 "
+      +fmtDateOnly(rec.retest.dueDate)+"。"+(rec.retest.advice||""));
+  }
+  var modes = Object.keys(rec.byMode||{});
+  if(modes.length>1){
+    lines.push("各題型："+modes.map(function(m){
+      var b = rec.byMode[m]; return b.modeLabel+" "+b.correct+"/"+b.total;
+    }).join("、"));
+  }
+  var wrong = (rec.questions||[]).filter(function(q){return !q.ok;});
+  if(wrong.length){
+    lines.push("答錯的字（共 "+wrong.length+" 題）：");
+    wrong.forEach(function(q){
+      lines.push("・"+q.char+(q.sentence?"（句子「"+q.sentence+"」":(q.example?"（例詞「"+q.example+"」":"（"))
+        +"）［"+q.modeLabel+"］選了「"+q.chosen+"」，正確答案「"+q.answer+"」");
+    });
+  }else{
+    lines.push("全部答對，沒有錯題。");
+  }
+  lines.push("逐題紀錄：");
+  (rec.questions||[]).forEach(function(q){
+    lines.push(q.no+". "+q.char+"［"+q.modeLabel+"］"+(q.sentence?"「"+q.sentence+"」":"")+"選「"+q.chosen+"」"
+      +(q.ok?" ✓":" ✗（正確「"+q.answer+"」）"));
+  });
+  return lines.join("\n");
+}
+function copyText(text, done){
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try{ ok = document.execCommand("copy"); }catch(e){}
+    if(ta.parentNode) ta.parentNode.removeChild(ta); done(ok);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback);
+  }else fallback();
+}
+function csvCell(v){
+  var s = String(v==null?"":v);
+  return /[",\n]/.test(s) ? '"'+s.replace(/"/g,'""')+'"' : s;
+}
+function recordsToCSV(records){
+  var head = ["學生姓名","完成時間","測驗","種類","題號","國字","句子","例詞","字頻名次","題型","學生答案","正確答案","答對(1=對,0=錯)","總題數","答對題數","正確率%","範圍字數","推估精熟%","保守下限%","本次新字題數","本次複習字題數","累計已測字數","還沒測字數","複測狀態","建議複測日期"];
+  var rows = [head.join(",")];
+  records.forEach(function(rec){
+    (rec.questions||[]).forEach(function(q){
+      rows.push([displayName(rec.studentName), fmtDate(rec.finishedAt), rec.label,
+        rec.kind==="retry-wrong"?"錯題重玩":"測驗", q.no, q.char, q.sentence||"", q.example,
+        q.rank||"", q.modeLabel, q.chosen, q.answer, q.ok?1:0,
+        rec.total, rec.correct, rec.pct,
+        rec.inference ? rec.inference.poolSize : "",
+        rec.inference ? rec.inference.estimatePct : "",
+        rec.inference ? rec.inference.lowerPct : "",
+        rec.selection && rec.selection.tracked ? rec.selection.newCount : "",
+        rec.selection && rec.selection.tracked ? rec.selection.repeatCount : "",
+        rec.coverage ? rec.coverage.testedUnique : "",
+        rec.coverage ? rec.coverage.remaining : "",
+        rec.retest ? rec.retest.statusLabel : "",
+        rec.retest ? fmtDateOnly(rec.retest.dueDate) : ""].map(csvCell).join(","));
+    });
+  });
+  return "\ufeff"+rows.join("\r\n");
+}
+function renderHistory(){
+  var list = $("record-list"); if(!list) return;
+  var records = state.history.slice().sort(function(a,b){
+    return String(b.finishedAt).localeCompare(String(a.finishedAt));
+  });
+  $("history-empty").hidden = records.length>0;
+  $("export-all-btn").disabled = !records.length;
+  $("export-csv-btn").disabled = !records.length;
+  $("clear-history-btn").disabled = !records.length;
+  /* aggregate over real tests only (skip 錯題重玩) */
+  var tests = records.filter(function(r){ return r.kind!=="retry-wrong"; });
+  var agg = $("aggregate");
+  if(tests.length){
+    var names = {};
+    tests.forEach(function(r){ if((r.studentName||"").trim()) names[r.studentName.trim()]=1; });
+    var avg = Math.round(tests.reduce(function(s,r){return s+(r.pct||0);},0)/tests.length);
+    var miss = {};
+    tests.forEach(function(r){
+      (r.questions||[]).forEach(function(q){
+        if(q.ok) return;
+        if(!miss[q.char]) miss[q.char] = {count:0, chosen:{}};
+        miss[q.char].count++;
+        if(q.chosen && q.chosen!==q.char)
+          miss[q.char].chosen[q.chosen] = (miss[q.char].chosen[q.chosen]||0)+1;
+      });
+    });
+    var missList = Object.keys(miss).sort(function(a,b){return miss[b].count-miss[a].count;}).slice(0,12);
+    agg.innerHTML = '<b class="big">目前彙總（不含錯題重玩）</b><br>'
+      + '共 '+tests.length+' 次測驗'
+      + (Object.keys(names).length ? '、'+Object.keys(names).length+' 位學生' : '')
+      + '，平均正確率 '+avg+'%。<br>'
+      + (missList.length
+          ? '<br>最常答錯的字：<span class="miss-chips">'
+            + missList.map(function(c){
+                var top = Object.keys(miss[c].chosen).sort(function(a,b){
+                  return miss[c].chosen[b]-miss[c].chosen[a]; })[0];
+                return '<span class="miss-chip kai">'+esc(c)+'<small>錯 '+miss[c].count+' 次'
+                  + (top ? '・常選成「'+esc(top)+'」' : '') + '</small></span>';
+              }).join("") + '</span>'
+          : '<br>還沒有答錯的字。');
+    agg.hidden = false;
+  }else{
+    agg.hidden = true; agg.innerHTML = "";
+  }
+  list.innerHTML = "";
+  records.slice(0,30).forEach(function(rec){
+    var row = document.createElement("div"); row.className = "record-row";
+    var wrong = (rec.wrongChars||[]).join("、");
+    row.innerHTML = '<span class="who kai">'+esc(displayName(rec.studentName))+'</span>'
+      + '<span class="meta">'+esc(fmtDate(rec.finishedAt))+'・'+esc(rec.label)
+      + (rec.kind==="retry-wrong"?'（錯題重玩）':'')
+      + (rec.selection && rec.selection.tracked && !rec.selection.retry
+          ? '・新字 '+esc(rec.selection.newCount)+' 題、複習字 '+esc(rec.selection.repeatCount)+' 題' : '')
+      + (wrong ? '<br>答錯：<span class="kai">'+esc(wrong)+'</span>' : '<br>全部答對')
+      + (rec.retest ? '<br>'+esc(rec.retest.statusLabel)+'，建議複測 '
+          + esc(fmtDateOnly(rec.retest.dueDate)) : '')
+      + '</span>'
+      + '<span class="score-pill">'+esc(rec.correct)+' / '+esc(rec.total)+' 題（'+esc(rec.pct)+'%）</span>';
+    var b = document.createElement("button");
+    b.className = "btn"; b.textContent = "下載這筆";
+    b.addEventListener("click",function(){ downloadRecord(rec); });
+    row.appendChild(b);
+    list.appendChild(row);
+  });
+  if(records.length>30){
+    var more = document.createElement("p");
+    more.className = "hint small";
+    more.textContent = "只顯示最近 30 筆，這台裝置共存了 "+records.length+" 筆，下載全部紀錄檔會包含全部。";
+    list.appendChild(more);
+  }
+}
+function finishGame(){
+  var g = state.game;
+  var total = g.results.length;
+  var correct = g.results.filter(function(r){return r.ok;}).length;
+  var wrong = g.results.filter(function(r){return !r.ok;});
+  var rec = buildRecord(g);
+  var recRangeId = recordRangeId(rec);
+  if(!rec.selection && normName(rec.studentName) && rec.kind!=="retry-wrong"){
+    /* 舊版存下來的未完成測驗沒有抽題資訊，用完成前的紀錄回推新字／複習字 */
+    var seenBefore = seenMapForStudent(rec.studentName);
+    var freshCount = g.results.filter(function(r){ return !seenBefore[r.c]; }).length;
+    rec.selection = {tracked:true, retry:false, newCount:freshCount,
+      repeatCount:total-freshCount, unseenBefore:null,
+      poolSize:(g.settingsSnapshot||{}).poolSize || null, range:recRangeId};
+  }
+  state.lastResult = {label:g.label, correct:correct, total:total, at:Date.now(),
+    studentName:rec.studentName, recordId:rec.id};
+  state.history.push(rec);
+  if(state.history.length>200) state.history = state.history.slice(-200);
+  if(normName(rec.studentName)){
+    var planAfter = retestPlan(rec.studentName, recRangeId);
+    rec.coverage = planAfter.coverage;
+    if(rec.kind!=="retry-wrong"){
+      rec.retest = {status:planAfter.status, statusLabel:planAfter.statusLabel,
+        dueDate:planAfter.dueDate, advice:planAfter.advice,
+        attempts:planAfter.attempts};
+    }
+  }
+  var wrongEntries = [];
+  wrong.forEach(function(r){ if(!wrongEntries.some(function(e){return e.c===r.c;})) wrongEntries.push(r.entry); });
+  state.game = null; save();
+  $("game-grid").hidden = true;
+  $("progress-bar").style.width = "100%";
+  $("student-text").textContent = displayName(rec.studentName);
+  $("progress-text").textContent = "完成了";
+  $("score-text").textContent = "";
+  var pct = rec.pct;
+  var stars = pct>=90 ? "★★★" : pct>=70 ? "★★☆" : pct>=40 ? "★☆☆" : "☆☆☆";
+  var html = '<div class="stars" aria-hidden="true">'+stars+'</div>'
+    + '<p class="hint" style="margin:0">'+esc(displayName(rec.studentName))+'・'+esc(g.label)
+    + (rec.kind==="retry-wrong"?'（錯題重玩）':'')+'</p>'
+    + '<div class="score">答對 '+correct+' / '+total+' 題</div>'
+    + '<p class="hint">正確率 '+pct+'%'
+    + (wrong.length ? '，下面這些字再練一次就會了：' : '，全部答對，太厲害了！') + '</p>';
+  if(wrong.length){
+    html += '<div class="wrong-list">' + wrong.map(function(r){
+      return '<span class="wrong-chip kai">'+esc(r.c)+'<small>'+esc(r.sentence||r.ex||'')
+        +'<br>你選了「'+esc(r.chosen==null?"":r.chosen)+'」</small></span>';
+    }).join("") + '</div>';
+  }
+  if(rec.inference){
+    var inf = rec.inference;
+    html += '<div class="inference"><b class="big">給老師的精熟推估</b><br>'
+      + (inf.sampled>=inf.poolSize
+          ? '這個範圍 '+inf.poolSize+' 個字全部都測了'
+          : (rec.selection && rec.selection.tracked && rec.selection.repeatCount>0
+              ? '這次從 '+inf.poolSize+' 個字抽 '+inf.sampled+' 題（其中 '
+                + rec.selection.repeatCount+' 題是以前測過的複習字）'
+              : (rec.selection && rec.selection.tracked
+                  ? '這次優先抽沒測過的字，從 '+inf.poolSize+' 個字抽 '+inf.sampled+' 題'
+                  : '這次從 '+inf.poolSize+' 個字隨機抽 '+inf.sampled+' 題')))
+      + '，答對 '+inf.correct+' 題。扣掉猜題後，推估精熟約 <b>'+inf.estimatePct+'%</b>'
+      + '；考慮抽樣誤差，保守估計至少 <b>'+inf.lowerPct+'%</b>。<br>'
+      + esc(inf.verdict||"")
+      + (inf.sampled<30 && inf.sampled<inf.poolSize
+          ? '<br>題數偏少時推估誤差較大；抽 30 題的判定比較可靠（首頁下方有說明）。' : '')
+      + '</div>';
+  }
+  if(rec.kind==="retry-wrong"){
+    html += '<div class="inference"><b class="big">錯題重玩不計入複測追蹤</b><br>'
+      + '錯字另外補練就好，不會混進複測的抽題和精熟推估；下次正式測驗仍會優先抽沒測過的字。</div>';
+  }else if(!normName(rec.studentName)){
+    html += '<div class="inference"><b class="big">這次沒有記入個人追蹤</b><br>'
+      + '因為沒有填學生姓名，系統不知道這是誰測的，下次可能重複抽到同樣的字。'
+      + '要啟用不重複抽題和複測提醒，開始前先打上學生姓名（每次打一樣）。</div>';
+  }else if(rec.retest && rec.coverage){
+    html += '<div class="inference"><b class="big">不重複抽題與下次複測</b><br>'
+      + (rec.selection && rec.selection.tracked
+          ? '這次抽了 <b>'+rec.selection.newCount+' 題沒測過的字</b>'
+            + (rec.selection.repeatCount
+                ? '，另外 '+rec.selection.repeatCount+' 題是最早測過的複習字（沒測過的字不夠了）' : '')
+            + '。<br>' : '')
+      + '這一段累計已測過 <b>'+rec.coverage.testedUnique+' / '+rec.coverage.poolSize
+      + ' 字</b>，還剩 '+rec.coverage.remaining+' 字沒測過；第一次作答答對 '
+      + rec.coverage.firstCorrect+' 字。<br>'
+      + '目前狀態：<b>'+esc(rec.retest.statusLabel)+'</b>，建議下次複測 '
+      + '<b>'+esc(fmtDateOnly(rec.retest.dueDate))+'</b>（'
+      + esc(dueRelative(parseDateKey(rec.retest.dueDate)))+'）。'
+      + esc(rec.retest.advice||"")
+      + '<br>回到首頁的「複測追蹤」可以看到每位學生到期了沒。</div>';
+  }
+  html += '<p class="hint">這次結果已經存在這台裝置。學生用自己的裝置測驗，請按「下載測驗結果檔」把檔案交給老師；老師把檔案傳給 zz，就能幫你分析。老師把結果檔匯入自己的裝置後，複測追蹤也會更新。</p>'
+    + '<div class="row">'
+    + '<button class="btn primary" id="download-result">下載測驗結果檔（交給老師）</button>'
+    + '<button class="btn" id="copy-result">複製結果文字</button>'
+    + (wrongEntries.length ? '<button class="btn" id="retry-wrong">只重玩錯題（'+wrongEntries.length+' 字）</button>' : '')
+    + '<button class="btn" id="again-btn">再玩一次</button>'
+    + '<button class="btn" id="next-student-btn">換下一位學生</button>'
+    + '<button class="btn" id="home-btn">回首頁</button></div>'
+    + '<p class="result-status" id="result-status" role="status"></p>';
+  var res = $("result"); res.innerHTML = html; res.hidden = false;
+  $("download-result").addEventListener("click",function(){
+    downloadRecord(rec);
+    $("result-status").textContent = "結果檔下載好了，檔名是「"+safeFilename(rec.studentName)+"_"+dateStamp(rec.finishedAt)+"_生字測驗結果.json」，請把這個檔案交給老師。";
+  });
+  $("copy-result").addEventListener("click",function(){
+    copyText(recordToText(rec), function(ok){
+      $("result-status").textContent = ok
+        ? "結果文字複製好了，可以貼給老師。"
+        : "這台裝置沒辦法自動複製，請改按「下載測驗結果檔」交給老師。";
+    });
+  });
+  if(wrongEntries.length) $("retry-wrong").addEventListener("click",function(){
+    startGame(shuffle(wrongEntries), "錯題重玩");
+  });
+  $("again-btn").addEventListener("click",function(){ startGame(); });
+  $("next-student-btn").addEventListener("click",function(){
+    state.studentName = ""; nameWarned = false; save();
+    showView("home"); refreshHome();
+    $("student-name").focus();
+  });
+  $("home-btn").addEventListener("click",function(){ showView("home"); refreshHome(); });
+}
+$("quit-btn").addEventListener("click",function(){ save(); showView("home"); refreshHome(); });
+$("speak-btn").addEventListener("click",function(){
+  var g = state.game; if(!g) return;
+  var q = g.questions[g.pos];
+  speak(fullSentence(q.sentence || q.entry.sentence, q.entry.c));
+});
+function speak(text){
+  try{
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = "zh-TW"; u.rate = 0.8;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  }catch(e){}
+}
+document.addEventListener("keydown",function(ev){
+  if($("view-game").hidden || !state.game) return;
+  var acts = $("game-actions");
+  if(ev.key>="1" && ev.key<="4"){
+    var btns = $("options").querySelectorAll(".opt");
+    var b = btns[Number(ev.key)-1];
+    if(b && !b.disabled) b.click();
+  }else if(ev.key==="Enter" && acts && !acts.hidden){
+    var primary = acts.querySelector(".primary");
+    if(primary && document.activeElement!==primary){ ev.preventDefault(); primary.click(); }
+  }
+});
+
+/* ---------- views & home ---------- */
+function showView(name){
+  ["home","game","list","custom"].forEach(function(v){
+    $("view-"+v).hidden = v!==name;
+  });
+  $("tab-home").setAttribute("aria-selected", name==="home"||name==="game" ? "true":"false");
+  $("tab-list").setAttribute("aria-selected", name==="list" ? "true":"false");
+  $("tab-custom").setAttribute("aria-selected", name==="custom" ? "true":"false");
+  window.scrollTo(0,0);
+}
+$("tab-home").addEventListener("click",function(){ showView("home"); refreshHome(); });
+$("tab-list").addEventListener("click",function(){ showView("list"); renderList(); });
+$("tab-custom").addEventListener("click",function(){ showView("custom"); renderCustom(); });
+
+function buildRangeChips(container, current, onPick, includeCustom){
+  container.innerHTML = "";
+  RANGES.forEach(function(r){
+    if(r.id==="custom" && !includeCustom) return;
+    var b = document.createElement("button");
+    b.className="chip"; b.textContent = r.id==="custom"
+      ? r.label+"（"+validCustomCount()+" 字）" : r.label;
+    b.setAttribute("aria-pressed", current===r.id ? "true":"false");
+    if(r.id==="custom" && validCustomCount()<4) b.disabled = true;
+    b.addEventListener("click",function(){ onPick(r.id); });
+    container.appendChild(b);
+  });
+}
+function summarySubText(pool){
+  var s = state.settings;
+  pool = pool || currentPool();
+  if(pool.length<4)
+    return "自訂字表還不到 4 個有例句的字，先去「老師自訂字表」加字、補例句，或換一個範圍。";
+  var n = s.count===0 ? pool.length : Math.min(s.count, pool.length);
+  return "這一局 "+n+" 題，每題一句短句、"+s.optCount+" 個選項，選項裡有同音字和形近字。"
+    + (normName(state.studentName)
+        ? "會優先抽這位學生還沒測過的字。"
+        : "打上學生姓名就會優先抽他還沒測過的字。")
+    + "答錯可以再試，不扣分、沒有限時。";
+}
+function refreshHome(){
+  var s = state.settings;
+  buildRangeChips($("range-chips"), s.range, function(id){ s.range=id; save(); refreshHome(); }, true);
+  Array.prototype.forEach.call($("count-chips").querySelectorAll(".chip"),function(b){
+    b.setAttribute("aria-pressed", Number(b.dataset.count)===s.count ? "true":"false");
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-optcount]"),function(b){
+    b.setAttribute("aria-pressed", Number(b.dataset.optcount)===s.optCount ? "true":"false");
+  });
+  $("tts-toggle").setAttribute("aria-pressed", s.tts ? "true":"false");
+  var pool = currentPool();
+  $("summary").textContent = MODES.sentence+"・"+rangeLabel();
+  $("summary-sub").textContent = summarySubText(pool);
+  $("start-btn").disabled = pool.length<4;
+  $("start-btn").style.opacity = pool.length<4 ? .45 : 1;
+  var g = state.game;
+  $("resume-box").hidden = !g;
+  if(g){
+    $("resume-text").textContent = displayName(g.studentName)+"・"+g.label+"，玩到第 "+Math.min(g.pos+1,g.questions.length)+" / "+g.questions.length
+      +" 題，答對 "+g.results.filter(function(r){return r.ok;}).length+" 題。";
+  }
+  var nameInput = $("student-name");
+  if(document.activeElement!==nameInput && nameInput.value!==(state.studentName||"")){
+    nameInput.value = state.studentName||"";
+  }
+  updateNameGreet();
+  renderCoverage();
+  renderTracking();
+  renderHistory();
+}
+var nameWarned = false;
+function updateNameGreet(){
+  var name = (state.studentName||"").trim();
+  $("name-greet").textContent = name
+    ? "你好，"+name+"！選好範圍和題數，就可以按「開始測驗」了。"
+    : "打好名字再開始，做完測驗結果會寫上你的名字。";
+}
+$("student-name").addEventListener("input",function(ev){
+  state.studentName = ev.target.value.trim();
+  nameWarned = false;
+  $("name-warn").hidden = true;
+  save(); updateNameGreet(); renderCoverage();
+  $("summary-sub").textContent = summarySubText();
+});
+$("student-name").addEventListener("keydown",function(ev){
+  if(ev.key==="Enter"){ ev.preventDefault(); $("start-btn").click(); }
+});
+Array.prototype.forEach.call($("count-chips").querySelectorAll(".chip"),function(b){
+  b.addEventListener("click",function(){ state.settings.count=Number(b.dataset.count); save(); refreshHome(); });
+});
+Array.prototype.forEach.call(document.querySelectorAll("[data-optcount]"),function(b){
+  b.addEventListener("click",function(){ state.settings.optCount=Number(b.dataset.optcount); save(); refreshHome(); });
+});
+$("tts-toggle").addEventListener("click",function(){
+  state.settings.tts = !state.settings.tts; save(); refreshHome();
+});
+$("start-btn").addEventListener("click",function(){
+  state.studentName = $("student-name").value.trim();
+  save(); updateNameGreet();
+  if(!state.studentName && !nameWarned){
+    nameWarned = true;
+    $("name-warn").hidden = false;
+    $("student-name").focus();
+    return;
+  }
+  $("name-warn").hidden = true;
+  startGame();
+});
+$("resume-btn").addEventListener("click",function(){
+  if(!state.game) return;
+  state.studentName = (state.game.studentName||"").trim();
+  save();
+  showView("game"); renderQuestion();
+});
+$("discard-btn").addEventListener("click",function(){
+  state.game = null; save(); refreshHome();
+});
+
+/* ---------- history export / import ---------- */
+$("export-all-btn").addEventListener("click",function(){
+  if(!state.history.length) return;
+  downloadFile("生字測驗全部紀錄_"+dateStamp(new Date().toISOString())+".json",
+    JSON.stringify({type:"zifreq500-results", version:1,
+      exportedAt:new Date().toISOString(), recordCount:state.history.length,
+      records:state.history},null,2));
+  $("history-msg").textContent = "全部紀錄檔下載好了（共 "+state.history.length+" 筆），把這個檔案傳給 zz 就能分析。";
+});
+$("export-csv-btn").addEventListener("click",function(){
+  if(!state.history.length) return;
+  downloadFile("生字測驗紀錄_"+dateStamp(new Date().toISOString())+".csv",
+    recordsToCSV(state.history), "text/csv;charset=utf-8");
+  $("history-msg").textContent = "Excel 表格下載好了，一列是一題，可以用 Excel 或 Google 試算表打開。";
+});
+/* Imported files come from other devices: rebuild each record from
+   validated fields only, recomputing scores from the questions. */
+function normalizeImportedRecord(r){
+  if(!r || !Array.isArray(r.questions) || !r.questions.length) return null;
+  var questions = r.questions.map(function(q,i){
+    q = (q && typeof q==="object") ? q : {};
+    var mode = ["sentence","zhuyin","char","shape","mixed"].indexOf(q.mode)>=0 ? q.mode : "sentence";
+    return {
+      no:i+1,
+      char:String(q.char==null?"":q.char).slice(0,4),
+      sentence:String(q.sentence==null?"":q.sentence).slice(0,60),
+      example:String(q.example==null?"":q.example).slice(0,30),
+      rank: isFinite(Number(q.rank)) ? Number(q.rank) : 0,
+      mode:mode, modeLabel:MODES[mode]||mode,
+      chosen:String(q.chosen==null?"":q.chosen).slice(0,20),
+      answer:String(q.answer==null?"":q.answer).slice(0,20),
+      ok:q.ok===true
+    };
+  });
+  var total = questions.length;
+  var correct = questions.filter(function(q){return q.ok;}).length;
+  var byMode = {};
+  questions.forEach(function(q){
+    if(!byMode[q.mode]) byMode[q.mode]={modeLabel:q.modeLabel,correct:0,total:0};
+    byMode[q.mode].total++; if(q.ok) byMode[q.mode].correct++;
+  });
+  var finished = new Date(r.finishedAt);
+  var inf = null;
+  if(r.inference && typeof r.inference==="object"
+     && isFinite(Number(r.inference.poolSize)) && Number(r.inference.poolSize)>0
+     && isFinite(Number(r.inference.estimatePct))
+     && isFinite(Number(r.inference.lowerPct))){
+    inf = {
+      poolSize:Number(r.inference.poolSize),
+      sampled:Number(r.inference.sampled)||total,
+      correct:Number(r.inference.correct)||correct,
+      estimatePct:Number(r.inference.estimatePct),
+      lowerPct:Number(r.inference.lowerPct),
+      verdict:String(r.inference.verdict==null?"":r.inference.verdict).slice(0,120)
+    };
+  }
+  var label = String(r.label==null?"生字測驗":r.label).slice(0,60);
+  /* 保留字頻段，匯入後複測追蹤和不重複抽題才知道這是哪一段；
+     舊版結果檔沒有 settings，就從標籤或字頻名次推回來 */
+  var rangeId = recordRangeId({settings:r.settings, label:label, questions:questions});
+  var rawSettings = (r.settings && typeof r.settings==="object") ? r.settings : {};
+  var settings = {
+    mode:"sentence", modeLabel:MODES.sentence,
+    range:rangeId, rangeLabel:(rangeById(rangeId)||{}).label || label,
+    optCount: rawSettings.optCount===3 ? 3 : 4,
+    poolSize: rangePoolSize(rangeId)
+      || (isFinite(Number(rawSettings.poolSize)) && Number(rawSettings.poolSize)>0
+          ? Number(rawSettings.poolSize) : null)
+  };
+  function numOrNull(v){
+    return isFinite(Number(v)) && v!=null && v!=="" ? Number(v) : null;
+  }
+  var selection = null;
+  if(r.selection && typeof r.selection==="object" && r.selection.tracked){
+    selection = {tracked:true, retry:r.selection.retry===true,
+      newCount:numOrNull(r.selection.newCount),
+      repeatCount:numOrNull(r.selection.repeatCount),
+      unseenBefore:numOrNull(r.selection.unseenBefore),
+      poolSize:numOrNull(r.selection.poolSize), range:rangeId};
+  }
+  var coverage = null;
+  if(r.coverage && typeof r.coverage==="object"
+     && numOrNull(r.coverage.poolSize)>0){
+    coverage = {poolSize:Number(r.coverage.poolSize),
+      testedUnique:numOrNull(r.coverage.testedUnique)||0,
+      remaining:numOrNull(r.coverage.remaining)||0,
+      firstCorrect:numOrNull(r.coverage.firstCorrect)||0};
+  }
+  var retest = null;
+  if(r.retest && typeof r.retest==="object" && parseDateKey(r.retest.dueDate)){
+    retest = {status:String(r.retest.status==null?"":r.retest.status).slice(0,30),
+      statusLabel:String(r.retest.statusLabel==null?"":r.retest.statusLabel).slice(0,40),
+      dueDate:String(r.retest.dueDate).slice(0,10),
+      advice:String(r.retest.advice==null?"":r.retest.advice).slice(0,160),
+      attempts:numOrNull(r.retest.attempts)};
+  }
+  return {
+    type:"zifreq500-result", version:1,
+    id: typeof r.id==="string" && r.id ? r.id.slice(0,80) : "",
+    studentName:String(r.studentName==null?"":r.studentName).trim().slice(0,20),
+    kind: r.kind==="retry-wrong" ? "retry-wrong" : "test",
+    label:label,
+    startedAt:null,
+    finishedAt: isNaN(finished.getTime()) ? new Date().toISOString() : finished.toISOString(),
+    settings:settings,
+    selection:selection,
+    coverage:coverage,
+    retest:retest,
+    inference:inf,
+    total:total, correct:correct,
+    pct: total ? Math.round(correct/total*100) : 0,
+    byMode:byMode,
+    wrongChars: questions.filter(function(q){return !q.ok;}).map(function(q){return q.char;}),
+    questions:questions
+  };
+}
+$("import-results-btn").addEventListener("click",function(){ $("import-results-file").click(); });
+$("import-results-file").addEventListener("change",function(ev){
+  var files = Array.prototype.slice.call(ev.target.files||[]);
+  if(!files.length) return;
+  var added = 0, skipped = 0, failed = 0, pending = files.length;
+  function done(){
+    if(--pending>0) return;
+    save(); renderCoverage(); renderTracking(); renderHistory();
+    $("history-msg").textContent = "匯入完成：新增 "+added+" 筆"
+      + (skipped ? "，略過 "+skipped+" 筆（已經匯入過）" : "")
+      + (failed ? "，有 "+failed+" 個檔案讀不出來（請確認是學生下載的結果檔）" : "")
+      + "。上方「複測追蹤」已更新，之後抽題會避開這些學生測過的字；下面會顯示目前彙總和最常答錯的字。";
+  }
+  files.forEach(function(f){
+    var reader = new FileReader();
+    reader.onload = function(){
+      try{
+        var data = JSON.parse(reader.result);
+        var recs = Array.isArray(data) ? data
+          : (Array.isArray(data.records) ? data.records : [data]);
+        var valid = recs.map(normalizeImportedRecord).filter(Boolean);
+        if(!valid.length) failed++;
+        valid.forEach(function(r){
+          if(r.id && state.history.some(function(h){return h.id===r.id;})){ skipped++; return; }
+          if(!r.id) r.id = "imported-"+Date.now()+"-"+Math.random().toString(36).slice(2,8);
+          state.history.push(r); added++;
+        });
+      }catch(e){ failed++; }
+      done();
+    };
+    reader.onerror = function(){ failed++; done(); };
+    reader.readAsText(f);
+  });
+  ev.target.value = "";
+});
+var clearArmed = false;
+$("clear-history-btn").addEventListener("click",function(){
+  if(!state.history.length) return;
+  if(!clearArmed){
+    clearArmed = true;
+    this.textContent = "確定要清除全部紀錄？再按一次";
+    $("history-msg").textContent = "清除後這台裝置的紀錄就不見了，不重複抽題和複測追蹤也會一起清除，建議先下載全部紀錄檔備份。";
+    return;
+  }
+  state.history = []; clearArmed = false;
+  this.textContent = "清除這台裝置的紀錄";
+  save(); renderCoverage(); renderTracking(); renderHistory();
+  $("history-msg").textContent = "這台裝置的測驗紀錄與複測追蹤已清除。";
+});
+
+/* ---------- word list ---------- */
+var listRange = "all", listSel = null;
+function renderList(){
+  buildRangeChips($("list-range-chips"), listRange, function(id){ listRange=id; renderList(); }, false);
+  var q = $("list-search").value.trim();
+  var r = RANGES.filter(function(x){return x.id===listRange;})[0] || RANGES[5];
+  var items = WORDS.slice(r.from, r.to);
+  if(q) items = WORDS.filter(function(e){ return e.c===q || e.ex.indexOf(q)>=0 || e.sentence.indexOf(q)>=0; });
+  $("list-count").textContent = q ? "找到 "+items.length+" 個字" : r.label+"，共 "+items.length+" 字。點一個字看例句。";
+  var grid = $("word-grid"); grid.innerHTML = "";
+  items.forEach(function(e){
+    var b = document.createElement("button");
+    b.className = "word-cell" + (listSel===e.c ? " sel":"");
+    b.innerHTML = '<span class="wr">第 '+e.rank+' 名</span><span class="wc kai">'+esc(e.c)+'</span><span class="we kai">'+esc(e.ex)+'</span>';
+    b.addEventListener("click",function(){ listSel=e.c; renderListDetail(e); renderList(); });
+    grid.appendChild(b);
+  });
+  if(listSel){
+    var sel = WORDS.filter(function(e){return e.c===listSel;})[0];
+    if(sel) renderListDetail(sel);
+  }
+}
+function renderListDetail(e){
+  var d = $("list-detail"); d.hidden = false;
+  d.innerHTML = '<div class="dchar kai">'+esc(e.c)+'</div><div>'
+    + '<div class="dsent kai">'+esc(fullSentence(e.sentence,e.c))+'</div>'
+    + '<p>例詞：「'+esc(e.ex)+'」　・　字頻第 '+e.rank+' 名</p>'
+    + (e.sim ? '<p class="hint">形近字：'+esc(e.sim.split("").join("、"))+'</p>' : '')
+    + (e.homo ? '<p class="hint">同音字：'+esc(e.homo.split("").join("、"))+'</p>' : '')
+    + '</div>'
+    + (state.settings.tts ? '<button class="speak-btn" id="detail-speak">🔊 唸例句</button>' : '');
+  var sp = $("detail-speak");
+  if(sp) sp.addEventListener("click",function(){ speak(fullSentence(e.sentence,e.c)); });
+}
+$("list-search").addEventListener("input",renderList);
+
+/* ---------- custom ---------- */
+function renderCustom(){
+  var rows = $("custom-rows"); rows.innerHTML = "";
+  var valid = validCustomCount();
+  $("custom-count").textContent = state.custom.length
+    ? "（共 "+state.custom.length+" 字，"+valid+" 字可以測驗）" : "";
+  $("custom-empty").hidden = state.custom.length>0;
+  $("use-custom-btn").disabled = valid<4;
+  state.custom.forEach(function(e,i){
+    var row = document.createElement("div"); row.className="crow";
+    var ok = validCustom(e);
+    row.innerHTML = '<div class="cc kai">'+esc(e.c)+'</div>'
+      + '<input class="sent-in kai'+(ok?'':' need')+'" value="'+esc(e.sentence||"")+'" placeholder="打一句短句，用＿標出要填的字" aria-label="'+esc(e.c)+' 的例句">'
+      + '<button class="del" aria-label="刪除 '+esc(e.c)+'">✕</button>'
+      + '<div class="tag'+(ok?'':' warn')+'">'
+      + (ok ? (SENT[e.c] && e.sentence===SENT[e.c] ? "內建例句，可以直接改" : "例句可以測驗，可以直接改")
+            : "還沒有例句，請補一句短句，並用＿標出要填的字")
+      + '</div>';
+    row.querySelector(".sent-in").addEventListener("input",function(ev){
+      e.sentence = ev.target.value.trim(); save(); refreshCustomMeta();
+      var nowOk = validCustom(e);
+      ev.target.classList.toggle("need", !nowOk);
+      var tag = row.querySelector(".tag");
+      tag.className = "tag"+(nowOk?"":" warn");
+      tag.textContent = nowOk ? "例句可以測驗，可以直接改"
+                              : "還沒有例句，請補一句短句，並用＿標出要填的字";
+    });
+    row.querySelector(".del").addEventListener("click",function(){
+      state.custom.splice(i,1); save(); renderCustom();
+    });
+    rows.appendChild(row);
+  });
+}
+function refreshCustomMeta(){
+  var valid = validCustomCount();
+  $("custom-count").textContent = "（共 "+state.custom.length+" 字，"+valid+" 字可以測驗）";
+  $("use-custom-btn").disabled = valid<4;
+}
+$("add-custom-btn").addEventListener("click",function(){
+  var text = $("paste-box").value;
+  var chars = text.match(/[\u4e00-\u9fff]/g) || [];
+  var added = 0;
+  chars.forEach(function(c){
+    if(state.custom.some(function(e){return e.c===c;})) return;
+    var hit = LOOKUP[c];
+    state.custom.push({c:c, ex:hit?hit.ex:"", sentence:defaultSentence(c)});
+    added++;
+  });
+  save(); renderCustom();
+  var needSent = state.custom.filter(function(e){return !validCustom(e);}).length;
+  $("backup-msg").textContent = added
+    ? "加入了 "+added+" 個字，請在右邊檢查每個字的例句。"
+      + (needSent ? "有 "+needSent+" 個字還沒有例句，要補上才能測驗。" : "")
+    : "沒有新的字可以加入（可能都已經在字表裡了）。";
+  if(added) $("paste-box").value = "";
+});
+$("clear-custom-btn").addEventListener("click",function(){
+  if(!state.custom.length) return;
+  state.custom = []; save(); renderCustom();
+  $("backup-msg").textContent = "自訂字表已清除。";
+});
+$("use-custom-btn").addEventListener("click",function(){
+  state.settings.range = "custom"; save(); showView("home"); refreshHome();
+});
+$("export-btn").addEventListener("click",function(){
+  var blob = new Blob([JSON.stringify({settings:state.settings, custom:state.custom,
+    history:state.history, exportedAt:new Date().toISOString()},null,2)],{type:"application/json"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "識字測驗-備份.json";
+  document.body.appendChild(a); a.click(); if(a.parentNode) a.parentNode.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+  $("backup-msg").textContent = "備份檔下載好了（包含自訂字表、設定和 "+state.history.length+" 筆測驗紀錄），換裝置時用「匯入備份檔」讀回來，複測追蹤會跟著過去。";
+});
+$("import-btn").addEventListener("click",function(){ $("import-file").click(); });
+$("import-file").addEventListener("change",function(ev){
+  var f = ev.target.files[0]; if(!f) return;
+  var reader = new FileReader();
+  reader.onload = function(){
+    try{
+      var s = JSON.parse(reader.result);
+      state.custom = migrateCustom(s.custom);
+      state.settings = sanitizeSettings(s.settings);
+      var addedRecords = 0;
+      if(Array.isArray(s.history)){
+        s.history.map(normalizeImportedRecord).filter(Boolean).forEach(function(r){
+          if(r.id && state.history.some(function(h){return h.id===r.id;})) return;
+          if(!r.id) r.id = "imported-"+Date.now()+"-"+Math.random().toString(36).slice(2,8);
+          state.history.push(r); addedRecords++;
+        });
+        if(state.history.length>200) state.history = state.history.slice(-200);
+      }
+      save(); renderCustom(); refreshHome();
+      $("backup-msg").textContent = "匯入完成，自訂字表共 "+state.custom.length+" 字"
+        + (addedRecords ? "，並帶回 "+addedRecords+" 筆測驗紀錄，複測追蹤已更新。" : "。");
+    }catch(e){ $("backup-msg").textContent = "這個檔案讀不出來，請確認是之前下載的備份檔。"; }
+  };
+  reader.readAsText(f);
+  ev.target.value = "";
+});
+
+repairSavedGame();
+refreshHome();
+
+var bootMsg=document.getElementById("boot-msg"); if(bootMsg) bootMsg.style.display="none";
+</script>
+</body>
+</html>
